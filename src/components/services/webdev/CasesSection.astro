@@ -1,0 +1,317 @@
+---
+import { CASES, COLOR_MAP } from '../../../data/webdev.ts';
+import Reveal from '../../ui/Reveal.tsx';
+
+function getCaseVisualSVG(kind: string, accent: string): string {
+  if (kind === 'shop') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="200" height="120" fill="url(#shopBg-${accent.replace('#','')})" />
+      <defs>
+        <linearGradient id="shopBg-${accent.replace('#','')}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect x="20" y="22" width="44" height="56" rx="4" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)" />
+      <rect x="24" y="26" width="36" height="28" rx="2" fill="${accent}" fill-opacity=".15" />
+      <rect x="24" y="58" width="28" height="4" rx="1" fill="rgba(255,255,255,.4)" />
+      <rect x="24" y="66" width="18" height="3" rx="1" fill="${accent}" />
+      <rect x="78" y="22" width="44" height="56" rx="4" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.1)" />
+      <rect x="82" y="26" width="36" height="28" rx="2" fill="${accent}" fill-opacity=".1" />
+      <rect x="82" y="58" width="28" height="4" rx="1" fill="rgba(255,255,255,.3)" />
+      <rect x="82" y="66" width="14" height="3" rx="1" fill="${accent}" opacity=".7" />
+      <rect x="136" y="22" width="44" height="56" rx="4" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.1)" />
+      <rect x="140" y="26" width="36" height="28" rx="2" fill="${accent}" fill-opacity=".08" />
+      <rect x="140" y="58" width="28" height="4" rx="1" fill="rgba(255,255,255,.3)" />
+      <rect x="140" y="66" width="14" height="3" rx="1" fill="${accent}" opacity=".6" />
+      <circle cx="170" cy="20" r="10" fill="${accent}" fill-opacity=".2" stroke="${accent}" />
+      <path d="M165 18l2 4h6l1-3" stroke="${accent}" stroke-width="1.5" fill="none" />
+    </svg>`;
+  }
+  if (kind === 'app') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="200" height="120" fill="url(#appBg-${accent.replace('#','')})" />
+      <defs>
+        <linearGradient id="appBg-${accent.replace('#','')}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect x="14" y="18" width="32" height="84" rx="3" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.1)" />
+      <rect x="20" y="26" width="20" height="3" rx="1" fill="${accent}" />
+      <rect x="20" y="36" width="16" height="2" rx="1" fill="rgba(255,255,255,.3)" />
+      <rect x="20" y="42" width="20" height="2" rx="1" fill="rgba(255,255,255,.4)" />
+      <rect x="20" y="48" width="14" height="2" rx="1" fill="rgba(255,255,255,.3)" />
+      <rect x="54" y="18" width="132" height="44" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+      <polyline points="60,52 80,40 100,46 120,32 140,38 160,26 180,30" stroke="${accent}" stroke-width="1.5" fill="none" />
+      <circle cx="160" cy="26" r="3" fill="${accent}" />
+      <rect x="54" y="70" width="40" height="32" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+      <rect x="58" y="76" width="20" height="2" rx="1" fill="rgba(255,255,255,.3)" />
+      <rect x="58" y="84" width="14" height="6" rx="1" fill="${accent}" />
+      <rect x="100" y="70" width="40" height="32" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+      <rect x="104" y="76" width="20" height="2" rx="1" fill="rgba(255,255,255,.3)" />
+      <rect x="104" y="84" width="20" height="6" rx="1" fill="${accent}" opacity=".7" />
+      <rect x="146" y="70" width="40" height="32" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+      <rect x="150" y="76" width="20" height="2" rx="1" fill="rgba(255,255,255,.3)" />
+      <rect x="150" y="84" width="16" height="6" rx="1" fill="${accent}" opacity=".5" />
+    </svg>`;
+  }
+  if (kind === 'legal') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="200" height="120" fill="url(#legalBg-${accent.replace('#','')})" />
+      <defs>
+        <linearGradient id="legalBg-${accent.replace('#','')}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect x="20" y="20" width="100" height="80" rx="4" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+      <rect x="28" y="30" width="44" height="4" rx="1" fill="${accent}" />
+      <rect x="28" y="40" width="80" height="6" rx="1" fill="rgba(255,255,255,.8)" />
+      <rect x="28" y="50" width="60" height="6" rx="1" fill="rgba(255,255,255,.5)" />
+      <rect x="28" y="62" width="68" height="2" rx="1" fill="rgba(255,255,255,.25)" />
+      <rect x="28" y="68" width="50" height="2" rx="1" fill="rgba(255,255,255,.2)" />
+      <rect x="28" y="80" width="34" height="12" rx="6" fill="${accent}" />
+      <rect x="68" y="80" width="34" height="12" rx="6" fill="none" stroke="rgba(255,255,255,.3)" />
+      <rect x="130" y="20" width="56" height="80" rx="4" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.1)" />
+      <text x="140" y="38" fill="${accent}" font-size="9" font-weight="700" font-family="monospace">SERP</text>
+      <rect x="140" y="44" width="36" height="2" rx="1" fill="rgba(255,255,255,.3)" />
+      <rect x="140" y="50" width="30" height="2" rx="1" fill="rgba(255,255,255,.2)" />
+      <circle cx="146" cy="64" r="5" fill="${accent}" />
+      <text x="143" y="67" fill="#000" font-size="6" font-weight="700">1</text>
+      <rect x="156" y="61" width="26" height="2" rx="1" fill="rgba(255,255,255,.4)" />
+      <rect x="156" y="66" width="20" height="2" rx="1" fill="rgba(255,255,255,.25)" />
+      <circle cx="146" cy="80" r="4" fill="rgba(255,255,255,.15)" />
+      <text x="144" y="82" fill="rgba(255,255,255,.5)" font-size="5">2</text>
+      <rect x="156" y="78" width="22" height="2" rx="1" fill="rgba(255,255,255,.2)" />
+      <rect x="156" y="83" width="18" height="2" rx="1" fill="rgba(255,255,255,.15)" />
+      <circle cx="146" cy="94" r="4" fill="rgba(255,255,255,.1)" />
+      <rect x="156" y="92" width="22" height="2" rx="1" fill="rgba(255,255,255,.15)" />
+    </svg>`;
+  }
+  // 'corp' default
+  return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="200" height="120" fill="url(#corpBg-${accent.replace('#','')})" />
+    <defs>
+      <linearGradient id="corpBg-${accent.replace('#','')}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+        <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <rect x="14" y="14" width="172" height="10" rx="2" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.08)" />
+    <rect x="20" y="18" width="20" height="2" rx="1" fill="${accent}" />
+    <rect x="60" y="19" width="14" height="1.5" fill="rgba(255,255,255,.4)" />
+    <rect x="80" y="19" width="14" height="1.5" fill="rgba(255,255,255,.3)" />
+    <rect x="100" y="19" width="14" height="1.5" fill="rgba(255,255,255,.3)" />
+    <rect x="160" y="16" width="22" height="6" rx="3" fill="rgba(255,255,255,.9)" />
+    <rect x="14" y="32" width="100" height="46" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+    <rect x="20" y="40" width="80" height="6" rx="1" fill="rgba(255,255,255,.7)" />
+    <rect x="20" y="50" width="60" height="6" rx="1" fill="${accent}" />
+    <rect x="20" y="62" width="50" height="2" rx="1" fill="rgba(255,255,255,.25)" />
+    <rect x="20" y="68" width="30" height="8" rx="4" fill="${accent}" />
+    <rect x="120" y="32" width="66" height="46" rx="3" fill="${accent}" fill-opacity=".1" stroke="${accent}" stroke-opacity=".25" />
+    <circle cx="153" cy="55" r="14" fill="${accent}" fill-opacity=".25" />
+    <path d="M149 55l3 3 7-7" stroke="${accent}" stroke-width="1.5" fill="none" />
+    <rect x="14" y="86" width="55" height="18" rx="2" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+    <rect x="74" y="86" width="55" height="18" rx="2" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+    <rect x="134" y="86" width="55" height="18" rx="2" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+    <rect x="20" y="90" width="14" height="6" rx="1" fill="${accent}" />
+    <rect x="20" y="98" width="22" height="2" rx="1" fill="rgba(255,255,255,.3)" />
+    <rect x="80" y="90" width="14" height="6" rx="1" fill="${accent}" />
+    <rect x="80" y="98" width="22" height="2" rx="1" fill="rgba(255,255,255,.3)" />
+    <rect x="140" y="90" width="14" height="6" rx="1" fill="${accent}" />
+    <rect x="140" y="98" width="22" height="2" rx="1" fill="rgba(255,255,255,.3)" />
+  </svg>`;
+}
+---
+
+<section class="fx-sec sw-cases" id="casos" aria-labelledby="cases-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Trabajo reciente
+      </Reveal>
+      <Reveal as="h2" id="cases-title" className="fx-sec-title" delay={80} client:visible>
+        Resultados con <em>nombre y apellido</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Cuatro proyectos que entregamos en el último año. Métricas reales, clientes reales, sin maquillaje.
+      </Reveal>
+    </div>
+
+    <div class="sw-cases-grid">
+      {CASES.map((c, i) => {
+        const col = COLOR_MAP[c.color];
+        return (
+          <Reveal
+            delay={i * 100}
+            className="sw-case-card"
+            style={{
+              '--cc-a': col.a,
+              '--cc-b': col.b,
+              '--cc-border': col.border,
+              '--cc-accent': col.accent,
+            }}
+            client:visible
+          >
+            <div class="sw-case-visual">
+              <Fragment set:html={getCaseVisualSVG(c.visual, col.accent)} />
+              <div class="sw-case-type">{c.type}</div>
+            </div>
+            <div class="sw-case-body">
+              <div class="sw-case-head">
+                <h3 class="sw-case-client">{c.client}</h3>
+                <div class="sw-case-industry">{c.industry}</div>
+              </div>
+              <p class="sw-case-summary">{c.summary}</p>
+
+              <div class="sw-case-metrics" aria-label="Métricas del proyecto">
+                {c.metrics.map((m) => (
+                  <div class="sw-case-metric">
+                    <div class="sw-case-metric-v">{m.v}</div>
+                    <div class="sw-case-metric-l">{m.l}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div class="sw-case-foot">
+                <div class="sw-case-tags" role="list" aria-label="Tecnologías usadas">
+                  {c.tags.map(t => <span class="sw-case-tag" role="listitem">{t}</span>)}
+                </div>
+                <a href="#contacto" class="sw-case-link" aria-label={`Consultar sobre proyecto: ${c.client}`}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sw-cases-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 720px) { .sw-cases-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .sw-case-card {
+    position: relative;
+    background: linear-gradient(135deg, var(--cc-a, rgba(255,255,255,.04)), var(--cc-b, rgba(255,255,255,.01)));
+    border: 1px solid var(--cc-border, var(--border));
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .35s, box-shadow .35s;
+  }
+  .sw-case-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px -16px rgba(0,0,0,.5), 0 0 0 1px var(--cc-border);
+  }
+
+  .sw-case-visual {
+    position: relative;
+    height: 180px;
+    background: rgba(0,0,0,.2);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .sw-case-visual svg { width: 100%; height: 100%; display: block; }
+  .sw-case-type {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(7,10,20,.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--cc-border);
+    color: var(--cc-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .sw-case-body { padding: 24px; }
+  .sw-case-head {
+    display: flex; flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .sw-case-client {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .sw-case-industry {
+    font-size: 12px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sw-case-summary {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+  }
+
+  .sw-case-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .sw-case-metric-v {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--cc-accent);
+    line-height: 1;
+  }
+  .sw-case-metric-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 6px;
+  }
+
+  .sw-case-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .sw-case-tags {
+    display: flex; flex-wrap: wrap; gap: 5px;
+  }
+  .sw-case-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-3);
+  }
+  .sw-case-link {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--cc-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cc-accent);
+    transition: background .2s, transform .2s;
+  }
+  .sw-case-link:hover {
+    background: var(--cc-a);
+    transform: translateX(2px);
+  }
+</style>

@@ -1,0 +1,187 @@
+---
+import { SM_PILLARS } from '../../../data/seo.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec sm-pillars" id="pilares" aria-labelledby="smpillars-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Cuatro pilares
+      </Reveal>
+      <Reveal as="h2" id="smpillars-title" className="fx-sec-title" delay={80} client:visible>
+        Lo que la gente <em>busca hoy</em> en marketing digital.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        SEO técnico, contenido con autoridad, optimización para búsquedas con IA y pauta cuando conviene. Cuatro frentes, un mismo partner — sin contratar tres agencias.
+      </Reveal>
+    </div>
+
+    <div class="sm-pillars-grid">
+      {SM_PILLARS.map((p, i) => (
+        <Reveal delay={i * 80} className={`sm-pillar-card${p.featured ? ' sm-pillar-card--feat' : ''}`} client:visible>
+          <div class="sm-pillar-top">
+            <div class="sm-pillar-icon" aria-hidden="true">
+              <Fragment set:html={p.iconSvg} />
+            </div>
+            <span class="sm-pillar-tag">{p.tag}</span>
+          </div>
+          <h3 class="sm-pillar-t">{p.t}</h3>
+          <p class="sm-pillar-d">{p.d}</p>
+          <ul class="sm-pillar-feats">
+            {p.feats.map(f => (
+              <li>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path d="M5 12l5 5L20 7" />
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <div class="sm-pillar-foot">
+            <span class="sm-pillar-time-l">Implementación</span>
+            <span class="sm-pillar-time-v">{p.time}</span>
+          </div>
+          {p.featured && <div class="sm-pillar-badge" aria-label="Tendencia 2026">★ Tendencia 2026</div>}
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sm-pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) { .sm-pillars-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .sm-pillars-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .sm-pillar-card {
+    position: relative;
+    padding: 26px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column;
+    gap: 14px;
+    transition: transform .3s, background .3s, border-color .3s;
+    overflow: hidden;
+  }
+  .sm-pillar-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(163,255,94,.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+  .sm-pillar-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.05);
+    border-color: rgba(163,255,94,.3);
+  }
+  .sm-pillar-card:hover::before { opacity: 1; }
+  .sm-pillar-card--feat {
+    background: linear-gradient(135deg, rgba(163,255,94,.12), rgba(255,95,177,.04));
+    border-color: rgba(163,255,94,.32);
+  }
+
+  .sm-pillar-top {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sm-pillar-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(163,255,94,.22), rgba(255,95,177,.08));
+    border: 1px solid rgba(163,255,94,.3);
+    display: flex; align-items: center; justify-content: center;
+    color: #a3ff5e;
+    transition: transform .35s;
+  }
+  .sm-pillar-icon :global(svg) { width: 22px; height: 22px; }
+  .sm-pillar-card:hover .sm-pillar-icon { transform: rotate(-6deg) scale(1.05); }
+
+  .sm-pillar-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sm-pillar-card--feat .sm-pillar-tag {
+    background: rgba(163,255,94,.15);
+    border-color: rgba(163,255,94,.3);
+    color: var(--ink);
+  }
+
+  .sm-pillar-t {
+    font-size: 22px; font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .sm-pillar-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  .sm-pillar-feats {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column;
+    gap: 8px; flex: 1;
+  }
+  .sm-pillar-feats li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .sm-pillar-feats svg {
+    flex-shrink: 0;
+    padding: 3px;
+    background: rgba(163,255,94,.15);
+    border-radius: 50%;
+    color: #a3ff5e;
+    width: 18px; height: 18px;
+  }
+
+  .sm-pillar-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .sm-pillar-time-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sm-pillar-time-v {
+    font-size: 13px; color: var(--ink);
+    font-weight: 600;
+  }
+
+  .sm-pillar-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #a3ff5e, #ff5fb1);
+    color: #06120a;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+</style>

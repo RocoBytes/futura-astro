@@ -1,0 +1,153 @@
+---
+import Reveal from '../ui/Reveal.tsx';
+
+const WHY = [
+  {
+    n: '/01',
+    t: 'Soluciones a medida',
+    d: 'No vendemos plantillas. Cada proyecto parte por entender el negocio y entrega tecnología pensada para su realidad, no para un caso genérico.',
+  },
+  {
+    n: '/02',
+    t: 'Integraciones reales',
+    d: 'Conectamos sus herramientas: ERP, CRM, pasarelas de pago, WhatsApp Business, SII. Que los datos fluyan en lugar de duplicarse en planillas.',
+  },
+  {
+    n: '/03',
+    t: 'Historial verificable',
+    d: 'Trabajamos con Pymes chilenas, startups y empresas medianas. Cada caso se mide con indicadores concretos, no con promesas vagas.',
+  },
+  {
+    n: '/04',
+    t: 'Soporte continuo',
+    d: 'No desaparecemos después del lanzamiento. Atención directa con el equipo técnico —no con un bot de tickets— y planes de mantención claros.',
+  },
+];
+---
+
+<section class="fx-sec fx-why" id="por-que-futura" aria-labelledby="why-title">
+  <div class="fx-sec-inner">
+    <div class="fx-why-wrap">
+      <div class="fx-why-side">
+        <Reveal className="fx-sec-eyebrow" client:visible>
+          <span class="fx-sec-eyebrow-dot"></span>
+          Por qué Futura
+        </Reveal>
+        <Reveal as="h2" id="why-title" className="fx-sec-title fx-why-title" delay={80} client:visible>
+          Cercanía con <em>solidez técnica</em>.
+        </Reveal>
+        <Reveal className="fx-sec-sub fx-why-sub" delay={160} client:visible>
+          Cuatro razones concretas por las que empresas chilenas
+          eligen Futura sobre consultoras grandes o freelancers.
+        </Reveal>
+        <Reveal delay={240} client:visible>
+          <div class="fx-why-meta">
+            <div class="fx-why-meta-l">Ubicación</div>
+            <div class="fx-why-meta-v">Antonio Bellet 193, Of. 1210</div>
+            <div class="fx-why-meta-v fx-why-meta-sub">Providencia, Santiago</div>
+          </div>
+        </Reveal>
+      </div>
+
+      <div class="fx-why-list" role="list">
+        {WHY.map((w, i) => (
+          <Reveal delay={i * 100} className="fx-why-item" client:visible role="listitem">
+            <div class="fx-why-n" aria-hidden="true">{w.n}</div>
+            <div>
+              <h3 class="fx-why-t">{w.t}</h3>
+              <p class="fx-why-d">{w.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fx-why-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 64px);
+  }
+
+  @media (min-width: 980px) {
+    .fx-why-wrap { grid-template-columns: 1fr 1.4fr; }
+  }
+
+  .fx-why-title { text-align: left !important; }
+
+  .fx-why-sub {
+    text-align: left !important;
+    margin: 0 0 28px !important;
+  }
+
+  .fx-why-meta {
+    margin-top: 8px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    max-width: 360px;
+  }
+
+  .fx-why-meta-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+
+  .fx-why-meta-v {
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .fx-why-meta-sub {
+    color: var(--ink-2);
+    font-weight: 400;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .fx-why-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .fx-why-item {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 20px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .fx-why-item:last-child { border-bottom: 1px solid var(--border); }
+
+  .fx-why-n {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    padding-top: 4px;
+  }
+
+  .fx-why-t {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 8px;
+  }
+
+  .fx-why-d {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://futura.cl/sitemap-index.xml

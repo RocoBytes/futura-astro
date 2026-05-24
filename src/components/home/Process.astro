@@ -1,0 +1,218 @@
+---
+import Reveal from '../ui/Reveal.tsx';
+
+const PROCESS = [
+  {
+    n: '01',
+    t: 'Descubrir',
+    d: 'Conversamos con su equipo, levantamos el contexto del negocio y evaluamos las herramientas actuales. Salimos con un plan claro y realista.',
+    out: 'Diagnóstico + propuesta',
+    time: 'Semana 1',
+  },
+  {
+    n: '02',
+    t: 'Diseñar e implementar',
+    d: 'Construimos en sprints con demos quincenales. Sin sorpresas en el alcance y con su equipo participando en las decisiones técnicas.',
+    out: 'Solución funcionando',
+    time: '2 a 12 semanas',
+  },
+  {
+    n: '03',
+    t: 'Optimizar y soportar',
+    d: 'Acompañamos el día a día: monitoreo, mejoras continuas y capacitación. Si algo se rompe, el equipo técnico responde directamente.',
+    out: 'Soporte continuo',
+    time: 'Mensual',
+  },
+];
+---
+
+<section class="fx-sec fx-process" id="proceso" aria-labelledby="process-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Cómo trabajamos
+      </Reveal>
+      <Reveal as="h2" id="process-title" className="fx-sec-title" delay={80} client:visible>
+        Tres etapas, <em>sin letra chica</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Un proceso transparente que prioriza entender antes de proponer, e implementar con la participación de su equipo.
+      </Reveal>
+    </div>
+
+    <div class="fx-process-wrap">
+      <div class="fx-process-line" aria-hidden="true"></div>
+      {PROCESS.map((p, i) => (
+        <Reveal delay={i * 120} className="fx-process-step" client:visible>
+          <div class="fx-process-dot" aria-hidden="true">
+            <span class="fx-process-dot-inner"></span>
+          </div>
+          <div class="fx-process-card fx-card">
+            <div class="fx-process-head">
+              <span class="fx-process-n" aria-hidden="true">{p.n}</span>
+              <div>
+                <h3 class="fx-process-t">{p.t}</h3>
+                <div class="fx-process-time">{p.time}</div>
+              </div>
+            </div>
+            <p class="fx-process-d">{p.d}</p>
+            <div class="fx-process-out">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M5 12l5 5L20 7" />
+              </svg>
+              Entregable: <span>{p.out}</span>
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .fx-process-wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 900px) {
+    .fx-process-wrap {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+  }
+
+  .fx-process-line {
+    position: absolute;
+    left: 16px; top: 12px; bottom: 12px;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--accent), transparent);
+    opacity: 0.4;
+  }
+
+  @media (min-width: 900px) {
+    .fx-process-line {
+      left: 5%; right: 5%;
+      top: 18px; bottom: auto;
+      width: 90%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+  }
+
+  .fx-process-step {
+    position: relative;
+    padding-left: 48px;
+  }
+
+  @media (min-width: 900px) {
+    .fx-process-step {
+      padding-left: 0;
+      padding-top: 56px;
+    }
+  }
+
+  .fx-process-dot {
+    position: absolute;
+    left: 8px; top: 8px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  @media (min-width: 900px) {
+    .fx-process-dot {
+      left: 50%; top: 9px;
+      transform: translateX(-50%);
+    }
+  }
+
+  .fx-process-dot-inner {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: dotpulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes dotpulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fx-process-dot-inner { animation: none; }
+  }
+
+  .fx-process-card { padding: 26px; }
+
+  .fx-process-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .fx-process-n {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(180deg, var(--accent), #c69aff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+
+  .fx-process-t {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .fx-process-time {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .fx-process-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 16px;
+  }
+
+  .fx-process-out {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .fx-process-out span {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .fx-process-out svg {
+    color: #7aff9b;
+    padding: 2px;
+    background: rgba(122, 255, 155, 0.1);
+    border-radius: 50%;
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+  }
+</style>

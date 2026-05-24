@@ -1,0 +1,121 @@
+---
+import { WHY_MATTERS } from '../../../data/webdev.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec sw-why" id="por-que" aria-labelledby="why-title">
+  <div class="fx-sec-glow fx-sec-glow-1" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="sw-why-wrap">
+      <div class="sw-why-side">
+        <Reveal className="fx-sec-eyebrow" client:visible>
+          <span class="fx-sec-eyebrow-dot"></span>
+          Por qué importa
+        </Reveal>
+        <Reveal as="h2" id="why-title" className="fx-sec-title" style={{ textAlign: 'left' }} delay={80} client:visible>
+          Un buen sitio web <em>marca la diferencia</em>.
+        </Reveal>
+        <Reveal className="fx-sec-sub" style={{ textAlign: 'left', margin: '0 0 28px' }} delay={160} client:visible>
+          Tu sitio es la primera impresión, el primer vendedor y el primer
+          filtro. Si está bien construido, todo lo que viene después es más
+          fácil.
+        </Reveal>
+        <Reveal delay={240} client:visible>
+          <div class="sw-why-card">
+            <div class="sw-why-card-l">Resultado típico</div>
+            <div class="sw-why-card-v">+30% conversiones</div>
+            <div class="sw-why-card-d">tras rediseño con foco en performance + SEO técnico</div>
+          </div>
+        </Reveal>
+      </div>
+
+      <div class="sw-why-list">
+        {WHY_MATTERS.map((w, i) => (
+          <Reveal delay={i * 100} className="sw-why-item" client:visible>
+            <div class="sw-why-n">{w.n}</div>
+            <div>
+              <h3 class="sw-why-t">{w.t}</h3>
+              <p class="sw-why-d">{w.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sw-why-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 64px);
+  }
+  @media (min-width: 980px) {
+    .sw-why-wrap { grid-template-columns: 1fr 1.4fr; }
+  }
+  .sw-why-card {
+    margin-top: 8px;
+    padding: 22px;
+    background: linear-gradient(135deg, rgba(122,161,255,.1), rgba(198,154,255,.04));
+    border: 1px solid rgba(122,161,255,.25);
+    border-radius: 14px;
+    max-width: 360px;
+  }
+  .sw-why-card-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .sw-why-card-v {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    background: linear-gradient(120deg, var(--accent), #c69aff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .sw-why-card-d {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .sw-why-list {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .sw-why-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+  .sw-why-item:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+  .sw-why-n {
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    padding-top: 4px;
+  }
+  .sw-why-t {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 8px;
+  }
+  .sw-why-d {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin: 0;
+  }
+</style>

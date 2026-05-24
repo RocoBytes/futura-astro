@@ -1,0 +1,321 @@
+---
+import { CIBER_CASES, CS_COLOR_MAP } from '../../../data/ciber.ts';
+import Reveal from '../../ui/Reveal.tsx';
+
+function getCaseVisualSVG(kind: string, accent: string): string {
+  const id = accent.replace('#', '');
+
+  if (kind === 'mfa') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="200" height="120" fill="url(#mfaBg-${id})" />
+      <defs>
+        <linearGradient id="mfaBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <!-- Shield -->
+      <path d="M100 20 L130 32 L130 60 Q130 84 100 100 Q70 84 70 60 L70 32 Z" fill="${accent}" fill-opacity=".14" stroke="${accent}" stroke-opacity=".5" stroke-width="1.5" />
+      <!-- Check inside shield -->
+      <path d="M88 58 L96 66 L112 50" stroke="${accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Corner lock circles -->
+      <circle cx="40" cy="30" r="9" fill="rgba(255,255,255,.06)" stroke="${accent}" stroke-opacity=".4" stroke-width="1" />
+      <path d="M37 30l2 2 4-4" stroke="${accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="160" cy="40" r="9" fill="rgba(255,255,255,.06)" stroke="${accent}" stroke-opacity=".4" stroke-width="1" />
+      <path d="M157 40l2 2 4-4" stroke="${accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="36" cy="90" r="9" fill="rgba(255,255,255,.06)" stroke="${accent}" stroke-opacity=".4" stroke-width="1" />
+      <path d="M33 90l2 2 4-4" stroke="${accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="166" cy="88" r="9" fill="rgba(255,255,255,.06)" stroke="${accent}" stroke-opacity=".4" stroke-width="1" />
+      <path d="M163 88l2 2 4-4" stroke="${accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Dashed connection lines -->
+      <line x1="49" y1="34" x2="70" y2="42" stroke="${accent}" stroke-opacity=".25" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="151" y1="44" x2="130" y2="50" stroke="${accent}" stroke-opacity=".25" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="45" y1="84" x2="70" y2="74" stroke="${accent}" stroke-opacity=".25" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="157" y1="84" x2="130" y2="76" stroke="${accent}" stroke-opacity=".25" stroke-width="1" stroke-dasharray="3 3" />
+    </svg>`;
+  }
+
+  if (kind === 'backup') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="200" height="120" fill="url(#backupBg-${id})" />
+      <defs>
+        <linearGradient id="backupBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <!-- Cloud -->
+      <path d="M70 38 Q60 38 56 46 Q44 46 44 58 Q44 70 56 70 L130 70 Q142 70 142 58 Q142 46 130 46 Q126 36 114 36 Q100 36 96 44 Q86 38 78 38 Q72 38 70 38 Z" fill="${accent}" fill-opacity=".12" stroke="${accent}" stroke-opacity=".4" stroke-width="1.5" />
+      <!-- Check in cloud -->
+      <path d="M86 58 L93 65 L106 52" stroke="${accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- 3 DB cylinders -->
+      <ellipse cx="46" cy="92" rx="14" ry="4" fill="rgba(255,255,255,.06)" stroke="${accent}" stroke-opacity=".35" stroke-width="1" />
+      <rect x="32" y="92" width="28" height="14" fill="rgba(255,255,255,.04)" stroke="${accent}" stroke-opacity=".25" stroke-width="1" />
+      <ellipse cx="46" cy="106" rx="14" ry="4" fill="rgba(255,255,255,.05)" stroke="${accent}" stroke-opacity=".25" stroke-width="1" />
+      <ellipse cx="100" cy="92" rx="14" ry="4" fill="rgba(255,255,255,.06)" stroke="${accent}" stroke-opacity=".35" stroke-width="1" />
+      <rect x="86" y="92" width="28" height="14" fill="rgba(255,255,255,.04)" stroke="${accent}" stroke-opacity=".25" stroke-width="1" />
+      <ellipse cx="100" cy="106" rx="14" ry="4" fill="rgba(255,255,255,.05)" stroke="${accent}" stroke-opacity=".25" stroke-width="1" />
+      <ellipse cx="154" cy="92" rx="14" ry="4" fill="rgba(255,255,255,.06)" stroke="${accent}" stroke-opacity=".35" stroke-width="1" />
+      <rect x="140" y="92" width="28" height="14" fill="rgba(255,255,255,.04)" stroke="${accent}" stroke-opacity=".25" stroke-width="1" />
+      <ellipse cx="154" cy="106" rx="14" ry="4" fill="rgba(255,255,255,.05)" stroke="${accent}" stroke-opacity=".25" stroke-width="1" />
+      <!-- Down arrows -->
+      <path d="M46 72 L46 86 M42 82 L46 86 L50 82" stroke="${accent}" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M100 72 L100 86 M96 82 L100 86 L104 82" stroke="${accent}" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M154 72 L154 86 M150 82 L154 86 L158 82" stroke="${accent}" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>`;
+  }
+
+  if (kind === 'awareness') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="200" height="120" fill="url(#awareBg-${id})" />
+      <defs>
+        <linearGradient id="awareBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <!-- Email envelope -->
+      <rect x="20" y="32" width="80" height="56" rx="4" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.15)" stroke-width="1" />
+      <path d="M20 42 L60 64 L100 42" stroke="rgba(255,255,255,.3)" stroke-width="1.5" fill="none" />
+      <!-- Phishing hook circle accent -->
+      <circle cx="92" cy="42" r="10" fill="${accent}" fill-opacity=".2" stroke="${accent}" stroke-opacity=".6" stroke-width="1.5" />
+      <text x="88" y="47" fill="${accent}" font-size="10" font-weight="700" font-family="monospace">!</text>
+      <!-- Chart area -->
+      <rect x="116" y="32" width="64" height="56" rx="4" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.1)" stroke-width="1" />
+      <text x="124" y="46" fill="${accent}" font-size="8" font-weight="700" font-family="monospace">CLICK RATE</text>
+      <!-- Decreasing bars (left-to-right, heights increasing means going from high to low rate) -->
+      <rect x="124" y="50" width="10" height="28" rx="1" fill="${accent}" fill-opacity=".6" />
+      <rect x="138" y="58" width="10" height="20" rx="1" fill="${accent}" fill-opacity=".45" />
+      <rect x="152" y="65" width="10" height="13" rx="1" fill="${accent}" fill-opacity=".3" />
+      <rect x="166" y="73" width="10" height="5" rx="1" fill="${accent}" fill-opacity=".2" />
+      <!-- Dashed trend line -->
+      <path d="M129 50 L176 78" stroke="${accent}" stroke-opacity=".4" stroke-width="1" stroke-dasharray="3 2" />
+    </svg>`;
+  }
+
+  // 'monitor'
+  return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="200" height="120" fill="url(#monitorBg-${id})" />
+    <defs>
+      <linearGradient id="monitorBg-${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+        <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <!-- Main chart rect -->
+    <rect x="14" y="14" width="172" height="54" rx="4" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.1)" stroke-width="1" />
+    <!-- Chart line 1 -->
+    <polyline points="20,54 40,44 60,50 80,34 100,40 120,28 140,36 160,24 180,30" stroke="${accent}" stroke-width="1.5" fill="none" stroke-opacity=".8" />
+    <!-- Chart line 2 -->
+    <polyline points="20,58 40,52 60,56 80,48 100,52 120,42 140,46 160,38 180,42" stroke="${accent}" stroke-width="1" fill="none" stroke-opacity=".4" />
+    <!-- Pulsing circle -->
+    <circle cx="160" cy="24" r="4" fill="#ff5f57" fill-opacity=".8">
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2s" repeatCount="indefinite" />
+    </circle>
+    <!-- 3 alert cards -->
+    <rect x="14" y="76" width="54" height="32" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" stroke-width="1" />
+    <circle cx="24" cy="88" r="5" fill="${accent}" fill-opacity=".8" />
+    <rect x="32" y="84" width="28" height="3" rx="1" fill="rgba(255,255,255,.4)" />
+    <text x="32" y="96" fill="${accent}" fill-opacity=".7" font-size="7" font-family="monospace">CONTAINED</text>
+    <rect x="74" y="76" width="54" height="32" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" stroke-width="1" />
+    <circle cx="84" cy="88" r="5" fill="#7aa1ff" fill-opacity=".8" />
+    <rect x="92" y="84" width="28" height="3" rx="1" fill="rgba(255,255,255,.4)" />
+    <text x="92" y="96" fill="#7aa1ff" fill-opacity=".7" font-size="7" font-family="monospace">REVIEWED</text>
+    <rect x="134" y="76" width="54" height="32" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" stroke-width="1" />
+    <circle cx="144" cy="88" r="5" fill="rgba(255,255,255,.3)" />
+    <rect x="152" y="84" width="28" height="3" rx="1" fill="rgba(255,255,255,.4)" />
+    <text x="152" y="96" fill="rgba(255,255,255,.5)" font-size="7" font-family="monospace">LOGGED</text>
+  </svg>`;
+}
+---
+
+<section class="fx-sec cs-cases" id="casos" aria-labelledby="cscases-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Casos reales
+      </Reveal>
+      <Reveal as="h2" id="cscases-title" className="fx-sec-title" delay={80} client:visible>
+        Casos reales, <em>incidentes que no ocurrieron</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Cuatro empresas chilenas que invirtieron en prevención el último año. Métricas concretas de lo que dejó de pasar.
+      </Reveal>
+    </div>
+
+    <div class="cs-cases-grid">
+      {CIBER_CASES.map((c, i) => {
+        const col = CS_COLOR_MAP[c.color];
+        return (
+          <Reveal
+            delay={i * 100}
+            className="cs-case-card"
+            style={{
+              '--cc-a': col.a,
+              '--cc-b': col.b,
+              '--cc-border': col.border,
+              '--cc-accent': col.accent,
+            }}
+            client:visible
+          >
+            <div class="cs-case-visual">
+              <Fragment set:html={getCaseVisualSVG(c.visual, col.accent)} />
+              <div class="cs-case-type">{c.type}</div>
+            </div>
+            <div class="cs-case-body">
+              <div class="cs-case-head">
+                <h3 class="cs-case-client">{c.client}</h3>
+                <div class="cs-case-industry">{c.industry}</div>
+              </div>
+              <p class="cs-case-summary">{c.summary}</p>
+
+              <div class="cs-case-metrics" aria-label="Métricas del proyecto">
+                {c.metrics.map((m) => (
+                  <div class="cs-case-metric">
+                    <div class="cs-case-metric-v">{m.v}</div>
+                    <div class="cs-case-metric-l">{m.l}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div class="cs-case-foot">
+                <div class="cs-case-tags" role="list" aria-label="Tecnologías usadas">
+                  {c.tags.map(t => <span class="cs-case-tag" role="listitem">{t}</span>)}
+                </div>
+                <a href="#contacto" class="cs-case-link" aria-label={`Consultar sobre proyecto: ${c.client}`}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs-cases-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 720px) { .cs-cases-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .cs-case-card {
+    position: relative;
+    background: linear-gradient(135deg, var(--cc-a, rgba(255,255,255,.04)), var(--cc-b, rgba(255,255,255,.01)));
+    border: 1px solid var(--cc-border, var(--border));
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .35s, box-shadow .35s;
+  }
+  .cs-case-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px -16px rgba(0,0,0,.5), 0 0 0 1px var(--cc-border);
+  }
+
+  .cs-case-visual {
+    position: relative;
+    height: 180px;
+    background: rgba(0,0,0,.2);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .cs-case-visual svg { width: 100%; height: 100%; display: block; }
+  .cs-case-type {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(7,10,20,.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--cc-border);
+    color: var(--cc-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .cs-case-body { padding: 24px; }
+  .cs-case-head {
+    display: flex; flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .cs-case-client {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .cs-case-industry {
+    font-size: 12px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .cs-case-summary {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+  }
+
+  .cs-case-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .cs-case-metric-v {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--cc-accent);
+    line-height: 1;
+  }
+  .cs-case-metric-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 6px;
+  }
+
+  .cs-case-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .cs-case-tags {
+    display: flex; flex-wrap: wrap; gap: 5px;
+  }
+  .cs-case-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-3);
+  }
+  .cs-case-link {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--cc-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cc-accent);
+    transition: background .2s, transform .2s;
+  }
+  .cs-case-link:hover {
+    background: var(--cc-a);
+    transform: translateX(2px);
+  }
+</style>

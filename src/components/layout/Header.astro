@@ -1,0 +1,129 @@
+---
+import MobileMenu from './MobileMenu.tsx';
+import CtaDropdown from './CtaDropdown.tsx';
+
+const NAV_LINKS = [
+  { label: 'Servicios', href: '/#servicios' },
+  { label: 'Trabajo', href: '/#trabajo' },
+  { label: 'Proceso', href: '/#proceso' },
+  { label: 'Contacto', href: '/#contacto' },
+];
+---
+
+<header class="fx-header" id="header">
+  <div class="fx-header-inner">
+    <a href="/" class="fx-logo" aria-label="Futura SpA — Inicio">
+      FUTURA
+    </a>
+
+    <nav class="fx-nav-links" aria-label="Navegación principal">
+      {NAV_LINKS.map(link => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+
+    <CtaDropdown client:load />
+
+    <MobileMenu links={NAV_LINKS} client:load />
+  </div>
+</header>
+
+<style>
+  .fx-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s;
+    border-bottom: 1px solid transparent;
+  }
+
+  .fx-header.scrolled {
+    background: rgba(7, 10, 20, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-color: var(--border);
+  }
+
+  .fx-header-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 22px var(--pad-x);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .fx-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: linear-gradient(120deg, #fff 0%, #fff 40%, var(--accent) 50%, #fff 60%, #fff 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: logo-shimmer 8s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes logo-shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  .fx-nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .fx-nav-links a {
+    position: relative;
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+
+  .fx-nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s;
+  }
+
+  .fx-nav-links a:hover {
+    color: var(--ink);
+  }
+
+  .fx-nav-links a:hover::after {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 800px) {
+    .fx-nav-links {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('header');
+  const onScroll = () => {
+    if (header) {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

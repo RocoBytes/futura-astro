@@ -1,0 +1,252 @@
+---
+import { COMPANY } from '../../data/company.ts';
+import { SERVICES } from '../../data/services.ts';
+---
+
+<footer class="fx-footer">
+  <div class="fx-footer-inner">
+    <div class="fx-footer-top">
+      <div class="fx-footer-brand">
+        <div class="fx-logo">FUTURA</div>
+        <p class="fx-footer-tagline">
+          Startup chilena de tecnología y digitalización. Acompañamos a
+          Pymes y empresas en crecimiento con soluciones técnicas a medida,
+          soporte continuo y trato cercano.
+        </p>
+        <div class="fx-footer-social">
+          <a href="https://www.instagram.com/agencia.digital.futura/" class="fx-footer-social-l" aria-label="Instagram" target="_blank" rel="noopener noreferrer">IG</a>
+          <a href="https://www.facebook.com/profile.php?id=61576535625777" class="fx-footer-social-l" aria-label="Facebook" target="_blank" rel="noopener noreferrer">FB</a>
+          <a href="https://www.linkedin.com/company/agencia-digital-futura" class="fx-footer-social-l" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">LI</a>
+        </div>
+      </div>
+
+      <div class="fx-footer-cols">
+        <div class="fx-footer-col">
+          <div class="fx-footer-col-t">Servicios</div>
+          <ul>
+            {SERVICES.map(s => (
+              <li><a href={`/servicios/${s.slug}`}>{s.title}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div class="fx-footer-col">
+          <div class="fx-footer-col-t">Empresa</div>
+          <ul>
+            <li><a href="/nosotros">Sobre Futura</a></li>
+            <li><a href="/#trabajo">Casos de éxito</a></li>
+            <li><a href="/#proceso">Proceso</a></li>
+            <li><a href="/#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="fx-footer-col">
+          <div class="fx-footer-col-t">Contacto</div>
+          <ul>
+            <li><a href="/contacto#formulario">Formulario de contacto</a></li>
+            <li><a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`}>{COMPANY.phone}</a></li>
+            <li><a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp directo</a></li>
+          </ul>
+        </div>
+        <div class="fx-footer-col">
+          <div class="fx-footer-col-t">Ubicación</div>
+          <ul>
+            <li><span>Antonio Bellet 193</span></li>
+            <li><span>Oficina 1210</span></li>
+            <li><span>Providencia, Santiago</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fx-footer-bottom">
+      <div>© 2026 Futura SpA · Todos los derechos reservados.</div>
+      <div class="fx-footer-legal">
+        <a href="/terminos">Términos</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/privacidad#almacenamiento">Cookies</a>
+      </div>
+    </div>
+
+    <div class="fx-footer-mark" aria-hidden="true">
+      FUTURA<span>.CL</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .fx-footer {
+    background: linear-gradient(180deg, var(--bg) 0%, #04060f 100%);
+    border-top: 1px solid var(--border);
+    padding: clamp(56px, 8vw, 96px) var(--pad-x) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fx-footer-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .fx-footer-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  @media (min-width: 900px) {
+    .fx-footer-top {
+      grid-template-columns: 1.4fr 2.6fr;
+      gap: 64px;
+    }
+  }
+
+  .fx-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: linear-gradient(120deg, #fff 0%, #fff 40%, var(--accent) 50%, #fff 60%, #fff 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: logo-shimmer 8s linear infinite;
+    display: inline-block;
+    margin-bottom: 18px;
+  }
+
+  @keyframes logo-shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  .fx-footer-tagline {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 320px;
+    margin: 0 0 24px;
+  }
+
+  .fx-footer-social {
+    display: flex;
+    gap: 8px;
+  }
+
+  .fx-footer-social-l {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ink-2);
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .fx-footer-social-l:hover {
+    background: rgba(122, 161, 255, 0.15);
+    border-color: rgba(122, 161, 255, 0.4);
+    color: var(--ink);
+  }
+
+  .fx-footer-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  @media (min-width: 760px) {
+    .fx-footer-cols {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+  }
+
+  .fx-footer-col-t {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+
+  .fx-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .fx-footer-col a,
+  .fx-footer-col span {
+    font-size: 13px;
+    color: var(--ink-2);
+    transition: color 0.2s;
+  }
+
+  .fx-footer-col a:hover {
+    color: var(--ink);
+  }
+
+  .fx-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .fx-footer-legal {
+    display: flex;
+    gap: 20px;
+  }
+
+  .fx-footer-legal a {
+    color: var(--ink-3);
+    transition: color 0.2s;
+  }
+
+  .fx-footer-legal a:hover {
+    color: var(--ink);
+  }
+
+  .fx-footer-mark {
+    font-family: var(--font-display);
+    font-size: clamp(80px, 18vw, 240px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 0.85;
+    text-align: center;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, rgba(122, 161, 255, 0.18), rgba(122, 161, 255, 0.02));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-top: 24px;
+    margin-bottom: -10px;
+    user-select: none;
+    pointer-events: none;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .fx-footer-mark span {
+    background: linear-gradient(180deg, var(--accent), rgba(122, 161, 255, 0.1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+</style>

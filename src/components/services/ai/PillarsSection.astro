@@ -1,0 +1,182 @@
+---
+import { AI_PILLARS } from '../../../data/ai.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec ai-pillars" id="pilares" aria-labelledby="aipillars-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Pilares del servicio
+      </Reveal>
+      <Reveal as="h2" id="aipillars-title" className="fx-sec-title" delay={80} client:visible>
+        Cuatro capacidades, <em>un solo partner</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Chatbots, automatizaciones, copilots y conexión con sus sistemas actuales. Sin silos, sin múltiples proveedores.
+      </Reveal>
+    </div>
+
+    <div class="ai-pillars-grid">
+      {AI_PILLARS.map((pillar, i) => (
+        <Reveal delay={i * 80} className={`ai-pillar-card${pillar.featured ? ' ai-pillar-card--feat' : ''}`} client:visible>
+          <div class="ai-pillar-top">
+            <div class="ai-pillar-icon">
+              <Fragment set:html={pillar.iconSvg} />
+            </div>
+            <span class="ai-pillar-tag">{pillar.tag}</span>
+          </div>
+          <h3 class="ai-pillar-t">{pillar.t}</h3>
+          <p class="ai-pillar-d">{pillar.d}</p>
+          <ul class="ai-pillar-feats">
+            {pillar.feats.map(f => (
+              <li>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path d="M5 12l5 5L20 7" />
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <div class="ai-pillar-foot">
+            <span class="ai-pillar-time-l">Tiempo estimado</span>
+            <span class="ai-pillar-time-v">{pillar.time}</span>
+          </div>
+          {pillar.featured && <div class="ai-pillar-badge" aria-label="Más solicitado">★ Top demanda</div>}
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) { .ai-pillars-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .ai-pillars-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .ai-pillar-card {
+    position: relative;
+    padding: 26px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column;
+    gap: 14px;
+    transition: transform .3s, background .3s, border-color .3s;
+    overflow: hidden;
+  }
+  .ai-pillar-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(94,229,255,.08) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+  .ai-pillar-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.05);
+    border-color: rgba(94,229,255,.25);
+  }
+  .ai-pillar-card:hover::before { opacity: 1; }
+  .ai-pillar-card--feat {
+    background: linear-gradient(135deg, rgba(94,229,255,.1), rgba(198,154,255,.04));
+    border-color: rgba(94,229,255,.28);
+  }
+
+  .ai-pillar-top {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ai-pillar-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(94,229,255,.18), rgba(198,154,255,.08));
+    border: 1px solid rgba(94,229,255,.28);
+    display: flex; align-items: center; justify-content: center;
+    color: #5ee5ff;
+    transition: transform .35s;
+  }
+  .ai-pillar-icon :global(svg) { width: 22px; height: 22px; }
+  .ai-pillar-card:hover .ai-pillar-icon { transform: rotate(-6deg) scale(1.05); }
+  .ai-pillar-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .ai-pillar-card--feat .ai-pillar-tag {
+    background: rgba(94,229,255,.12);
+    border-color: rgba(94,229,255,.25);
+    color: var(--ink);
+  }
+  .ai-pillar-t {
+    font-size: 22px; font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .ai-pillar-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .ai-pillar-feats {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column;
+    gap: 8px; flex: 1;
+  }
+  .ai-pillar-feats li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .ai-pillar-feats svg {
+    flex-shrink: 0;
+    padding: 3px;
+    background: rgba(122,255,155,.12);
+    border-radius: 50%;
+    color: #7aff9b;
+    width: 18px; height: 18px;
+  }
+  .ai-pillar-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .ai-pillar-time-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .ai-pillar-time-v {
+    font-size: 13px; color: var(--ink);
+    font-weight: 600;
+  }
+  .ai-pillar-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #5ee5ff, #c69aff);
+    color: #060814;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+</style>

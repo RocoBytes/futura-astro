@@ -1,0 +1,123 @@
+---
+import { CIBER_PROCESS } from '../../../data/ciber.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec cs-process" id="proceso" aria-labelledby="csprocess-title">
+  <div class="cs-process-glow" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Cómo funciona
+      </Reveal>
+      <Reveal as="h2" id="csprocess-title" className="fx-sec-title" delay={80} client:visible>
+        Seis pasos, <em>un plan claro</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Un proceso ordenado que empieza por entender el riesgo real antes de proponer cualquier herramienta.
+      </Reveal>
+    </div>
+
+    <div class="cs-process-grid">
+      {CIBER_PROCESS.map((s, i) => (
+        <Reveal delay={i * 80} className="cs-process-card" client:visible>
+          <div class="cs-process-n" aria-hidden="true">{s.n}</div>
+          <div class="cs-process-line" aria-hidden="true"></div>
+          <h3 class="cs-process-t">{s.t}</h3>
+          <p class="cs-process-d">{s.d}</p>
+          <div class="cs-process-out">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <path d="M5 12l5 5L20 7" />
+            </svg>
+            <span>{s.out}</span>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs-process {
+    position: relative;
+  }
+  .cs-process-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 80% 50%, rgba(122,255,155,.4), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: .3;
+  }
+
+  .cs-process-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) { .cs-process-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .cs-process-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .cs-process-card {
+    position: relative;
+    padding: 28px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    transition: transform .3s, background .3s, border-color .3s;
+    overflow: hidden;
+  }
+  .cs-process-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.05);
+    border-color: rgba(122,255,155,.28);
+  }
+  .cs-process-n {
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(180deg, #7aff9b, rgba(122,255,155,.12));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .cs-process-line {
+    width: 40px; height: 2px;
+    background: linear-gradient(90deg, #7aff9b, transparent);
+    margin-bottom: 16px;
+  }
+  .cs-process-t {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
+  }
+  .cs-process-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 20px;
+  }
+  .cs-process-out {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .cs-process-out svg {
+    padding: 2px;
+    background: rgba(122,255,155,.12);
+    border-radius: 50%;
+    color: #7aff9b;
+    width: 16px; height: 16px;
+  }
+  .cs-process-out span {
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>

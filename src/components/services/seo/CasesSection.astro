@@ -1,0 +1,354 @@
+---
+import { SM_CASES, SM_COLOR_MAP } from '../../../data/seo.ts';
+import Reveal from '../../ui/Reveal.tsx';
+
+function getCaseSEOSVG(kind: string, accent: string, uid: string): string {
+  if (kind === 'serp') {
+    const rows = [
+      { y: 30, r: '#4', t: 'competidor-a.cl', dim: true },
+      { y: 48, r: '#3', t: 'competidor-b.cl', dim: true },
+      { y: 66, r: '#2', t: 'competidor-c.cl', dim: true },
+      { y: 88, r: '#1', t: 'andes.cl ✦', dim: false },
+    ];
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="120" fill="url(#smSerpBg-${uid})"/>
+      <defs>
+        <linearGradient id="smSerpBg-${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect x="12" y="10" width="176" height="14" rx="7" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
+      <circle cx="20" cy="17" r="2.5" fill="rgba(255,255,255,.4)" stroke="rgba(255,255,255,.5)"/>
+      <text x="28" y="20" fill="rgba(255,255,255,.7)" font-size="6" font-family="monospace">distribuidor cajas santiago</text>
+      ${rows.map(row => `<g>
+        <rect x="12" y="${row.y}" width="176" height="${row.dim ? 14 : 18}" rx="3"
+              fill="${row.dim ? 'rgba(255,255,255,.04)' : accent}" fill-opacity="${row.dim ? 1 : .18}"
+              stroke="${row.dim ? 'rgba(255,255,255,.08)' : accent}" stroke-opacity="${row.dim ? 1 : .5}"/>
+        <rect x="16" y="${row.y + (row.dim ? 3 : 5)}" width="14" height="8" rx="2"
+              fill="${row.dim ? 'rgba(255,255,255,.05)' : accent}"/>
+        <text x="20" y="${row.y + (row.dim ? 9 : 11)}" font-size="6" font-family="monospace" font-weight="700"
+              fill="${row.dim ? 'rgba(255,255,255,.4)' : '#06120a'}">${row.r}</text>
+        <text x="36" y="${row.y + (row.dim ? 9 : 11)}" font-size="6" font-family="monospace"
+              fill="${row.dim ? 'rgba(255,255,255,.5)' : accent}">${row.t}</text>
+        ${!row.dim ? `<text x="36" y="${row.y + 17}" font-size="5" font-family="monospace" fill="rgba(255,255,255,.7)">Distribuidor mayorista · 30 años</text>` : ''}
+      </g>`).join('')}
+      <path d="M180 90 L180 36 M174 42 L180 36 L186 42" stroke="${accent}" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  if (kind === 'local') {
+    const pins = [
+      { x: 60, y: 50, main: true },
+      { x: 130, y: 42, main: false },
+      { x: 160, y: 80, main: false },
+      { x: 30, y: 90, main: false },
+    ];
+    const stars = Array.from({ length: 5 }, (_, i) =>
+      `<path d="M${i * 8} 4 l1.4 2.8 l3 .4 l-2.2 2 l.6 3 l-2.8 -1.6 l-2.8 1.6 l.6 -3 l-2.2 -2 l3 -.4 z" fill="#ffd97a"/>`
+    ).join('');
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="120" fill="url(#smLocBg-${uid})"/>
+      <defs>
+        <linearGradient id="smLocBg-${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g stroke="rgba(255,255,255,.08)" stroke-width="1" fill="none">
+        <path d="M0 30 L200 38"/>
+        <path d="M0 70 L200 62"/>
+        <path d="M40 0 L46 120"/>
+        <path d="M120 0 L116 120"/>
+        <path d="M160 0 L164 120"/>
+      </g>
+      <g stroke="rgba(255,255,255,.04)" stroke-width="6" fill="none">
+        <path d="M0 30 L200 38"/>
+        <path d="M0 70 L200 62"/>
+      </g>
+      ${pins.map(p => `<g>
+        <circle cx="${p.x}" cy="${p.y}" r="${p.main ? 14 : 6}" fill="${p.main ? accent : 'rgba(255,255,255,.1)'}" fill-opacity="${p.main ? .25 : 1}"/>
+        <path d="M${p.x} ${p.y - 8} C ${p.x - 5} ${p.y - 8}, ${p.x - 5} ${p.y - 2}, ${p.x} ${p.y + 4} C ${p.x + 5} ${p.y - 2}, ${p.x + 5} ${p.y - 8}, ${p.x} ${p.y - 8} Z"
+              fill="${p.main ? accent : 'rgba(255,255,255,.5)'}"/>
+        <circle cx="${p.x}" cy="${p.y - 5}" r="1.5" fill="#06120a"/>
+      </g>`).join('')}
+      <g>
+        <rect x="92" y="76" width="98" height="38" rx="4" fill="rgba(7,10,20,.92)" stroke="${accent}" stroke-opacity=".4"/>
+        <text x="96" y="86" fill="${accent}" font-size="6" font-weight="700">CLÍNICA SAN RAFAEL</text>
+        <text x="96" y="93" fill="rgba(255,255,255,.7)" font-size="5">Av. Apoquindo 1234, Las Condes</text>
+        <g transform="translate(96 96)">${stars}<text x="48" y="10" fill="rgba(255,255,255,.85)" font-size="5" font-weight="700">4.8 · 482 reseñas</text></g>
+        <rect x="96" y="108" width="34" height="4" rx="2" fill="${accent}"/>
+        <text x="100" y="112" font-size="3.5" fill="#06120a" font-weight="700">LLAMAR</text>
+      </g>
+    </svg>`;
+  }
+
+  if (kind === 'aio') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="120" fill="url(#smAioBg-${uid})"/>
+      <defs>
+        <linearGradient id="smAioBg-${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect x="10" y="10" width="180" height="100" rx="6" fill="rgba(7,10,20,.85)" stroke="${accent}" stroke-opacity=".35"/>
+      <g transform="translate(16 18)">
+        <circle cx="6" cy="6" r="5" fill="${accent}"/>
+        <path d="M6 3 L7 5 L9 5.5 L7.5 7 L8 9 L6 8 L4 9 L4.5 7 L3 5.5 L5 5 Z" fill="#06120a"/>
+        <text x="18" y="9" fill="${accent}" font-size="6.5" font-family="monospace" font-weight="700">AI OVERVIEW · CHATGPT</text>
+      </g>
+      <g transform="translate(16 32)">
+        <text fill="rgba(255,255,255,.85)" font-size="6.5">
+          <tspan x="0" dy="0">Para asesoría legal en derecho</tspan>
+          <tspan x="0" dy="9">corporativo en Chile, </tspan>
+          <tspan fill="${accent}" font-weight="700">Estudio Norte</tspan>
+          <tspan x="0" dy="9">destaca por su experiencia en</tspan>
+          <tspan x="0" dy="9">M&amp;A, contratos tecnológicos y</tspan>
+          <tspan x="0" dy="9">litigios complejos.</tspan>
+        </text>
+      </g>
+      <g transform="translate(16 86)">
+        <text fill="rgba(255,255,255,.4)" font-size="5" font-family="monospace" font-weight="700">FUENTES CITADAS:</text>
+        <g transform="translate(0 4)">
+          <rect width="50" height="10" rx="5" fill="${accent}"/>
+          <circle cx="5" cy="5" r="2" fill="#06120a"/>
+          <text x="11" y="7" font-size="5" font-weight="700" fill="#06120a">norte-legal.cl</text>
+        </g>
+        <g transform="translate(54 4)">
+          <rect width="44" height="10" rx="5" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.15)"/>
+          <text x="6" y="7" font-size="5" fill="rgba(255,255,255,.5)">linkedin.com</text>
+        </g>
+        <g transform="translate(102 4)">
+          <rect width="36" height="10" rx="5" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.15)"/>
+          <text x="6" y="7" font-size="5" fill="rgba(255,255,255,.5)">cnnchile</text>
+        </g>
+      </g>
+      <g transform="translate(146 16)">
+        <rect width="42" height="10" rx="5" fill="${accent}" fill-opacity=".2" stroke="${accent}" stroke-opacity=".5"/>
+        <circle cx="5" cy="5" r="1.5" fill="${accent}">
+          <animate attributeName="opacity" values="1;.3;1" dur="1.5s" repeatCount="indefinite"/>
+        </circle>
+        <text x="9" y="7" font-size="5" font-weight="700" fill="${accent}">CITA EN VIVO</text>
+      </g>
+    </svg>`;
+  }
+
+  // 'cro'
+  const steps = [
+    { y: 12, w: 78, t: 'Impresiones', v: '184K' },
+    { y: 28, w: 64, t: 'Clics', v: '7.2K' },
+    { y: 44, w: 48, t: 'Leads', v: '618' },
+    { y: 60, w: 30, t: 'Ventas', v: '142' },
+  ];
+  return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice">
+    <rect width="200" height="120" fill="url(#smCroBg-${uid})"/>
+    <defs>
+      <linearGradient id="smCroBg-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${accent}" stop-opacity=".15"/>
+        <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(12 14)">
+      <text x="0" y="6" fill="rgba(255,255,255,.5)" font-size="5" font-family="monospace" font-weight="700">EMBUDO · 30D</text>
+      ${steps.map((step, i) => `<g>
+        <rect x="0" y="${step.y}" width="${step.w}" height="12" rx="2" fill="${accent}" fill-opacity="${0.5 - i * 0.08}"/>
+        <text x="4" y="${step.y + 8}" font-size="5" font-weight="700" fill="#06120a">${step.t}</text>
+        <text x="${step.w + 4}" y="${step.y + 8}" font-size="5" font-family="monospace" fill="rgba(255,255,255,.8)">${step.v}</text>
+      </g>`).join('')}
+    </g>
+    <g transform="translate(110 14)">
+      <rect width="80" height="92" rx="5" fill="rgba(7,10,20,.6)" stroke="${accent}" stroke-opacity=".3"/>
+      <text x="6" y="11" fill="rgba(255,255,255,.5)" font-size="5" font-family="monospace" font-weight="700">ROAS · MES</text>
+      <text x="6" y="32" fill="${accent}" font-size="22" font-weight="800" font-family="monospace">6.2x</text>
+      <rect x="6" y="36" width="68" height="2" fill="${accent}" fill-opacity=".4"/>
+      <g transform="translate(6 44)">
+        <polyline points="0,28 10,24 20,20 30,22 40,14 50,16 60,8 68,4"
+                  fill="none" stroke="${accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="0,28 10,24 20,20 30,22 40,14 50,16 60,8 68,4 68,32 0,32"
+                  fill="${accent}" fill-opacity=".15"/>
+      </g>
+      <text x="6" y="88" fill="rgba(255,255,255,.6)" font-size="5">+34% conv · −51% CPL</text>
+    </g>
+  </svg>`;
+}
+---
+
+<section class="fx-sec sm-cases" id="casos" aria-labelledby="smcases-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Casos reales
+      </Reveal>
+      <Reveal as="h2" id="smcases-title" className="fx-sec-title" delay={80} client:visible>
+        Clientes que ya están <em>posicionando</em>, no probando.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Cuatro estrategias en producción. Métricas medidas en GA4, Search Console y CRM del cliente — no en una planilla del proveedor.
+      </Reveal>
+    </div>
+
+    <div class="sm-cases-grid">
+      {SM_CASES.map((c, i) => {
+        const col = SM_COLOR_MAP[c.color];
+        const uid = col.accent.replace('#', '');
+        const svgHtml = getCaseSEOSVG(c.visual, col.accent, uid);
+        return (
+          <Reveal
+            delay={i * 100}
+            className="sm-case-card"
+            style={`--cc-a:${col.a};--cc-b:${col.b};--cc-border:${col.border};--cc-accent:${col.accent}`}
+            client:visible
+          >
+            <div class="sm-case-visual">
+              <Fragment set:html={svgHtml} />
+              <div class="sm-case-type">{c.type}</div>
+            </div>
+            <div class="sm-case-body">
+              <div class="sm-case-head">
+                <h3 class="sm-case-client">{c.client}</h3>
+                <div class="sm-case-industry">{c.industry}</div>
+              </div>
+              <p class="sm-case-summary">{c.summary}</p>
+              <div class="sm-case-metrics">
+                {c.metrics.map(m => (
+                  <div class="sm-case-metric">
+                    <div class="sm-case-metric-v">{m.v}</div>
+                    <div class="sm-case-metric-l">{m.l}</div>
+                  </div>
+                ))}
+              </div>
+              <div class="sm-case-foot">
+                <div class="sm-case-tags">
+                  {c.tags.map(t => <span class="sm-case-tag">{t}</span>)}
+                </div>
+                <a href="/contacto" class="sm-case-link" aria-label={`Ver caso ${c.client}`}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sm-cases-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 720px) { .sm-cases-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .sm-case-card {
+    position: relative;
+    background: linear-gradient(135deg, var(--cc-a, rgba(255,255,255,.04)), var(--cc-b, rgba(255,255,255,.01)));
+    border: 1px solid var(--cc-border, var(--border));
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .35s, box-shadow .35s;
+  }
+  .sm-case-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px -16px rgba(0,0,0,.5), 0 0 0 1px var(--cc-border);
+  }
+  .sm-case-visual {
+    position: relative;
+    height: 180px;
+    background: rgba(0,0,0,.2);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .sm-case-visual :global(svg) { width: 100%; height: 100%; display: block; }
+  .sm-case-type {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(7,10,20,.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--cc-border);
+    color: var(--cc-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sm-case-body { padding: 24px; }
+  .sm-case-head {
+    display: flex; flex-direction: column; gap: 4px;
+    margin-bottom: 12px;
+  }
+  .sm-case-client {
+    font-size: 20px; font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .sm-case-industry {
+    font-size: 12px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sm-case-summary {
+    font-size: 14px; line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+  }
+  .sm-case-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .sm-case-metric-v {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--cc-accent);
+    line-height: 1;
+  }
+  .sm-case-metric-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 6px;
+  }
+  .sm-case-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .sm-case-tags {
+    display: flex; flex-wrap: wrap; gap: 5px;
+  }
+  .sm-case-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-3);
+  }
+  .sm-case-link {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--cc-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cc-accent);
+    transition: background .2s, transform .2s;
+  }
+  .sm-case-link:hover {
+    background: var(--cc-a);
+    transform: translateX(2px);
+  }
+</style>

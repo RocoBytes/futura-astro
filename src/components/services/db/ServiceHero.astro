@@ -1,0 +1,727 @@
+---
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="db-hero">
+  <div class="db-hero-bg" aria-hidden="true"></div>
+  <div class="db-hero-grid" aria-hidden="true"></div>
+  <div class="db-hero-rings" aria-hidden="true">
+    <span class="db-ring db-ring-1"></span>
+    <span class="db-ring db-ring-2"></span>
+    <span class="db-ring db-ring-3"></span>
+  </div>
+
+  <div class="db-hero-inner">
+    <div class="db-hero-left">
+      <nav class="db-breadcrumb" aria-label="Migas de pan">
+        <a href="/">Inicio</a>
+        <span class="db-bc-sep" aria-hidden="true">/</span>
+        <a href="/#servicios">Servicios</a>
+        <span class="db-bc-sep" aria-hidden="true">/</span>
+        <span class="db-bc-current" aria-current="page">Bases de Datos</span>
+      </nav>
+
+      <div class="db-eyebrow">
+        <span class="db-eyebrow-dot" aria-hidden="true"></span>
+        Servicio · 06
+      </div>
+
+      <h1 class="db-headline">
+        Su <em>DBA</em> dedicado,<br />
+        sin contratar un TI propio.
+      </h1>
+
+      <p class="db-sub">
+        Cuidamos sus <strong>bases de datos</strong> como si fueran nuestras:
+        respaldos diarios, monitoreo, optimización y mejoras continuas.
+        Usted dirige su negocio; nosotros nos aseguramos que la información
+        esté <strong>siempre disponible, rápida y a salvo</strong>.
+      </p>
+
+      <div class="db-ctas">
+        <a href="/contacto" class="fx-btn fx-btn-primary" data-contact>
+          Revisar mi base gratis
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href="#explica" class="fx-btn">¿Qué hace un DBA?</a>
+      </div>
+
+      <div class="db-trust" role="list" aria-label="Indicadores de calidad">
+        <div class="db-trust-item" role="listitem">
+          <div class="db-trust-n">99.97%</div>
+          <div class="db-trust-l">uptime garantizado</div>
+        </div>
+        <div class="db-trust-sep" aria-hidden="true"></div>
+        <div class="db-trust-item" role="listitem">
+          <div class="db-trust-n">Diario</div>
+          <div class="db-trust-l">respaldos automáticos</div>
+        </div>
+        <div class="db-trust-sep" aria-hidden="true"></div>
+        <div class="db-trust-item" role="listitem">
+          <div class="db-trust-n db-trust-n--sm">Oracle · HANA · AWS · GCP</div>
+          <div class="db-trust-l">certificados</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="db-hero-right" aria-hidden="true">
+      <!-- DB Health Mockup -->
+      <div class="db-mock-stack">
+        <div class="db-mock-back"></div>
+
+        <div class="db-mock">
+          <div class="db-mock-bar">
+            <div class="db-mock-bar-l">
+              <span class="db-mock-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v6c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                  <path d="M3 11v6c0 1.66 4 3 9 3s9-1.34 9-3v-6" />
+                </svg>
+              </span>
+              <span class="db-mock-bar-t">DB Health · Futura</span>
+            </div>
+            <div class="db-mock-bar-r">
+              <span class="db-mock-status">
+                <span class="db-mock-status-dot"></span>
+                Todo en orden
+              </span>
+            </div>
+          </div>
+
+          <div class="db-mock-body">
+            <!-- Hero stat -->
+            <div class="db-mock-hero">
+              <div class="db-mock-hero-l">
+                <div class="db-mock-hero-label">Estado general</div>
+                <div class="db-mock-hero-value">Tu base está sana ✓</div>
+                <div class="db-mock-hero-sub">3 bases monitoreadas · sin incidentes</div>
+              </div>
+              <div class="db-mock-hero-ring">
+                <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">
+                  <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4" />
+                  <circle cx="24" cy="24" r="20" fill="none" stroke="#5ee5d8" stroke-width="4"
+                    stroke-dasharray="125.6" stroke-dashoffset="3" stroke-linecap="round"
+                    transform="rotate(-90 24 24)" />
+                  <text x="24" y="27" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">99%</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Mini stats -->
+            <div class="db-mock-stats">
+              <div class="db-mock-stat">
+                <div class="db-mock-stat-icon">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M21 12a9 9 0 1 1-9-9" />
+                    <path d="M21 3v6h-6" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="db-mock-stat-l">Respaldo</div>
+                  <div class="db-mock-stat-v">Hoy · 03:00</div>
+                </div>
+              </div>
+              <div class="db-mock-stat">
+                <div class="db-mock-stat-icon db-mock-stat-icon--t">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="db-mock-stat-l">Tiempo medio</div>
+                  <div class="db-mock-stat-v">42ms</div>
+                </div>
+              </div>
+              <div class="db-mock-stat">
+                <div class="db-mock-stat-icon db-mock-stat-icon--c">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12l5 5L20 7" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="db-mock-stat-l">Incidentes</div>
+                  <div class="db-mock-stat-v">0 · 30 días</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active databases list -->
+            <div class="db-mock-list">
+              <div class="db-mock-list-h">
+                <span>Bases activas</span>
+                <span class="db-mock-list-sub">3 / 3 en línea</span>
+              </div>
+
+              <div class="db-mock-row">
+                <span class="db-mock-row-logo db-mock-row-logo--pg">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                    <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+                  </svg>
+                </span>
+                <div class="db-mock-row-body">
+                  <div class="db-mock-row-t">postgres-prod</div>
+                  <div class="db-mock-row-sub">PostgreSQL 16 · Neon</div>
+                </div>
+                <div class="db-mock-row-meter">
+                  <div class="db-mock-row-meter-bar" style="width: 64%; background: #5ee5d8;"></div>
+                </div>
+                <span class="db-mock-row-tag db-mock-row-tag--g">12.4 GB</span>
+              </div>
+
+              <div class="db-mock-row">
+                <span class="db-mock-row-logo db-mock-row-logo--my">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                    <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+                  </svg>
+                </span>
+                <div class="db-mock-row-body">
+                  <div class="db-mock-row-t">mysql-ecommerce</div>
+                  <div class="db-mock-row-sub">MariaDB 11 · AWS RDS</div>
+                </div>
+                <div class="db-mock-row-meter">
+                  <div class="db-mock-row-meter-bar" style="width: 38%; background: #ffb648;"></div>
+                </div>
+                <span class="db-mock-row-tag">7.1 GB</span>
+              </div>
+
+              <div class="db-mock-row">
+                <span class="db-mock-row-logo db-mock-row-logo--mg">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                    <path d="M12 2c-.5 4 2 7 2 11s-2 7-2 9c0-2-2-5-2-9s2-7 2-11z" />
+                  </svg>
+                </span>
+                <div class="db-mock-row-body">
+                  <div class="db-mock-row-t">mongo-eventos</div>
+                  <div class="db-mock-row-sub">MongoDB Atlas · GCP</div>
+                </div>
+                <div class="db-mock-row-meter">
+                  <div class="db-mock-row-meter-bar" style="width: 22%; background: #7aff9b;"></div>
+                </div>
+                <span class="db-mock-row-tag">2.8 GB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating chips -->
+        <div class="db-chip db-chip-1">
+          <div class="db-chip-ico db-chip-ico--a">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div>
+            <div class="db-chip-t">Respaldos</div>
+            <div class="db-chip-v">30 días<span> en frío</span></div>
+          </div>
+        </div>
+
+        <div class="db-chip db-chip-2">
+          <div class="db-chip-ico db-chip-ico--b">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M3 17l6-6 4 4 8-8" />
+              <path d="M14 7h7v7" />
+            </svg>
+          </div>
+          <div>
+            <div class="db-chip-t">Velocidad</div>
+            <div class="db-chip-v">3.2×<span> más rápido</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .db-hero {
+    position: relative;
+    padding: clamp(48px, 8vw, 96px) var(--pad-x) clamp(64px, 9vw, 120px);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .db-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 880px 520px at 82% 4%, rgba(255,182,72,.22), transparent 60%),
+      radial-gradient(ellipse 720px 420px at 12% 34%, rgba(94,229,216,.16), transparent 60%);
+    z-index: -2;
+  }
+  .db-hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at 62% 42%, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at 62% 42%, black 30%, transparent 80%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .db-hero-rings {
+    position: absolute;
+    top: 50%; right: 8%;
+    width: 600px; height: 600px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: -1;
+    opacity: .5;
+  }
+  .db-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255,182,72,.18);
+  }
+  .db-ring-1 { inset: 20%; border-color: rgba(255,182,72,.22); animation: db-spin 30s linear infinite; }
+  .db-ring-2 { inset: 10%; border-color: rgba(94,229,216,.14); animation: db-spin 50s linear infinite reverse; }
+  .db-ring-3 { inset: 0%; border-color: rgba(255,255,255,.06); }
+  @keyframes db-spin { to { transform: rotate(360deg); } }
+  @media (max-width: 980px) { .db-hero-rings { display: none; } }
+
+  .db-hero-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(40px, 6vw, 72px);
+    align-items: center;
+  }
+  @media (min-width: 980px) {
+    .db-hero-inner { grid-template-columns: 1.05fr 1fr; }
+  }
+
+  /* Breadcrumb */
+  .db-breadcrumb {
+    display: flex; align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+  }
+  .db-breadcrumb a { color: var(--ink-3); transition: color .2s; }
+  .db-breadcrumb a:hover { color: var(--ink); }
+  .db-bc-sep { opacity: .4; }
+  .db-bc-current { color: var(--ink); }
+
+  /* Eyebrow */
+  .db-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,182,72,.08);
+    border: 1px solid rgba(255,182,72,.28);
+    backdrop-filter: blur(12px);
+    font-size: 13px;
+    color: #ffd9a1;
+    margin-bottom: 24px;
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+    letter-spacing: 0.04em;
+  }
+  .db-eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #ffb648;
+    box-shadow: 0 0 12px #ffb648;
+    animation: db-pulse 2s ease-in-out infinite;
+  }
+  @keyframes db-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(.8); }
+  }
+
+  /* Headline */
+  .db-headline {
+    font-size: clamp(34px, 5.6vw, 68px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    margin: 0 0 22px;
+    text-wrap: balance;
+  }
+  .db-headline em {
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(120deg, #ffb648 0%, #5ee5d8 50%, #ffb648 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: db-shimmer 6s linear infinite;
+    display: inline-block;
+    padding-right: 0.12em;
+    margin-right: -0.08em;
+  }
+  @keyframes db-shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  /* Sub */
+  .db-sub {
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin: 0 0 32px;
+    max-width: 580px;
+  }
+  .db-sub strong { color: var(--ink); font-weight: 500; }
+
+  /* CTAs */
+  .db-ctas {
+    display: flex; flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 44px;
+  }
+
+  /* Trust bar */
+  .db-trust {
+    display: flex; align-items: center;
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    max-width: 620px;
+  }
+  .db-trust-item { flex: 0 0 auto; }
+  .db-trust-n {
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(180deg, #fff, rgba(255,255,255,.6));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .db-trust-n--sm {
+    font-size: clamp(11px, 1.2vw, 14px);
+    letter-spacing: 0;
+  }
+  .db-trust-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+  }
+  .db-trust-sep {
+    width: 1px; height: 32px;
+    background: var(--border);
+  }
+  @media (max-width: 540px) {
+    .db-trust { gap: 14px; flex-wrap: wrap; }
+    .db-trust-sep { display: none; }
+  }
+
+  /* Hero right */
+  .db-hero-right { position: relative; }
+
+  /* Mock stack */
+  .db-mock-stack {
+    position: relative;
+    padding: 20px 0 40px;
+  }
+  .db-mock-back {
+    position: absolute;
+    top: 40px; left: 32px; right: -12px;
+    height: 80%;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255,182,72,.15), rgba(94,229,216,.04));
+    border: 1px solid rgba(255,182,72,.2);
+    transform: rotate(-2.5deg);
+    z-index: 0;
+  }
+
+  .db-mock {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(180deg, #0f1422, #0a0d18);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 30px 80px -20px rgba(0,0,0,.6),
+      0 0 0 1px rgba(255,182,72,.08),
+      0 0 40px rgba(255,182,72,.1);
+    animation: db-float 8s ease-in-out infinite;
+  }
+  @keyframes db-float {
+    0%, 100% { transform: rotate(1deg) translateY(0); }
+    50% { transform: rotate(1deg) translateY(-8px); }
+  }
+
+  /* Mock bar */
+  .db-mock-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(255,255,255,.025);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .db-mock-bar-l { display: flex; align-items: center; gap: 10px; }
+  .db-mock-icon {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(255,182,72,.25), rgba(94,229,216,.1));
+    border: 1px solid rgba(255,182,72,.3);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #ffb648;
+  }
+  .db-mock-bar-t {
+    font-size: 12px; font-weight: 600;
+    color: var(--ink-2);
+    letter-spacing: 0.02em;
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+  }
+  .db-mock-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(122,255,155,.1);
+    border: 1px solid rgba(122,255,155,.25);
+    color: #b8ffcc;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .db-mock-status-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #7aff9b;
+    box-shadow: 0 0 6px #7aff9b;
+    animation: db-pulse 2s ease-in-out infinite;
+  }
+
+  /* Mock body */
+  .db-mock-body {
+    padding: 18px;
+    display: flex; flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Hero metric */
+  .db-mock-hero {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px;
+    background: linear-gradient(135deg, rgba(94,229,216,.1), rgba(255,182,72,.04));
+    border: 1px solid rgba(94,229,216,.2);
+    border-radius: 10px;
+  }
+  .db-mock-hero-label {
+    font-size: 9px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .db-mock-hero-value {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .db-mock-hero-sub {
+    font-size: 11px;
+    color: var(--ink-2);
+    margin-top: 4px;
+  }
+
+  /* Mini stats */
+  .db-mock-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .db-mock-stat {
+    display: flex; align-items: center; gap: 9px;
+    padding: 10px 11px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 8px;
+  }
+  .db-mock-stat-icon {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: rgba(255,182,72,.15);
+    border: 1px solid rgba(255,182,72,.3);
+    color: #ffb648;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .db-mock-stat-icon--t {
+    background: rgba(94,229,216,.15);
+    border-color: rgba(94,229,216,.3);
+    color: #5ee5d8;
+  }
+  .db-mock-stat-icon--c {
+    background: rgba(122,255,155,.15);
+    border-color: rgba(122,255,155,.3);
+    color: #7aff9b;
+  }
+  .db-mock-stat-l {
+    font-size: 9px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .db-mock-stat-v {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: 2px;
+    color: #fff;
+  }
+
+  /* DB list */
+  .db-mock-list {
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex; flex-direction: column;
+    gap: 6px;
+  }
+  .db-mock-list-h {
+    display: flex; justify-content: space-between;
+    font-size: 9px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .db-mock-list-sub { color: #5ee5d8; }
+  .db-mock-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 60px auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.04);
+    border-radius: 6px;
+  }
+  .db-mock-row-logo {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .db-mock-row-logo--pg { background: rgba(94,229,216,.15); color: #5ee5d8; }
+  .db-mock-row-logo--my { background: rgba(255,182,72,.15); color: #ffb648; }
+  .db-mock-row-logo--mg { background: rgba(122,255,155,.15); color: #7aff9b; }
+  .db-mock-row-t {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 600;
+  }
+  .db-mock-row-sub {
+    font-size: 9px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+  .db-mock-row-meter {
+    width: 60px; height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,.06);
+    overflow: hidden;
+  }
+  .db-mock-row-meter-bar {
+    height: 100%;
+    border-radius: 2px;
+  }
+  .db-mock-row-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-2);
+    padding: 2px 6px;
+    background: rgba(255,255,255,.04);
+    border-radius: 4px;
+  }
+  .db-mock-row-tag--g {
+    background: rgba(94,229,216,.1);
+    color: #5ee5d8;
+  }
+
+  /* Floating chips */
+  .db-chip {
+    position: absolute;
+    z-index: 3;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(15, 20, 36, 0.92);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 20px 50px -10px rgba(0,0,0,.5);
+  }
+  .db-chip-ico {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .db-chip-ico--a {
+    background: rgba(255,182,72,.18);
+    border: 1px solid rgba(255,182,72,.3);
+    color: #ffb648;
+  }
+  .db-chip-ico--b {
+    background: rgba(94,229,216,.18);
+    border: 1px solid rgba(94,229,216,.3);
+    color: #5ee5d8;
+  }
+  .db-chip-t {
+    font-size: 10px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .db-chip-v {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .db-chip-v span {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .db-chip-1 {
+    top: 56px; left: -28px;
+    animation: db-chipfloat-1 7s ease-in-out infinite;
+  }
+  .db-chip-2 {
+    bottom: 76px; right: -16px;
+    animation: db-chipfloat-2 8s ease-in-out infinite;
+  }
+  @keyframes db-chipfloat-1 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes db-chipfloat-2 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @media (max-width: 540px) {
+    .db-chip-1 { left: 0; top: 36px; }
+    .db-chip-2 { right: 0; bottom: 60px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .db-eyebrow-dot { animation: none; }
+    .db-headline em { animation: none; background-position: 0% 50%; }
+    .db-ring-1, .db-ring-2 { animation: none; }
+    .db-mock { animation: none; }
+    .db-chip-1, .db-chip-2 { animation: none; }
+    .db-mock-status-dot { animation: none; }
+  }
+</style>

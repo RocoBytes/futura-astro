@@ -1,0 +1,127 @@
+---
+import { TI_WHY } from '../../../data/ti.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec ti-why" id="por-que" aria-labelledby="tiwhy-title">
+  <div class="ti-why-glow" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="ti-why-wrap">
+      <div class="ti-why-side">
+        <Reveal className="fx-sec-eyebrow" client:visible>
+          <span class="fx-sec-eyebrow-dot"></span>
+          Por qué importa
+        </Reveal>
+        <Reveal as="h2" id="tiwhy-title" className="fx-sec-title" style={{ textAlign: 'left' }} delay={80} client:visible>
+          Continuidad, seguridad y <em>productividad</em> sin fricción.
+        </Reveal>
+        <Reveal className="fx-sec-sub" style={{ textAlign: 'left', margin: '0 0 28px' }} delay={160} client:visible>
+          Las empresas crecen cuando su área TI es estable y medible.
+          Centralizamos herramientas, reducimos incidentes y fortalecemos
+          accesos sin complicar al equipo.
+        </Reveal>
+        <Reveal delay={240} client:visible>
+          <div class="ti-why-card">
+            <div class="ti-why-card-l">Tiempo recuperado</div>
+            <div class="ti-why-card-v">+8 hrs/sem.</div>
+            <div class="ti-why-card-d">promedio por empleado al externalizar TI con gestión proactiva</div>
+          </div>
+        </Reveal>
+      </div>
+
+      <div class="ti-why-list">
+        {TI_WHY.map((w, i) => (
+          <Reveal delay={i * 100} className="ti-why-item" client:visible>
+            <div class="ti-why-n">{w.n}</div>
+            <div>
+              <h3 class="ti-why-t">{w.t}</h3>
+              <p class="ti-why-d">{w.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ti-why-glow {
+    position: absolute;
+    pointer-events: none;
+    width: 600px; height: 400px;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, rgba(198,154,255,.5), transparent 60%);
+    z-index: 0;
+  }
+  .fx-sec.ti-why { position: relative; isolation: isolate; }
+  .ti-why .fx-sec-inner { position: relative; z-index: 1; }
+
+  .ti-why-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 64px);
+  }
+  @media (min-width: 980px) {
+    .ti-why-wrap { grid-template-columns: 1fr 1.4fr; }
+  }
+
+  .ti-why-card {
+    margin-top: 8px;
+    padding: 22px;
+    background: linear-gradient(135deg, rgba(198,154,255,.1), rgba(122,161,255,.04));
+    border: 1px solid rgba(198,154,255,.25);
+    border-radius: 14px;
+    max-width: 360px;
+  }
+  .ti-why-card-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .ti-why-card-v {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    background: linear-gradient(120deg, #c69aff, #7aa1ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .ti-why-card-d {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .ti-why-list { display: flex; flex-direction: column; gap: 4px; }
+  .ti-why-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+  .ti-why-item:last-child { border-bottom: 1px solid var(--border); }
+  .ti-why-n {
+    font-family: var(--font-mono), monospace;
+    font-size: 14px;
+    color: #c69aff;
+    letter-spacing: 0.04em;
+    padding-top: 4px;
+  }
+  .ti-why-t {
+    font-size: 20px; font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 8px;
+  }
+  .ti-why-d {
+    font-size: 14px; line-height: 1.6;
+    color: var(--ink-2); margin: 0;
+  }
+</style>

@@ -1,0 +1,651 @@
+---
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="cs-hero">
+  <div class="cs-hero-bg" aria-hidden="true"></div>
+  <div class="cs-hero-grid" aria-hidden="true"></div>
+  <div class="cs-hero-inner">
+    <div class="cs-hero-left">
+      <nav class="cs-breadcrumb" aria-label="Migas de pan">
+        <a href="/">Inicio</a>
+        <span class="cs-bc-sep" aria-hidden="true">/</span>
+        <a href="/#servicios">Servicios</a>
+        <span class="cs-bc-sep" aria-hidden="true">/</span>
+        <span class="cs-bc-current" aria-current="page">Ciberseguridad</span>
+      </nav>
+
+      <div class="cs-eyebrow">
+        <span class="cs-eyebrow-dot" aria-hidden="true"></span>
+        Servicio · 03
+      </div>
+
+      <h1 class="cs-headline">
+        Ciberseguridad <em>preventiva</em><br />
+        para PYMEs y empresas.
+      </h1>
+
+      <p class="cs-sub">
+        Endurecemos su Microsoft 365 o Google Workspace, activamos MFA,
+        implementamos antiphishing y respaldos, monitoreamos y respondemos ante
+        incidentes. <strong>Controles prácticos, medibles y que no interrumpen la operación.</strong>
+      </p>
+
+      <div class="cs-ctas">
+        <a href="/contacto" class="fx-btn fx-btn-primary" data-contact>
+          Agendar diagnóstico
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href="#proceso" class="fx-btn">Ver cómo trabajamos</a>
+      </div>
+
+      <div class="cs-trust" role="list" aria-label="Indicadores de calidad">
+        <div class="cs-trust-item" role="listitem">
+          <div class="cs-trust-n">24/7</div>
+          <div class="cs-trust-l">Monitoreo</div>
+        </div>
+        <div class="cs-trust-sep" aria-hidden="true"></div>
+        <div class="cs-trust-item" role="listitem">
+          <div class="cs-trust-n">&lt; 4h</div>
+          <div class="cs-trust-l">SLA respuesta</div>
+        </div>
+        <div class="cs-trust-sep" aria-hidden="true"></div>
+        <div class="cs-trust-item" role="listitem">
+          <div class="cs-trust-n">ISO</div>
+          <div class="cs-trust-l">27001 Alineado</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-hero-right" aria-hidden="true">
+      <!-- Security Console Mockup -->
+      <div class="cs-mock-stack">
+        <!-- Back card -->
+        <div class="cs-mock-back">
+          <div class="cs-mock-back-bar"></div>
+        </div>
+
+        <div class="cs-mock">
+          <div class="cs-mock-bar">
+            <div class="cs-mock-bar-left">
+              <div class="cs-mock-bar-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7aff9b" stroke-width="2" aria-hidden="true">
+                  <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z" />
+                </svg>
+              </div>
+              <span class="cs-mock-bar-title">Security Console · Futura</span>
+            </div>
+            <div class="cs-mock-status">
+              <span class="cs-mock-status-dot"></span>
+              Operational
+            </div>
+          </div>
+
+          <div class="cs-mock-body">
+            <!-- Posture block -->
+            <div class="cs-posture">
+              <div class="cs-posture-chart">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="cs-grad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#7aff9b" />
+                      <stop offset="100%" stop-color="#7aa1ff" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="40" cy="40" r="32" stroke="rgba(255,255,255,.08)" stroke-width="6" fill="none" />
+                  <circle
+                    cx="40" cy="40" r="32"
+                    stroke="url(#cs-grad)"
+                    stroke-width="6"
+                    fill="none"
+                    stroke-dasharray="201"
+                    stroke-dashoffset="12"
+                    transform="rotate(-90 40 40)"
+                  />
+                </svg>
+                <div class="cs-posture-score">
+                  <span class="cs-posture-n">94</span>
+                  <span class="cs-posture-den">/100</span>
+                </div>
+              </div>
+              <div class="cs-posture-info">
+                <div class="cs-posture-label">Security Score</div>
+                <div class="cs-posture-delta">+18 este mes</div>
+              </div>
+            </div>
+
+            <!-- Tiles grid -->
+            <div class="cs-tiles">
+              <div class="cs-tile">
+                <div class="cs-tile-icon cs-tile-icon-green">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                    <path d="M5 12l5 5L20 7" />
+                  </svg>
+                </div>
+                <div class="cs-tile-v">100%</div>
+                <div class="cs-tile-l">MFA activo</div>
+              </div>
+              <div class="cs-tile">
+                <div class="cs-tile-icon cs-tile-icon-blue">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                  </svg>
+                </div>
+                <div class="cs-tile-v">2,341</div>
+                <div class="cs-tile-l">Phishing bloqueado</div>
+              </div>
+              <div class="cs-tile">
+                <div class="cs-tile-icon cs-tile-icon-green">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M1 4v6h6M23 20v-6h-6" />
+                    <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10M23 14l-4.64 4.36A9 9 0 0 1 3.51 15" />
+                  </svg>
+                </div>
+                <div class="cs-tile-v">Verde</div>
+                <div class="cs-tile-l">Último backup</div>
+              </div>
+            </div>
+
+            <!-- Alerts feed -->
+            <div class="cs-feed">
+              <div class="cs-feed-item">
+                <span class="cs-feed-dot cs-feed-dot-green"></span>
+                <span class="cs-feed-msg">Login bloqueado · país no autorizado</span>
+                <span class="cs-feed-time">14:32</span>
+              </div>
+              <div class="cs-feed-item">
+                <span class="cs-feed-dot cs-feed-dot-blue"></span>
+                <span class="cs-feed-msg">Backup completado · 4.2 TB</span>
+                <span class="cs-feed-time">11:08</span>
+              </div>
+              <div class="cs-feed-item">
+                <span class="cs-feed-dot cs-feed-dot-amber"></span>
+                <span class="cs-feed-msg">Simulación phishing · 3% click rate</span>
+                <span class="cs-feed-time">09:21</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating chips -->
+        <div class="cs-chip cs-chip-1">
+          <div class="cs-chip-ico cs-chip-ico-green">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <div class="cs-chip-t">Ransomware</div>
+            <div class="cs-chip-v">0 <span>incidentes</span></div>
+          </div>
+        </div>
+
+        <div class="cs-chip cs-chip-2">
+          <div class="cs-chip-ico">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <div>
+            <div class="cs-chip-t">Encrypted</div>
+            <div class="cs-chip-v">256<span>-bit</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs-hero {
+    position: relative;
+    padding: clamp(48px, 8vw, 96px) var(--pad-x) clamp(64px, 9vw, 120px);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .cs-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 800px 500px at 80% 0%, rgba(122,255,155,.14), transparent 60%),
+      radial-gradient(ellipse 700px 400px at 10% 30%, rgba(122,161,255,.1), transparent 60%);
+    z-index: -2;
+  }
+  .cs-hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at 60% 40%, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at 60% 40%, black 30%, transparent 80%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .cs-hero-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(40px, 6vw, 72px);
+    align-items: center;
+  }
+  @media (min-width: 980px) {
+    .cs-hero-inner { grid-template-columns: 1.05fr 1fr; }
+  }
+
+  /* Breadcrumb */
+  .cs-breadcrumb {
+    display: flex; align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+  }
+  .cs-breadcrumb a { color: var(--ink-3); transition: color .2s; }
+  .cs-breadcrumb a:hover { color: var(--ink); }
+  .cs-bc-sep { opacity: .4; }
+  .cs-bc-current { color: var(--ink); }
+
+  /* Eyebrow */
+  .cs-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(122,255,155,.08);
+    border: 1px solid rgba(122,255,155,.25);
+    backdrop-filter: blur(12px);
+    font-size: 13px;
+    color: #b8ffcc;
+    margin-bottom: 24px;
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+    letter-spacing: 0.04em;
+  }
+  .cs-eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #7aff9b;
+    box-shadow: 0 0 12px #7aff9b;
+    animation: cs-pulse 2s ease-in-out infinite;
+  }
+  @keyframes cs-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(.8); }
+  }
+
+  /* Headline */
+  .cs-headline {
+    font-size: clamp(34px, 5.6vw, 68px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    margin: 0 0 22px;
+    text-wrap: balance;
+  }
+  .cs-headline em {
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(120deg, #7aff9b 0%, #7aa1ff 50%, #7aff9b 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: cs-shimmer 6s linear infinite;
+    display: inline-block;
+    padding-right: 0.12em;
+    margin-right: -0.08em;
+  }
+  @keyframes cs-shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  /* Sub */
+  .cs-sub {
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin: 0 0 32px;
+    max-width: 560px;
+  }
+  .cs-sub strong { color: var(--ink); font-weight: 500; }
+
+  /* CTAs */
+  .cs-ctas {
+    display: flex; flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 44px;
+  }
+
+  /* Trust bar */
+  .cs-trust {
+    display: flex; align-items: center;
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    max-width: 540px;
+  }
+  .cs-trust-item { flex: 0 0 auto; }
+  .cs-trust-n {
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(180deg, #fff, rgba(255,255,255,.6));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .cs-trust-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+  }
+  .cs-trust-sep {
+    width: 1px; height: 32px;
+    background: var(--border);
+  }
+  @media (max-width: 480px) {
+    .cs-trust { gap: 14px; }
+    .cs-trust-sep { display: none; }
+  }
+
+  /* Hero right */
+  .cs-hero-right {
+    position: relative;
+    perspective: 1400px;
+  }
+
+  /* Mock stack */
+  .cs-mock-stack {
+    position: relative;
+    padding: 20px 0 40px;
+  }
+  .cs-mock-back {
+    position: absolute;
+    top: 40px; left: 32px; right: -12px;
+    height: 80%;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(122,255,155,.12), rgba(122,161,255,.04));
+    border: 1px solid rgba(122,255,155,.2);
+    transform: rotate(-2.5deg);
+    z-index: 0;
+  }
+  .cs-mock-back-bar {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 28px;
+    background: rgba(122,255,155,.08);
+    border-radius: 14px 14px 0 0;
+    border-bottom: 1px solid rgba(122,255,155,.16);
+  }
+
+  .cs-mock {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(180deg, #0a1218, #070d12);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 30px 80px -20px rgba(0,0,0,.6),
+      0 0 0 1px rgba(122,255,155,.08),
+      0 0 40px rgba(122,255,155,.08);
+    transform: rotate(1deg) translateY(0);
+    animation: cs-float 8s ease-in-out infinite;
+  }
+  @keyframes cs-float {
+    0%, 100% { transform: rotate(1deg) translateY(0); }
+    50% { transform: rotate(1deg) translateY(-8px); }
+  }
+
+  /* Mock top bar */
+  .cs-mock-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(255,255,255,.025);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .cs-mock-bar-left {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .cs-mock-bar-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(122,255,155,.1);
+    border: 1px solid rgba(122,255,155,.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cs-mock-bar-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-2);
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+    letter-spacing: 0.03em;
+  }
+  .cs-mock-status {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #7aff9b;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(122,255,155,.1);
+    border: 1px solid rgba(122,255,155,.2);
+    letter-spacing: 0.04em;
+  }
+  .cs-mock-status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #7aff9b;
+    animation: cs-pulse 2s ease-in-out infinite;
+  }
+
+  /* Mock body */
+  .cs-mock-body {
+    padding: 18px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+
+  /* Posture block */
+  .cs-posture {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 10px;
+  }
+  .cs-posture-chart {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .cs-posture-score {
+    position: absolute;
+    inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: row;
+    gap: 0;
+  }
+  .cs-posture-n {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #fff;
+  }
+  .cs-posture-den {
+    font-size: 9px;
+    color: var(--ink-3);
+    align-self: flex-end;
+    margin-bottom: 3px;
+  }
+  .cs-posture-label {
+    font-size: 10px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .cs-posture-delta {
+    font-size: 13px;
+    font-weight: 600;
+    color: #7aff9b;
+  }
+
+  /* Tiles */
+  .cs-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .cs-tile {
+    padding: 10px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 8px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .cs-tile-icon {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 2px;
+  }
+  .cs-tile-icon-green {
+    background: rgba(122,255,155,.12);
+    border: 1px solid rgba(122,255,155,.2);
+    color: #7aff9b;
+  }
+  .cs-tile-icon-blue {
+    background: rgba(122,161,255,.12);
+    border: 1px solid rgba(122,161,255,.2);
+    color: #7aa1ff;
+  }
+  .cs-tile-v {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .cs-tile-l {
+    font-size: 9px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+  }
+
+  /* Feed */
+  .cs-feed {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .cs-feed-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: 7px;
+    font-size: 10px;
+  }
+  .cs-feed-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .cs-feed-dot-green { background: #7aff9b; box-shadow: 0 0 6px #7aff9b; }
+  .cs-feed-dot-blue  { background: #7aa1ff; box-shadow: 0 0 6px #7aa1ff; }
+  .cs-feed-dot-amber { background: #ffd97a; box-shadow: 0 0 6px #ffd97a; }
+  .cs-feed-msg {
+    flex: 1;
+    color: var(--ink-2);
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cs-feed-time {
+    font-size: 9px;
+    color: var(--ink-3);
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+    flex-shrink: 0;
+  }
+
+  /* Floating chips */
+  .cs-chip {
+    position: absolute;
+    z-index: 3;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(10, 18, 24, 0.92);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 20px 50px -10px rgba(0,0,0,.5);
+  }
+  .cs-chip-ico {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(122,161,255,.25), rgba(122,161,255,.08));
+    border: 1px solid rgba(122,161,255,.3);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #7aa1ff;
+  }
+  .cs-chip-ico-green {
+    background: linear-gradient(135deg, rgba(122,255,155,.2), rgba(122,255,155,.05));
+    border-color: rgba(122,255,155,.3);
+    color: #7aff9b;
+  }
+  .cs-chip-t {
+    font-size: 10px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .cs-chip-v {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .cs-chip-v span {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .cs-chip-1 {
+    top: 50px; left: -28px;
+    animation: cs-chipfloat-1 7s ease-in-out infinite;
+  }
+  .cs-chip-2 {
+    bottom: 80px; right: -16px;
+    animation: cs-chipfloat-2 8s ease-in-out infinite;
+  }
+  @keyframes cs-chipfloat-1 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes cs-chipfloat-2 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @media (max-width: 540px) {
+    .cs-chip-1 { left: 0; top: 36px; }
+    .cs-chip-2 { right: 0; bottom: 60px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs-eyebrow-dot { animation: none; }
+    .cs-headline em { animation: none; background-position: 0% 50%; }
+    .cs-mock { animation: none; }
+    .cs-chip-1, .cs-chip-2 { animation: none; }
+    .cs-mock-status-dot { animation: none; }
+  }
+</style>

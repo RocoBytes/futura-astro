@@ -1,0 +1,58 @@
+:root {
+  /* Color base */
+  --bg: #070a14;
+  --bg-deep: #04060f;
+  --ink: #ffffff;
+  --ink-2: rgba(255, 255, 255, 0.65);
+  --ink-3: rgba(255, 255, 255, 0.55);
+  --border: rgba(255, 255, 255, 0.1);
+
+  /* Acento */
+  --accent: #7aa1ff;
+  --accent-2: #c69aff;
+  --accent-grad: linear-gradient(120deg, var(--accent), var(--accent-2));
+
+  /* Estado */
+  --success: #7aff9b;
+  --warning: #ffd97a;
+  --whatsapp: #25D366;
+  --whatsapp-dark: #128C7E;
+
+  /* Layout */
+  --max-w: 1240px;
+  --pad-x: clamp(20px, 4vw, 56px);
+
+  /* Tipografía */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Orbitron', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Escalas */
+  --fs-h1: clamp(38px, 7vw, 88px);
+  --fs-h2: clamp(34px, 5.5vw, 64px);
+  --fs-h3: clamp(20px, 2vw, 24px);
+  --fs-body: clamp(15px, 1.5vw, 17px);
+  --fs-small: 13px;
+
+  /* Espaciado de secciones */
+  --sec-py: clamp(72px, 12vw, 140px);
+
+  /* Radios */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-full: 999px;
+
+  /* Sombras */
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 12px 40px rgba(122, 161, 255, 0.4);
+  --blur: 20px;
+
+  /* Transiciones */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --t-fast: 0.2s;
+  --t-base: 0.3s;
+  --t-slow: 0.8s;
+}

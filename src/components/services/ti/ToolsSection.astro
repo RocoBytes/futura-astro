@@ -1,0 +1,144 @@
+---
+import { TI_TOOLS } from '../../../data/ti.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec ti-tools" id="herramientas" aria-labelledby="titools-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Stack operativo
+      </Reveal>
+      <Reveal as="h2" id="titools-title" className="fx-sec-title" delay={80} client:visible>
+        Las plataformas con las que <em>trabajamos a diario</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Sin fanatismos: trabajamos con lo que su empresa ya tiene y recomendamos cambios solo cuando hay una mejora concreta detrás.
+      </Reveal>
+    </div>
+
+    <div class="ti-tools-grid">
+      {TI_TOOLS.map((group, i) => (
+        <Reveal delay={i * 60} className="ti-tools-group" client:visible>
+          <div class="ti-tools-g-head">
+            <span class="ti-tools-g-bullet" aria-hidden="true"></span>
+            <span class="ti-tools-g-t">{group.g}</span>
+            {group.badge && <span class="ti-tools-g-badge">{group.badge}</span>}
+          </div>
+          <div class="ti-tools-chips">
+            {group.items.map(item => (
+              <span class="ti-tools-chip">{item}</span>
+            ))}
+          </div>
+        </Reveal>
+      ))}
+    </div>
+
+    <Reveal delay={400} className="ti-tools-foot" client:visible>
+      <span class="ti-tools-foot-l">¿Usan otra plataforma que no aparece?</span>
+      <a href="/contacto" class="ti-tools-foot-cta">
+        Conversemos
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .ti-tools-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 640px) { .ti-tools-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .ti-tools-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .ti-tools-group {
+    padding: 22px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: background .3s, border-color .3s;
+  }
+  .ti-tools-group:hover {
+    background: rgba(255,255,255,.04);
+    border-color: rgba(198,154,255,.25);
+  }
+  .ti-tools-g-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .ti-tools-g-bullet {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #c69aff;
+    box-shadow: 0 0 10px #c69aff;
+    flex-shrink: 0;
+  }
+  .ti-tools-g-t {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+  }
+  .ti-tools-g-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #c69aff, #7aa1ff);
+    color: #060814;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ti-tools-chips {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .ti-tools-chip {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    transition: background .2s, border-color .2s, color .2s;
+    cursor: default;
+  }
+  .ti-tools-chip:hover {
+    background: rgba(198,154,255,.1);
+    border-color: rgba(198,154,255,.3);
+    color: var(--ink);
+  }
+
+  .ti-tools-foot {
+    margin-top: 32px;
+    display: flex; justify-content: center; align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    width: fit-content;
+    margin-left: auto; margin-right: auto;
+    flex-wrap: wrap;
+  }
+  .ti-tools-foot-l {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .ti-tools-foot-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c69aff;
+    transition: opacity .2s;
+  }
+  .ti-tools-foot-cta svg { transition: transform .2s; }
+  .ti-tools-foot-cta:hover svg { transform: translateX(3px); }
+</style>

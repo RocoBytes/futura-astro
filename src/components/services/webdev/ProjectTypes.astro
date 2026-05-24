@@ -1,0 +1,193 @@
+---
+import { PROJECT_TYPES } from '../../../data/webdev.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec sw-types" id="tipos" aria-labelledby="types-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Tipos de proyecto
+      </Reveal>
+      <Reveal as="h2" id="types-title" className="fx-sec-title" delay={80} client:visible>
+        Cuatro caminos, <em>un mismo estándar</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Desde una landing de campaña hasta una web app a medida. Mismo equipo, mismo nivel técnico, mismo enfoque en resultados.
+      </Reveal>
+    </div>
+
+    <div class="sw-types-grid">
+      {PROJECT_TYPES.map((p, i) => (
+        <Reveal
+          delay={i * 80}
+          className={`sw-type-card${p.featured ? ' sw-type-card--feat' : ''}`}
+          client:visible
+        >
+          <div class="sw-type-top">
+            <div class="sw-type-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22">
+                <path d={p.iconPath} />
+              </svg>
+            </div>
+            <span class="sw-type-tag">{p.tag}</span>
+          </div>
+          <h3 class="sw-type-t">{p.t}</h3>
+          <p class="sw-type-d">{p.d}</p>
+          <ul class="sw-type-feats" aria-label={`Características de ${p.t}`}>
+            {p.feats.map(f => (
+              <li>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path d="M5 12l5 5L20 7" />
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <div class="sw-type-foot">
+            <span class="sw-type-time-l">Plazo típico</span>
+            <span class="sw-type-time-v">{p.time}</span>
+          </div>
+          {p.featured && <div class="sw-type-badge" aria-label="Más solicitado">★ Más solicitado</div>}
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sw-types-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) { .sw-types-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .sw-types-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .sw-type-card {
+    position: relative;
+    padding: 26px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column;
+    gap: 14px;
+    transition: transform .3s, background .3s, border-color .3s;
+    overflow: hidden;
+  }
+  .sw-type-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(122,161,255,.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+  .sw-type-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.05);
+    border-color: rgba(122,161,255,.35);
+  }
+  .sw-type-card:hover::before { opacity: 1; }
+
+  .sw-type-card--feat {
+    background: linear-gradient(135deg, rgba(122,161,255,.12), rgba(198,154,255,.06));
+    border-color: rgba(122,161,255,.3);
+  }
+
+  .sw-type-top {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sw-type-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(122,161,255,.2), rgba(198,154,255,.1));
+    border: 1px solid rgba(122,161,255,.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    transition: transform .35s;
+  }
+  .sw-type-card:hover .sw-type-icon {
+    transform: rotate(-6deg) scale(1.05);
+  }
+  .sw-type-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sw-type-t {
+    font-size: 22px; font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .sw-type-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .sw-type-feats {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex; flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .sw-type-feats li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .sw-type-feats svg {
+    flex-shrink: 0;
+    padding: 3px;
+    background: rgba(122,255,155,.12);
+    border-radius: 50%;
+    color: #7aff9b;
+    width: 18px; height: 18px;
+  }
+  .sw-type-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .sw-type-time-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sw-type-time-v {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .sw-type-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, var(--accent), #c69aff);
+    color: #060814;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .sw-type-card--feat .sw-type-top .sw-type-tag {
+    background: rgba(122,161,255,.15);
+    border-color: rgba(122,161,255,.3);
+    color: var(--ink);
+  }
+</style>

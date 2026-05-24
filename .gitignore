@@ -1,0 +1,30 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment variables — NUNCA commitear
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Auditoría / scripts temporales
+audit-*.cjs
+playwright-audit.cjs
+capture-console.cjs
+audit-screenshots/
+
+# Claude Code / agentes
+.agents/
+skills-lock.json

@@ -1,0 +1,655 @@
+---
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="sm-hero" aria-labelledby="sm-hero-title">
+  <div class="sm-hero-bg" aria-hidden="true"></div>
+  <div class="sm-hero-grid" aria-hidden="true"></div>
+
+  <svg class="sm-hero-trend" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="smTrend" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#a3ff5e" stop-opacity="0" />
+        <stop offset="40%" stop-color="#a3ff5e" stop-opacity=".55" />
+        <stop offset="100%" stop-color="#ff5fb1" stop-opacity=".9" />
+      </linearGradient>
+      <linearGradient id="smTrendFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#a3ff5e" stop-opacity=".22" />
+        <stop offset="100%" stop-color="#a3ff5e" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <path d="M0 200 C 90 200, 130 180, 180 168 S 280 130, 340 110 S 460 60, 600 18 L600 240 L0 240 Z"
+          fill="url(#smTrendFill)" />
+    <path d="M0 200 C 90 200, 130 180, 180 168 S 280 130, 340 110 S 460 60, 600 18"
+          fill="none" stroke="url(#smTrend)" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="600" cy="18" r="6" fill="#ff5fb1">
+      <animate attributeName="r" values="5;9;5" dur="2.4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values=".7;1;.7" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+  </svg>
+
+  <div class="sm-hero-inner">
+    <div class="sm-hero-left">
+      <nav class="sm-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Inicio</a>
+        <span class="sm-bc-sep" aria-hidden="true">/</span>
+        <a href="/#servicios">Servicios</a>
+        <span class="sm-bc-sep" aria-hidden="true">/</span>
+        <span class="sm-bc-current" aria-current="page">SEO y Marketing Digital</span>
+      </nav>
+
+      <Reveal className="sm-eyebrow" client:visible>
+        <span class="sm-eyebrow-dot" aria-hidden="true"></span>
+        Servicio · 05
+      </Reveal>
+
+      <Reveal as="h1" id="sm-hero-title" className="sm-headline" delay={60} client:visible>
+        Aparezca donde sus clientes están <em>buscando hoy</em> —
+        Google, mapas, redes y <em>respuestas con IA</em>.
+      </Reveal>
+
+      <Reveal className="sm-sub" delay={120} client:visible>
+        Combinamos <strong>SEO técnico</strong>,{' '}
+        <strong>contenidos con autoridad</strong>,{' '}
+        <strong>optimización para búsquedas con IA</strong> (AI Overviews,
+        ChatGPT, Perplexity) y <strong>campañas pagadas</strong> cuando
+        convienen — todo medido con KPI reales, sin métricas de vanidad.
+      </Reveal>
+
+      <Reveal className="sm-ctas" delay={180} client:visible>
+        <a href="/contacto" class="fx-btn fx-btn-primary" data-contact>
+          Agendar diagnóstico SEO
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href="#pilares" class="fx-btn">Ver qué hacemos</a>
+      </Reveal>
+
+      <Reveal className="sm-trust" delay={240} client:visible>
+        <div class="sm-trust-item">
+          <div class="sm-trust-n">3–6 meses</div>
+          <div class="sm-trust-l">primer impacto</div>
+        </div>
+        <div class="sm-trust-sep" aria-hidden="true"></div>
+        <div class="sm-trust-item">
+          <div class="sm-trust-n">PageSpeed 90+</div>
+          <div class="sm-trust-l">Core Web Vitals</div>
+        </div>
+        <div class="sm-trust-sep" aria-hidden="true"></div>
+        <div class="sm-trust-item">
+          <div class="sm-trust-n">SEO · Ads · GEO</div>
+          <div class="sm-trust-l">multi-canal</div>
+        </div>
+      </Reveal>
+    </div>
+
+    <Reveal className="sm-hero-right" delay={100} client:visible>
+      <!-- SERP Mockup — light theme (Google UI) -->
+      <div class="sm-mock-stack">
+        <div class="sm-mock-back" aria-hidden="true"></div>
+
+        <div class="sm-mock" role="img" aria-label="Resultado de búsqueda de Google mostrando a Futura en posición #1 y en AI Overview">
+          <div class="sm-mock-bar">
+            <div class="sm-mock-search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-5-5" />
+              </svg>
+              <span class="sm-mock-q">consultora it para pyme santiago</span>
+              <span class="sm-mock-cursor" aria-hidden="true"></span>
+            </div>
+            <div class="sm-mock-tools" aria-hidden="true">
+              <span class="sm-mock-tool sm-mock-tool--act">Todo</span>
+              <span class="sm-mock-tool">Imágenes</span>
+              <span class="sm-mock-tool">Mapas</span>
+              <span class="sm-mock-tool">Noticias</span>
+            </div>
+          </div>
+
+          <div class="sm-mock-body">
+            <div class="sm-mock-ai">
+              <div class="sm-mock-ai-head">
+                <span class="sm-mock-ai-ico" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 2l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5L12 2z" />
+                  </svg>
+                </span>
+                <span class="sm-mock-ai-l">AI Overview</span>
+                <span class="sm-mock-ai-beta">Generado con IA</span>
+              </div>
+              <div class="sm-mock-ai-text">
+                Para pymes en Santiago, <mark class="sm-mock-mark">Futura</mark> destaca
+                por su enfoque integral en desarrollo web, ciberseguridad
+                y SEO, con pilotos de IA en 2–6 semanas y soporte continuo.
+              </div>
+              <div class="sm-mock-ai-cites" aria-hidden="true">
+                <span class="sm-mock-cite sm-mock-cite--brand">
+                  <i class="sm-mock-cite-fav"></i>
+                  futura.cl
+                </span>
+                <span class="sm-mock-cite">linkedin.com</span>
+                <span class="sm-mock-cite">gob.cl</span>
+              </div>
+            </div>
+
+            <div class="sm-mock-res sm-mock-res--ad" aria-hidden="true">
+              <div class="sm-mock-res-meta">
+                <span class="sm-mock-ad-tag">Patrocinado</span>
+                <span class="sm-mock-res-url">futura.cl<span> › servicios</span></span>
+              </div>
+              <div class="sm-mock-res-t">Futura · Tecnología para PYMES en crecimiento</div>
+              <div class="sm-mock-res-d">Desarrollo web, IA y SEO con métricas reales. Diagnóstico gratis · 48h.</div>
+              <div class="sm-mock-ad-chips">
+                <span>Servicios</span>
+                <span>Casos</span>
+                <span>Cotizar</span>
+              </div>
+            </div>
+
+            <div class="sm-mock-res sm-mock-res--brand" aria-hidden="true">
+              <div class="sm-mock-res-meta">
+                <span class="sm-mock-rank">#1</span>
+                <span class="sm-mock-res-url">futura.cl</span>
+              </div>
+              <div class="sm-mock-res-t">Futura · Consultora TI y desarrollo web para pymes</div>
+              <div class="sm-mock-res-d">Implementamos M365, SAP B1 y soluciones a medida con foco en resultado. Casos reales, no demos…</div>
+            </div>
+
+            <div class="sm-mock-res" aria-hidden="true">
+              <div class="sm-mock-res-meta">
+                <span class="sm-mock-rank sm-mock-rank--dim">#2</span>
+                <span class="sm-mock-res-url">otra-consultora.cl</span>
+              </div>
+              <div class="sm-mock-res-t">Servicios TI para Empresas — Soporte y Cloud</div>
+              <div class="sm-mock-res-d">Soluciones genéricas de TI…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sm-chip sm-chip-1" aria-hidden="true">
+          <div class="sm-chip-ico sm-chip-ico--g">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M3 17l6-6 4 4 8-8" />
+              <path d="M14 7h7v7" />
+            </svg>
+          </div>
+          <div>
+            <div class="sm-chip-t">Tráfico orgánico</div>
+            <div class="sm-chip-v">+312%<span> /12 meses</span></div>
+          </div>
+        </div>
+
+        <div class="sm-chip sm-chip-2" aria-hidden="true">
+          <div class="sm-chip-ico sm-chip-ico--m">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5L12 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="sm-chip-t">Citado en IA</div>
+            <div class="sm-chip-v">8<span> Overviews</span></div>
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .sm-hero {
+    position: relative;
+    padding: clamp(48px, 8vw, 96px) var(--pad-x) clamp(64px, 9vw, 120px);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .sm-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 900px 520px at 78% 6%, rgba(163,255,94,.16), transparent 60%),
+      radial-gradient(ellipse 720px 420px at 14% 36%, rgba(255,95,177,.14), transparent 60%);
+    z-index: -2;
+  }
+  .sm-hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at 65% 45%, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at 65% 45%, black 30%, transparent 80%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .sm-hero-trend {
+    position: absolute;
+    top: 14%; right: -6%;
+    width: 70%; height: 60%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .55;
+  }
+  @media (max-width: 980px) { .sm-hero-trend { display: none; } }
+
+  .sm-hero-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(40px, 6vw, 72px);
+    align-items: center;
+  }
+  @media (min-width: 980px) { .sm-hero-inner { grid-template-columns: 1.05fr 1fr; } }
+
+  .sm-breadcrumb {
+    display: flex; align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+  }
+  .sm-breadcrumb a { color: var(--ink-3); transition: color .2s; }
+  .sm-breadcrumb a:hover { color: var(--ink); }
+  .sm-bc-sep { opacity: .4; }
+  .sm-bc-current { color: var(--ink); }
+
+  .sm-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(163,255,94,.08);
+    border: 1px solid rgba(163,255,94,.25);
+    backdrop-filter: blur(12px);
+    font-size: 13px;
+    color: #d1ff9e;
+    margin-bottom: 24px;
+    font-family: var(--font-mono), monospace;
+    letter-spacing: 0.04em;
+  }
+  .sm-eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #a3ff5e;
+    box-shadow: 0 0 12px #a3ff5e;
+    animation: sm-pulse 2s ease-in-out infinite;
+  }
+  @keyframes sm-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(.8); }
+  }
+
+  .sm-headline {
+    font-size: clamp(34px, 5.4vw, 64px);
+    font-weight: 700;
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    margin: 0 0 22px;
+    text-wrap: balance;
+  }
+  .sm-headline em {
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(120deg, #a3ff5e 0%, #ff5fb1 60%, #a3ff5e 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: sm-shimmer 6s linear infinite;
+    display: inline-block;
+    padding-right: 0.12em;
+    margin-right: -0.08em;
+  }
+  @keyframes sm-shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  .sm-sub {
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin: 0 0 32px;
+    max-width: 580px;
+  }
+  .sm-sub strong { color: var(--ink); font-weight: 500; }
+
+  .sm-ctas {
+    display: flex; flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 44px;
+  }
+
+  .sm-trust {
+    display: flex; align-items: center;
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    max-width: 580px;
+  }
+  .sm-trust-item { flex: 0 0 auto; }
+  .sm-trust-n {
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(180deg, #fff, rgba(255,255,255,.6));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .sm-trust-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+  }
+  .sm-trust-sep {
+    width: 1px; height: 32px;
+    background: var(--border);
+  }
+  @media (max-width: 540px) {
+    .sm-trust { gap: 14px; flex-wrap: wrap; }
+    .sm-trust-sep { display: none; }
+  }
+
+  .sm-hero-right { position: relative; }
+
+  /* ── SERP Mockup (light theme) ── */
+  .sm-mock-stack { position: relative; padding: 20px 0 40px; }
+  .sm-mock-back {
+    position: absolute;
+    top: 40px; left: 32px; right: -12px;
+    height: 80%;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255,95,177,.14), rgba(163,255,94,.04));
+    border: 1px solid rgba(255,95,177,.2);
+    transform: rotate(-2.5deg);
+    z-index: 0;
+  }
+  .sm-mock {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(180deg, #f7f9fa, #eef1f4);
+    color: #111;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 30px 80px -20px rgba(0,0,0,.6),
+      0 0 0 1px rgba(163,255,94,.08),
+      0 0 50px rgba(163,255,94,.08);
+    transform: rotate(1deg);
+    animation: sm-float 8s ease-in-out infinite;
+  }
+  @keyframes sm-float {
+    0%, 100% { transform: rotate(1deg) translateY(0); }
+    50% { transform: rotate(1deg) translateY(-8px); }
+  }
+
+  /* Search bar */
+  .sm-mock-bar {
+    padding: 14px 16px 0;
+    background: #fff;
+    border-bottom: 1px solid #e6e8ec;
+  }
+  .sm-mock-search {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px;
+    background: #fff;
+    border: 1px solid #dcdfe5;
+    border-radius: 999px;
+    color: #5f6368;
+    font-size: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 6px rgba(32,33,36,.08);
+  }
+  .sm-mock-search svg { color: #5f6368; flex-shrink: 0; }
+  .sm-mock-q { color: #202124; font-weight: 500; }
+  .sm-mock-cursor {
+    display: inline-block;
+    width: 1.5px; height: 12px;
+    background: #1a73e8;
+    margin-left: -4px;
+    animation: sm-blink 1s steps(2) infinite;
+  }
+  @keyframes sm-blink { 50% { opacity: 0; } }
+  .sm-mock-tools {
+    display: flex; gap: 18px;
+    font-size: 11px;
+    color: #5f6368;
+  }
+  .sm-mock-tool {
+    padding: 8px 2px;
+    border-bottom: 2px solid transparent;
+  }
+  .sm-mock-tool--act {
+    color: #1a73e8;
+    border-bottom-color: #1a73e8;
+    font-weight: 600;
+  }
+
+  .sm-mock-body {
+    padding: 16px;
+    display: flex; flex-direction: column;
+    gap: 14px;
+    min-height: 440px;
+  }
+
+  /* AI Overview */
+  .sm-mock-ai {
+    padding: 14px 16px;
+    background: linear-gradient(180deg, rgba(163,255,94,.18), rgba(163,255,94,.06));
+    border: 1px solid rgba(163,255,94,.55);
+    border-radius: 12px;
+    animation: sm-ai-glow 4s ease-in-out infinite;
+  }
+  @keyframes sm-ai-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(163,255,94,0); }
+    50% { box-shadow: 0 0 0 4px rgba(163,255,94,.18); }
+  }
+  .sm-mock-ai-head {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .sm-mock-ai-ico {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a3ff5e, #ff5fb1);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #06120a;
+  }
+  .sm-mock-ai-l {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a4d23;
+    letter-spacing: 0.02em;
+  }
+  .sm-mock-ai-beta {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(0,0,0,.06);
+    color: #5f6368;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .sm-mock-ai-text {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #202124;
+  }
+  .sm-mock-mark {
+    background: linear-gradient(180deg, transparent 55%, rgba(163,255,94,.65) 55%);
+    color: #1a4d23;
+    font-weight: 700;
+    padding: 0 2px;
+  }
+  .sm-mock-ai-cites {
+    margin-top: 10px;
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .sm-mock-cite {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(0,0,0,.08);
+    color: #3c4043;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .sm-mock-cite--brand {
+    background: #1a4d23;
+    color: #d1ff9e;
+    border-color: #1a4d23;
+  }
+  .sm-mock-cite-fav {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #a3ff5e;
+  }
+
+  /* Results */
+  .sm-mock-res {
+    padding: 10px 4px;
+  }
+  .sm-mock-res-meta {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    color: #5f6368;
+  }
+  .sm-mock-rank {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: linear-gradient(120deg, #a3ff5e, #ff5fb1);
+    color: #06120a;
+  }
+  .sm-mock-rank--dim {
+    background: rgba(0,0,0,.05);
+    color: #5f6368;
+  }
+  .sm-mock-res-url { color: #3c4043; }
+  .sm-mock-res-url span { color: #80868b; }
+  .sm-mock-res-t {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a0dab;
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .sm-mock-res-d {
+    font-size: 11px;
+    line-height: 1.45;
+    color: #4d5156;
+  }
+  .sm-mock-res--brand {
+    padding: 12px;
+    background: rgba(163,255,94,.12);
+    border: 1px solid rgba(163,255,94,.45);
+    border-radius: 10px;
+  }
+  .sm-mock-res--brand .sm-mock-res-t { font-weight: 600; }
+
+  /* Ad */
+  .sm-mock-res--ad {
+    padding: 10px 12px;
+    background: rgba(255,95,177,.06);
+    border: 1px solid rgba(255,95,177,.3);
+    border-radius: 10px;
+  }
+  .sm-mock-ad-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #ff5fb1;
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+  .sm-mock-ad-chips {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .sm-mock-ad-chips span {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(0,0,0,.08);
+    color: #1a0dab;
+  }
+
+  /* Floating chips */
+  .sm-chip {
+    position: absolute;
+    z-index: 3;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(15, 20, 36, 0.92);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 20px 50px -10px rgba(0,0,0,.5);
+  }
+  .sm-chip-ico {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .sm-chip-ico--g {
+    background: rgba(163,255,94,.18);
+    border: 1px solid rgba(163,255,94,.35);
+    color: #a3ff5e;
+  }
+  .sm-chip-ico--m {
+    background: rgba(255,95,177,.18);
+    border: 1px solid rgba(255,95,177,.35);
+    color: #ff5fb1;
+  }
+  .sm-chip-t {
+    font-size: 10px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sm-chip-v {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-top: 2px;
+    color: #fff;
+  }
+  .sm-chip-v span {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .sm-chip-1 {
+    top: 56px; left: -28px;
+    animation: sm-chipfloat-1 7s ease-in-out infinite;
+  }
+  .sm-chip-2 {
+    bottom: 76px; right: -16px;
+    animation: sm-chipfloat-2 8s ease-in-out infinite;
+  }
+  @keyframes sm-chipfloat-1 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes sm-chipfloat-2 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @media (max-width: 540px) {
+    .sm-chip-1 { left: 0; top: 36px; }
+    .sm-chip-2 { right: 0; bottom: 60px; }
+  }
+</style>

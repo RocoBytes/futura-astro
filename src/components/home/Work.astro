@@ -1,0 +1,390 @@
+---
+import { CASES } from '../../data/cases.ts';
+import Reveal from '../ui/Reveal.tsx';
+---
+
+<section class="fx-sec fx-work" id="trabajo" aria-labelledby="work-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Casos de éxito
+      </Reveal>
+      <Reveal as="h2" id="work-title" className="fx-sec-title" delay={80} client:visible>
+        Proyectos con <em>impacto medible</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Una selección de implementaciones donde los resultados se traducen en métricas concretas del negocio.
+      </Reveal>
+    </div>
+
+    <div class="fx-work-list">
+      {CASES.map((c, i) => (
+        <Reveal className={`fx-work-row fx-work-row--${i % 2 === 0 ? 'left' : 'right'}`} client:visible>
+          <div class="fx-work-visual">
+            <div class={`fx-work-mockup fx-work-mockup--${c.variant}`}>
+              {c.variant === 'a' && (
+                <div class="fx-mock fx-mock-a">
+                  <div class="fx-mock-header">
+                    <span class="fx-mock-brand">Vinos del Sur</span>
+                    <div class="fx-mock-nav">
+                      <span>Tinto</span><span>Blanco</span><span>Espumante</span>
+                    </div>
+                  </div>
+                  <div class="fx-mock-grid">
+                    {Array.from({ length: 6 }).map((_, j) => (
+                      <div class="fx-mock-card" style={`--hue: ${260 + j * 8}`}>
+                        <div class="fx-mock-img"></div>
+                        <div class="fx-mock-line"></div>
+                        <div class="fx-mock-price">$12.990</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {c.variant === 'b' && (
+                <div class="fx-mock fx-mock-b">
+                  <div class="fx-mock-header">
+                    <span class="fx-mock-brand">Agenda · Junio 2025</span>
+                  </div>
+                  <div class="fx-mock-days">
+                    {['L','M','M','J','V','S','D'].map(d => <span>{d}</span>)}
+                  </div>
+                  <div class="fx-mock-cal">
+                    {Array.from({ length: 28 }).map((_, j) => (
+                      <div class={`fx-mock-day${j === 12 ? ' fx-mock-day--today' : ''}`}>
+                        {j + 1}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {c.variant === 'c' && (
+                <div class="fx-mock fx-mock-c">
+                  <div class="fx-mock-header">
+                    <div class="fx-mock-ai-dot"></div>
+                    <span class="fx-mock-brand">Lumi · Asistente legal</span>
+                    <span class="fx-mock-status">● Conectado</span>
+                  </div>
+                  <div class="fx-mock-chat">
+                    <div class="fx-mock-msg fx-mock-msg--out">
+                      <div class="fx-mock-line"></div>
+                      <div class="fx-mock-line fx-mock-line--short"></div>
+                    </div>
+                    <div class="fx-mock-msg fx-mock-msg--in">
+                      <div class="fx-mock-line"></div>
+                      <div class="fx-mock-line"></div>
+                      <div class="fx-mock-line fx-mock-line--short"></div>
+                      <div class="fx-mock-tags">
+                        <span>Ley 19.496</span>
+                        <span>Sentencia 2024</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div class="fx-work-glow" aria-hidden="true"></div>
+          </div>
+          <div class="fx-work-text">
+            <div class="fx-work-cat">{c.category}</div>
+            <h3 class="fx-work-t">{c.name}</h3>
+            <p class="fx-work-d">{c.description}</p>
+            <div class="fx-work-kpis" aria-label="Resultados">
+              {c.kpis.map(k => (
+                <div class="fx-work-kpi">
+                  <div class="fx-work-kpi-v">{k.value}</div>
+                  <div class="fx-work-kpi-l">{k.label}</div>
+                </div>
+              ))}
+            </div>
+            <a href="/#contacto" class="fx-btn fx-work-cta">
+              Ver caso completo
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+
+    <Reveal className="fx-work-more" client:visible>
+      <a href="/#contacto" class="fx-btn">Ver todos los casos de éxito →</a>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .fx-work-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(64px, 8vw, 120px);
+    margin-bottom: 56px;
+  }
+
+  .fx-work-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .fx-work-row { grid-template-columns: 1.1fr 1fr; }
+    .fx-work-row--right .fx-work-visual { order: 2; }
+    .fx-work-row--right .fx-work-text { order: 1; }
+  }
+
+  .fx-work-visual {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+
+  .fx-work-mockup {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0c1224;
+  }
+
+  .fx-work-glow {
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(circle at 30% 30%, rgba(122, 161, 255, 0.25), transparent 60%);
+    filter: blur(50px);
+    z-index: -1;
+  }
+
+  /* Mockup A — ecommerce grid */
+  .fx-mock {
+    width: 100%; height: 100%;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fx-mock-a { background: linear-gradient(135deg, #0e1428, #1a1238); }
+  .fx-mock-b { background: linear-gradient(135deg, #0a1828, #0e2438); }
+  .fx-mock-c { background: linear-gradient(135deg, #100828, #281038); }
+
+  .fx-mock-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .fx-mock-brand {
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+  }
+
+  .fx-mock-nav {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .fx-mock-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    flex: 1;
+  }
+
+  .fx-mock-card {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fx-mock-img {
+    flex: 1;
+    background: linear-gradient(180deg, hsl(calc(var(--hue, 260)), 50%, 35%), hsl(calc(var(--hue, 260) + 20), 60%, 25%));
+    border-radius: 6px;
+    min-height: 30px;
+  }
+
+  .fx-mock-line {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    width: 70%;
+  }
+
+  .fx-mock-line--short { width: 40%; }
+
+  .fx-mock-price {
+    font-size: 9px;
+    color: #7aff9b;
+    align-self: flex-end;
+  }
+
+  /* Mockup B — calendar */
+  .fx-mock-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+  }
+
+  .fx-mock-cal {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    flex: 1;
+  }
+
+  .fx-mock-day {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+    padding: 4px;
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.4);
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fx-mock-day--today {
+    background: linear-gradient(135deg, rgba(122, 161, 255, 0.3), rgba(198, 154, 255, 0.2));
+    border: 1px solid rgba(122, 161, 255, 0.5);
+    color: #fff;
+  }
+
+  /* Mockup C — chat */
+  .fx-mock-ai-dot {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #7aa1ff, #c69aff);
+    flex-shrink: 0;
+  }
+
+  .fx-mock-status {
+    font-size: 9px;
+    color: #7aff9b;
+    margin-left: auto;
+  }
+
+  .fx-mock-chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fx-mock-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+
+  .fx-mock-msg--out {
+    align-self: flex-end;
+    max-width: 70%;
+    background: rgba(122, 161, 255, 0.2);
+    border-bottom-right-radius: 2px;
+  }
+
+  .fx-mock-msg--in {
+    max-width: 80%;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom-left-radius: 2px;
+  }
+
+  .fx-mock-msg .fx-mock-line {
+    background: rgba(255, 255, 255, 0.3);
+    width: 100%;
+  }
+
+  .fx-mock-msg--out .fx-mock-line { background: rgba(255, 255, 255, 0.4); }
+
+  .fx-mock-tags {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .fx-mock-tags span {
+    font-size: 8px;
+    padding: 2px 5px;
+    background: rgba(122, 161, 255, 0.2);
+    border-radius: 3px;
+    color: #7aa1ff;
+  }
+
+  /* Case text */
+  .fx-work-cat {
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+
+  .fx-work-t {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0 0 16px;
+    line-height: 1.05;
+  }
+
+  .fx-work-d {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin: 0 0 28px;
+  }
+
+  .fx-work-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 22px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+
+  .fx-work-kpi-v {
+    font-size: clamp(22px, 2.6vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(120deg, var(--accent), #c69aff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .fx-work-kpi-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  .fx-work-cta { font-size: 14px; padding: 12px 20px; }
+
+  .fx-work-more { text-align: center; }
+</style>

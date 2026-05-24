@@ -1,0 +1,125 @@
+---
+import { SM_PROCESS } from '../../../data/seo.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec sm-process" id="proceso" aria-labelledby="smprocess-title">
+  <div class="sm-process-glow" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Cómo trabajamos
+      </Reveal>
+      <Reveal as="h2" id="smprocess-title" className="fx-sec-title" delay={80} client:visible>
+        De auditoría a resultados <em>en 6 pasos</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Sin promesas de #1 en Google en 30 días. Trabajamos con cadencia mensual y reportería transparente — los resultados se notan a partir del mes 3.
+      </Reveal>
+    </div>
+
+    <div class="sm-process-grid">
+      {SM_PROCESS.map((s, i) => (
+        <Reveal delay={i * 80} className="sm-process-card" client:visible>
+          <div class="sm-process-n" aria-hidden="true">{s.n}</div>
+          <div class="sm-process-line" aria-hidden="true"></div>
+          <h3 class="sm-process-t">{s.t}</h3>
+          <p class="sm-process-d">{s.d}</p>
+          <div class="sm-process-out">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <path d="M5 12l5 5L20 7" />
+            </svg>
+            <span>{s.out}</span>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .fx-sec.sm-process { position: relative; isolation: isolate; }
+  .sm-process-glow {
+    position: absolute;
+    pointer-events: none;
+    width: 600px; height: 400px;
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    background: radial-gradient(ellipse, rgba(255,95,177,.3), transparent 60%);
+    z-index: 0;
+  }
+  .sm-process .fx-sec-inner { position: relative; z-index: 1; }
+
+  .sm-process-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) { .sm-process-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .sm-process-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .sm-process-card {
+    position: relative;
+    padding: 28px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    transition: transform .3s, background .3s, border-color .3s;
+    overflow: hidden;
+  }
+  .sm-process-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.05);
+    border-color: rgba(163,255,94,.3);
+  }
+  .sm-process-n {
+    font-family: var(--font-mono), monospace;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(180deg, #a3ff5e, rgba(255,95,177,.18));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .sm-process-line {
+    width: 40px; height: 2px;
+    background: linear-gradient(90deg, #a3ff5e, transparent);
+    margin-bottom: 16px;
+  }
+  .sm-process-t {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
+  }
+  .sm-process-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 20px;
+  }
+  .sm-process-out {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    width: 100%;
+  }
+  .sm-process-out svg {
+    flex-shrink: 0;
+    padding: 2px;
+    background: rgba(122,255,155,.15);
+    border-radius: 50%;
+    color: #7aff9b;
+    width: 16px; height: 16px;
+  }
+  .sm-process-out span {
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+import { DB_WHY } from '../../../data/db.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec db-why" id="por-que" aria-labelledby="dbwhy-title">
+  <div class="fx-sec-glow fx-sec-glow-1" style="background: radial-gradient(ellipse, rgba(255,182,72,.5), transparent 60%);" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="db-why-wrap">
+      <div class="db-why-side">
+        <Reveal className="fx-sec-eyebrow" client:visible>
+          <span class="fx-sec-eyebrow-dot"></span>
+          Por qué importa
+        </Reveal>
+        <Reveal as="h2" id="dbwhy-title" className="fx-sec-title" style={{ textAlign: 'left' }} delay={80} client:visible>
+          La base que <em>nunca</em> nota su equipo.
+        </Reveal>
+        <Reveal className="fx-sec-sub" style={{ textAlign: 'left', margin: '0 0 28px' }} delay={160} client:visible>
+          Una buena base de datos es invisible: simplemente funciona.
+          Cuando empieza a notarse — porque va lenta, se cae o el respaldo
+          falló — ya es tarde. Trabajamos para que ese día no llegue.
+        </Reveal>
+        <Reveal delay={240} client:visible>
+          <div class="db-why-card" aria-label="Estadística de ahorro">
+            <div class="db-why-card-l">Ahorro promedio</div>
+            <div class="db-why-card-v">−38%</div>
+            <div class="db-why-card-d">en factura cloud al auditar y dimensionar correctamente bases en AWS/GCP</div>
+          </div>
+        </Reveal>
+      </div>
+
+      <div class="db-why-list" role="list">
+        {DB_WHY.map((w, i) => (
+          <Reveal delay={i * 100} className="db-why-item" role="listitem" client:visible>
+            <div class="db-why-n" aria-hidden="true">{w.n}</div>
+            <div>
+              <h3 class="db-why-t">{w.t}</h3>
+              <p class="db-why-d">{w.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .db-why-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 64px);
+  }
+  @media (min-width: 980px) {
+    .db-why-wrap { grid-template-columns: 1fr 1.4fr; }
+  }
+
+  .db-why-side .fx-sec-eyebrow { display: inline-flex; }
+
+  .db-why-card {
+    margin-top: 8px;
+    padding: 22px;
+    background: linear-gradient(135deg, rgba(255,182,72,.1), rgba(94,229,216,.04));
+    border: 1px solid rgba(255,182,72,.25);
+    border-radius: 14px;
+    max-width: 360px;
+  }
+  .db-why-card-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .db-why-card-v {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    background: linear-gradient(120deg, #ffb648, #5ee5d8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .db-why-card-d {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .db-why-list { display: flex; flex-direction: column; gap: 4px; }
+  .db-why-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+  .db-why-item:last-child { border-bottom: 1px solid var(--border); }
+  .db-why-n {
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+    font-size: 14px;
+    color: #ffb648;
+    letter-spacing: 0.04em;
+    padding-top: 4px;
+  }
+  .db-why-t {
+    font-size: 20px; font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 8px;
+  }
+  .db-why-d {
+    font-size: 14px; line-height: 1.6;
+    color: var(--ink-2); margin: 0;
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import { AI_USE_CASES } from '../../../data/ai.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec ai-uc" id="casos-uso" aria-labelledby="aiuc-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Casos de uso
+      </Reveal>
+      <Reveal as="h2" id="aiuc-title" className="fx-sec-title" delay={80} client:visible>
+        IA aplicada a los procesos <em>que más tiempo consumen</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Cada caso tiene un patrón comprobado. Lo adaptamos a los datos, sistemas y flujos reales de su empresa.
+      </Reveal>
+    </div>
+
+    <div class="ai-uc-grid">
+      {AI_USE_CASES.map((uc, i) => (
+        <Reveal delay={i * 70} className="ai-uc-card" client:visible>
+          <div class="ai-uc-top">
+            <div class="ai-uc-icon" aria-hidden="true">{uc.icon}</div>
+            <span class="ai-uc-cat">{uc.cat}</span>
+          </div>
+          <h3 class="ai-uc-t">{uc.t}</h3>
+          <p class="ai-uc-d">{uc.d}</p>
+          <ul class="ai-uc-items">
+            {uc.items.map(item => (
+              <li>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path d="M5 12l5 5L20 7" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-uc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) { .ai-uc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .ai-uc-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .ai-uc-card {
+    padding: 24px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex; flex-direction: column;
+    gap: 12px;
+    transition: background .3s, border-color .3s, transform .3s;
+  }
+  .ai-uc-card:hover {
+    background: rgba(255,255,255,.05);
+    border-color: rgba(94,229,255,.2);
+    transform: translateY(-3px);
+  }
+
+  .ai-uc-top {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ai-uc-icon {
+    font-size: 24px;
+    line-height: 1;
+  }
+  .ai-uc-cat {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(94,229,255,.08);
+    border: 1px solid rgba(94,229,255,.2);
+    color: #a8f4ff;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .ai-uc-t {
+    font-size: 18px; font-weight: 600;
+    letter-spacing: -0.012em;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .ai-uc-d {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0;
+    flex: 1;
+  }
+  .ai-uc-items {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .ai-uc-items li {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .ai-uc-items svg {
+    flex-shrink: 0;
+    padding: 2px;
+    background: rgba(94,229,255,.1);
+    border-radius: 50%;
+    color: #5ee5ff;
+    width: 16px; height: 16px;
+  }
+</style>

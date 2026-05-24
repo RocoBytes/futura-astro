@@ -1,0 +1,49 @@
+# ─── HTTPS redirect ────────────────────────────────────────────────────────────
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ─── Security headers ──────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  # HSTS: fuerza HTTPS por 1 año, subdomains incluidos
+  # preload: apto para registro en listas de preload de navegadores
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+  # Previene clickjacking — solo permite embeber en el mismo origen
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Bloquea MIME sniffing (también está en meta tag, header tiene precedencia)
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Referrer controlado: envía origen solo en HTTPS, nada en downgrade a HTTP
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Deshabilita features que el sitio no usa
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
+
+# ─── Compresión Gzip ───────────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml font/woff2 font/woff
+</IfModule>
+
+# ─── Caché de assets estáticos ─────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css                "access plus 1 year"
+  ExpiresByType application/javascript  "access plus 1 year"
+  ExpiresByType image/png               "access plus 1 year"
+  ExpiresByType image/webp              "access plus 1 year"
+  ExpiresByType image/svg+xml           "access plus 1 year"
+  ExpiresByType font/woff2              "access plus 1 year"
+  ExpiresByType font/woff               "access plus 1 year"
+  ExpiresByType text/html               "access plus 0 seconds"
+</IfModule>
+
+# ─── Página 404 personalizada ──────────────────────────────────────────────────
+ErrorDocument 404 /404.html
+
+# ─── DirectoryIndex ────────────────────────────────────────────────────────────
+DirectoryIndex index.html

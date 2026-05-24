@@ -1,0 +1,144 @@
+---
+import { SM_STACK } from '../../../data/seo.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec sm-stack" id="stack" aria-labelledby="smstack-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Stack técnico
+      </Reveal>
+      <Reveal as="h2" id="smstack-title" className="fx-sec-title" delay={80} client:visible>
+        Las mismas herramientas que las <em>mejores agencias</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Sin atajos, sin métricas inventadas. Usamos la suite estándar de la industria — más las herramientas nuevas de IA Search que la mayoría todavía no usa.
+      </Reveal>
+    </div>
+
+    <div class="sm-stack-grid">
+      {SM_STACK.map((group, i) => (
+        <Reveal delay={i * 60} className="sm-stack-group" client:visible>
+          <div class="sm-stack-g-head">
+            <span class="sm-stack-g-bullet" aria-hidden="true"></span>
+            <span class="sm-stack-g-t">{group.g}</span>
+            {group.badge && <span class="sm-stack-g-badge">{group.badge}</span>}
+          </div>
+          <div class="sm-stack-chips">
+            {group.items.map(item => (
+              <span class="sm-stack-chip">{item}</span>
+            ))}
+          </div>
+        </Reveal>
+      ))}
+    </div>
+
+    <Reveal delay={400} className="sm-stack-foot" client:visible>
+      <span class="sm-stack-foot-l">¿Quiere ver dónde aparece su marca en IA hoy?</span>
+      <a href="/contacto" class="sm-stack-foot-cta">
+        Pedir análisis gratuito
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .sm-stack-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 640px) { .sm-stack-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .sm-stack-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .sm-stack-group {
+    padding: 22px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: background .3s, border-color .3s;
+  }
+  .sm-stack-group:hover {
+    background: rgba(255,255,255,.04);
+    border-color: rgba(163,255,94,.28);
+  }
+  .sm-stack-g-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .sm-stack-g-bullet {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #a3ff5e;
+    box-shadow: 0 0 10px #a3ff5e;
+    flex-shrink: 0;
+  }
+  .sm-stack-g-t {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+  }
+  .sm-stack-g-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #a3ff5e, #ff5fb1);
+    color: #06120a;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .sm-stack-chips {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .sm-stack-chip {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    transition: background .2s, border-color .2s, color .2s;
+    cursor: default;
+  }
+  .sm-stack-chip:hover {
+    background: rgba(163,255,94,.1);
+    border-color: rgba(163,255,94,.3);
+    color: var(--ink);
+  }
+
+  .sm-stack-foot {
+    margin-top: 32px;
+    display: flex; justify-content: center; align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    width: fit-content;
+    margin-left: auto; margin-right: auto;
+    flex-wrap: wrap;
+  }
+  .sm-stack-foot-l {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .sm-stack-foot-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #a3ff5e;
+    transition: opacity .2s;
+  }
+  .sm-stack-foot-cta svg { transition: transform .2s; }
+  .sm-stack-foot-cta:hover svg { transform: translateX(3px); }
+</style>

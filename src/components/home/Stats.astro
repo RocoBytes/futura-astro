@@ -1,0 +1,108 @@
+---
+import Reveal from '../ui/Reveal.tsx';
+
+const STATS = [
+  { v: '7', l: 'Servicios', d: 'integrados en un equipo' },
+  { v: 'Providencia', l: 'Santiago', d: 'atención presencial y remota' },
+  { v: 'Pymes', l: 'Empresas', d: 'startups y medianas' },
+  { v: '24h', l: 'Respuesta', d: 'a consultas comerciales' },
+];
+---
+
+<section class="fx-sec fx-stats-sec" id="stats" aria-label="Datos clave de Futura">
+  <div class="fx-sec-inner">
+    <Reveal className="fx-stats-grid" client:visible>
+      {STATS.map((s) => (
+        <div class="fx-stat">
+          <div class="fx-stat-v" style={s.v.length > 6 ? 'font-size: clamp(16px, 2vw, 26px)' : ''}>{s.v}</div>
+          <div class="fx-stat-l">{s.l}</div>
+          <div class="fx-stat-d">{s.d}</div>
+        </div>
+      ))}
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .fx-stats-sec {
+    padding-top: clamp(40px, 6vw, 72px);
+    padding-bottom: clamp(40px, 6vw, 72px);
+  }
+
+  .fx-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (min-width: 760px) {
+    .fx-stats-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .fx-stat {
+    padding: clamp(28px, 4vw, 48px) 24px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fx-stat:nth-child(2n) { border-right: none; }
+
+  @media (min-width: 760px) {
+    .fx-stat:nth-child(2n) { border-right: 1px solid var(--border); }
+    .fx-stat:last-child { border-right: none; }
+  }
+
+  .fx-stat:nth-child(1),
+  .fx-stat:nth-child(2) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (min-width: 760px) {
+    .fx-stat:nth-child(1),
+    .fx-stat:nth-child(2) {
+      border-bottom: none;
+    }
+  }
+
+  .fx-stat::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center top, rgba(122, 161, 255, 0.1), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .fx-stat:hover::before { opacity: 1; }
+
+  .fx-stat-v {
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.5) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .fx-stat-l {
+    font-size: 13px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .fx-stat-d {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+</style>

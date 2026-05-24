@@ -1,0 +1,126 @@
+---
+import { AI_WHY } from '../../../data/ai.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec ai-why" id="por-que" aria-labelledby="aiwhy-title">
+  <div class="ai-why-glow" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="ai-why-wrap">
+      <div class="ai-why-side">
+        <Reveal className="fx-sec-eyebrow" client:visible>
+          <span class="fx-sec-eyebrow-dot"></span>
+          Por qué importa
+        </Reveal>
+        <Reveal as="h2" id="aiwhy-title" className="fx-sec-title" style={{ textAlign: 'left' }} delay={80} client:visible>
+          IA que genera resultados, <em>no experimentos</em>.
+        </Reveal>
+        <Reveal className="fx-sec-sub" style={{ textAlign: 'left', margin: '0 0 28px' }} delay={160} client:visible>
+          Las empresas que crecen con IA no son las que más herramientas tienen.
+          Son las que identificaron los tres procesos correctos y los automatizaron bien.
+        </Reveal>
+        <Reveal delay={240} client:visible>
+          <div class="ai-why-card">
+            <div class="ai-why-card-l">Tiempo recuperado</div>
+            <div class="ai-why-card-v">+22 hrs/sem.</div>
+            <div class="ai-why-card-d">promedio por empresa al implementar IA en los tres procesos con mayor carga repetitiva</div>
+          </div>
+        </Reveal>
+      </div>
+
+      <div class="ai-why-list">
+        {AI_WHY.map((w, i) => (
+          <Reveal delay={i * 100} className="ai-why-item" client:visible>
+            <div class="ai-why-n">{w.n}</div>
+            <div>
+              <h3 class="ai-why-t">{w.t}</h3>
+              <p class="ai-why-d">{w.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-why-glow {
+    position: absolute;
+    pointer-events: none;
+    width: 600px; height: 400px;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, rgba(94,229,255,.45), transparent 60%);
+    z-index: 0;
+  }
+  .fx-sec.ai-why { position: relative; isolation: isolate; }
+  .ai-why .fx-sec-inner { position: relative; z-index: 1; }
+
+  .ai-why-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 64px);
+  }
+  @media (min-width: 980px) {
+    .ai-why-wrap { grid-template-columns: 1fr 1.4fr; }
+  }
+
+  .ai-why-card {
+    margin-top: 8px;
+    padding: 22px;
+    background: linear-gradient(135deg, rgba(94,229,255,.1), rgba(198,154,255,.04));
+    border: 1px solid rgba(94,229,255,.25);
+    border-radius: 14px;
+    max-width: 360px;
+  }
+  .ai-why-card-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .ai-why-card-v {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    background: linear-gradient(120deg, #5ee5ff, #c69aff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .ai-why-card-d {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .ai-why-list { display: flex; flex-direction: column; gap: 4px; }
+  .ai-why-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+  .ai-why-item:last-child { border-bottom: 1px solid var(--border); }
+  .ai-why-n {
+    font-family: var(--font-mono), monospace;
+    font-size: 14px;
+    color: #5ee5ff;
+    letter-spacing: 0.04em;
+    padding-top: 4px;
+  }
+  .ai-why-t {
+    font-size: 20px; font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 8px;
+  }
+  .ai-why-d {
+    font-size: 14px; line-height: 1.6;
+    color: var(--ink-2); margin: 0;
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import ContactModal from '../components/ui/ContactModal.tsx';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  url?: string;
+  schemas?: object[];
+}
+
+const {
+  title = 'Futura SpA',
+  description = 'Startup chilena de tecnología y digitalización. Desarrollo web, ciberseguridad, inteligencia artificial y soporte TI para Pymes y empresas en crecimiento.',
+  image = 'https://futura.cl/og-image.png',
+  url = 'https://futura.cl',
+  schemas = [],
+} = Astro.props;
+
+const fullTitle = title === 'Futura SpA' ? title : `${title} · Futura SpA`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': 'https://futura.cl/#organization',
+  name: 'Futura SpA',
+  image: 'https://futura.cl/og-image.png',
+  url: 'https://futura.cl',
+  telephone: '+56-9-6418-9977',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Antonio Bellet 193, Oficina 1210',
+    addressLocality: 'Providencia',
+    addressRegion: 'Región Metropolitana',
+    addressCountry: 'CL',
+  },
+  areaServed: 'CL',
+  sameAs: [
+    'https://www.instagram.com/agencia.digital.futura/',
+    'https://www.facebook.com/profile.php?id=61576535625777',
+    'https://www.linkedin.com/company/agencia-digital-futura',
+  ],
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070a14" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://assets.calendly.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://calendly.com https://www.google-analytics.com https://analytics.google.com https://www.facebook.com; frame-src https://calendly.com https://maps.google.com https://maps.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="Futura SpA" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {schemas.map(s => (
+      <script type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))}
+    <!-- Google Analytics 4 — reemplazar G-XXXXXXXXXX con tu Measurement ID -->
+    <script type="text/partytown" async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script type="text/partytown">
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <!-- Meta Pixel (Facebook + Instagram) — reemplazar XXXXXXXXXXXXXXXX con tu Pixel ID -->
+    <script type="text/partytown">
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', 'XXXXXXXXXXXXXXXX');
+      fbq('track', 'PageView');
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=XXXXXXXXXXXXXXXX&ev=PageView&noscript=1" alt="" />
+    </noscript>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-to-content">Saltar al contenido</a>
+    <slot />
+    <ContactModal client:idle />
+    <script>
+      document.addEventListener('click', (e) => {
+        const target = (e.target as Element).closest('[data-contact]');
+        if (!target) return;
+        e.preventDefault();
+        document.dispatchEvent(new CustomEvent('futura:contact'));
+      });
+    </script>
+  </body>
+</html>

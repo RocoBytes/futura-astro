@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/layout/Header.astro';
+import Footer from '../../components/layout/Footer.astro';
+import WhatsAppFAB from '../../components/ui/WhatsAppFAB.tsx';
+import CTA from '../../components/home/CTA.astro';
+import ServiceHero from '../../components/services/seo/ServiceHero.astro';
+import WhySection from '../../components/services/seo/WhySection.astro';
+import PillarsSection from '../../components/services/seo/PillarsSection.astro';
+import UseCasesSection from '../../components/services/seo/UseCasesSection.astro';
+import ProcessSection from '../../components/services/seo/ProcessSection.astro';
+import StackSection from '../../components/services/seo/StackSection.astro';
+import CasesSection from '../../components/services/seo/CasesSection.astro';
+import SynergySection from '../../components/services/seo/SynergySection.astro';
+import SEOFAQ from '../../components/services/seo/SEOFAQ.tsx';
+import OtherServices from '../../components/services/seo/OtherServices.astro';
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://futura.cl' },
+    { '@type': 'ListItem', position: 2, name: 'SEO y Marketing Digital', item: 'https://futura.cl/servicios/seo-marketing' },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: '¿Cuánto demora en verse resultados?', acceptedAnswer: { '@type': 'Answer', text: 'Los primeros movimientos de ranking aparecen entre 1 y 3 meses tras los quick wins técnicos. El impacto sostenido en tráfico orgánico se ve entre 3 y 6 meses; en leads calificados, entre 6 y 12 meses dependiendo de la competencia. Si necesita resultados antes, activamos pauta paga en paralelo desde la semana 1.' } },
+    { '@type': 'Question', name: '¿Qué es GEO/AEO y por qué importa ahora?', acceptedAnswer: { '@type': 'Answer', text: 'GEO (Generative Engine Optimization) y AEO (Answer Engine Optimization) son las prácticas para aparecer citado en respuestas de IA: AI Overviews de Google, ChatGPT Search, Perplexity y Gemini. Una porción creciente de búsquedas ya termina en una respuesta de IA, no en clics. Si su marca no aparece ahí, queda fuera de la decisión.' } },
+    { '@type': 'Question', name: '¿Cuánto cuesta el servicio mensualmente?', acceptedAnswer: { '@type': 'Answer', text: 'Una estrategia SEO profesional para PYMES parte desde UF 20 mensuales para sitios pequeños con objetivos acotados, y va hasta UF 50-100 para proyectos de mayor complejidad técnica, producción de contenido intensiva o competencia alta. La pauta se cobra aparte y se factura sobre la inversión real.' } },
+    { '@type': 'Question', name: '¿Garantizan el primer puesto en Google?', acceptedAnswer: { '@type': 'Answer', text: 'No, y desconfíe de quien lo prometa. Google cambia su algoritmo cientos de veces al año y nadie puede garantizar posiciones específicas. Lo que sí garantizamos: metodología probada, ejecución mensual auditable, reportería transparente y compromiso con KPIs de negocio (leads, ventas), no de vanidad (impresiones).' } },
+    { '@type': 'Question', name: '¿SEO o Google Ads, qué conviene primero?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del momento. Si el sitio necesita arreglos técnicos profundos, partimos por SEO; el resultado es duradero. Si necesita generar demanda esta semana, activamos Ads con landing dedicada. En el 80% de los casos lo correcto es hacer ambos: Ads acelera el corto plazo mientras el SEO construye el largo plazo.' } },
+    { '@type': 'Question', name: '¿Cómo miden el éxito real del trabajo?', acceptedAnswer: { '@type': 'Answer', text: 'Reportes mensuales con: posiciones de keywords objetivo, tráfico orgánico, citas en AI Overviews, leads generados con fuente, costo por lead, ventas atribuidas en CRM y ROAS si hay pauta activa. Una reunión mensual de revisión y nuevo plan para el siguiente período.' } },
+    { '@type': 'Question', name: '¿Pueden integrar el tracking con mi CRM o ERP?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Implementamos GA4, GTM server-side, Meta CAPI e integraciones a HubSpot, Pipedrive, Salesforce, SAP B1 u otros, para que cada lead viaje con su fuente, campaña y término de búsqueda. Así el reporte mensual muestra ventas reales atribuidas, no solo formularios enviados.' } },
+    { '@type': 'Question', name: '¿Funciona si soy una empresa muy local o de nicho?', acceptedAnswer: { '@type': 'Answer', text: 'Funciona especialmente bien. El SEO local (Google Business Profile, mapas, "cerca de mí") tiene menos competencia y conversiones más altas. Y para nichos B2B, una estrategia de contenido + GEO/AEO suele rendir más que pauta paga, porque la audiencia es chica pero muy específica.' } },
+  ],
+};
+---
+
+<BaseLayout
+  title="SEO y Marketing Digital para Empresas · Futura SpA"
+  description="SEO técnico, contenidos con autoridad, optimización para IA (AI Overviews, ChatGPT, Perplexity) y campañas pagadas con KPI reales. Sin métricas de vanidad."
+  url="https://futura.cl/servicios/seo-marketing"
+  schemas={[breadcrumb, faqSchema]}
+>
+  <Header />
+
+  <main id="main-content">
+    <ServiceHero />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <WhySection />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <PillarsSection />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <UseCasesSection />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <ProcessSection />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <StackSection />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <CasesSection />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <SynergySection />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <SEOFAQ client:visible />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <OtherServices />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <CTA />
+  </main>
+
+  <Footer />
+  <WhatsAppFAB client:idle />
+</BaseLayout>

@@ -1,0 +1,327 @@
+---
+import { TI_CASES, TI_COLOR_MAP } from '../../../data/ti.ts';
+import Reveal from '../../ui/Reveal.tsx';
+
+function getCaseTISVG(visual: string, accent: string): string {
+  const id = accent.replace('#', '');
+
+  if (visual === 'tickets') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="tkBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect width="200" height="120" fill="url(#tkBg-${id})" />
+      <rect x="14" y="14" width="172" height="14" rx="3" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.08)" />
+      <text x="20" y="24" fill="${accent}" font-size="7" font-weight="700" font-family="monospace">SERVICE DESK · LIVE</text>
+      <circle cx="178" cy="21" r="2.5" fill="#7aff9b">
+        <animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite" />
+      </circle>
+      <rect x="14" y="34" width="172" height="14" rx="2" fill="${accent}" fill-opacity=".08" stroke="${accent}" stroke-opacity=".2" />
+      <text x="20" y="44" fill="${accent}" font-size="6" font-family="monospace">#4218</text>
+      <rect x="42" y="38" width="22" height="6" rx="2" fill="#ff9a7a" fill-opacity=".3" />
+      <text x="46" y="43" fill="#ff9a7a" font-size="5" font-weight="700">ALTA</text>
+      <rect x="70" y="40" width="80" height="2" rx="1" fill="rgba(255,255,255,.6)" />
+      <rect x="160" y="40" width="20" height="2" rx="1" fill="${accent}" />
+      <rect x="14" y="52" width="172" height="14" rx="2" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.06)" />
+      <text x="20" y="62" fill="rgba(255,255,255,.5)" font-size="6" font-family="monospace">#4217</text>
+      <rect x="42" y="56" width="22" height="6" rx="2" fill="#ffd97a" fill-opacity=".2" />
+      <text x="44" y="61" fill="#ffd97a" font-size="5" font-weight="700">MEDIA</text>
+      <rect x="70" y="58" width="70" height="2" rx="1" fill="rgba(255,255,255,.4)" />
+      <rect x="160" y="58" width="20" height="2" rx="1" fill="rgba(255,255,255,.3)" />
+      <rect x="14" y="70" width="172" height="14" rx="2" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.06)" />
+      <text x="20" y="80" fill="rgba(255,255,255,.5)" font-size="6" font-family="monospace">#4216</text>
+      <rect x="42" y="74" width="22" height="6" rx="2" fill="#ffd97a" fill-opacity=".2" />
+      <text x="44" y="79" fill="#ffd97a" font-size="5" font-weight="700">MEDIA</text>
+      <rect x="70" y="76" width="60" height="2" rx="1" fill="rgba(255,255,255,.4)" />
+      <rect x="14" y="92" width="172" height="14" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+      <text x="20" y="102" fill="rgba(255,255,255,.5)" font-size="6" font-family="monospace">SLA: 98%</text>
+      <rect x="60" y="98" width="118" height="3" rx="1.5" fill="rgba(255,255,255,.08)" />
+      <rect x="60" y="98" width="115" height="3" rx="1.5" fill="#7aff9b" />
+    </svg>`;
+  }
+
+  if (visual === 'workspace') {
+    const userDots = Array.from({ length: 10 }, (_, i) => `
+      <g transform="translate(${i * 17.5} 0)">
+        <circle cx="8" cy="8" r="7" fill="${accent}" fill-opacity=".15" stroke="${accent}" stroke-opacity=".4" />
+        <circle cx="8" cy="6" r="2" fill="${accent}" />
+        <path d="M3 14a5 5 0 0 1 10 0" fill="${accent}" />
+      </g>`).join('');
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="wsBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect width="200" height="120" fill="url(#wsBg-${id})" />
+      <g transform="translate(20 18)">
+        <rect width="36" height="36" rx="6" fill="rgba(234,67,53,.15)" stroke="rgba(234,67,53,.4)" />
+        <path d="M8 12l10 7 10-7" stroke="#ea4335" stroke-width="2" fill="none" />
+        <rect y="10" x="8" width="20" height="14" rx="1" stroke="#ea4335" stroke-width="1.5" fill="none" />
+        <text x="6" y="48" fill="rgba(255,255,255,.6)" font-size="6" font-family="monospace">GMAIL</text>
+      </g>
+      <g transform="translate(64 18)">
+        <rect width="36" height="36" rx="6" fill="rgba(66,133,244,.15)" stroke="rgba(66,133,244,.4)" />
+        <path d="M10 10l18 0 -3 18 -12 0 z" fill="#4285f4" fill-opacity=".4" stroke="#4285f4" stroke-width="1.5" />
+        <text x="8" y="48" fill="rgba(255,255,255,.6)" font-size="6" font-family="monospace">DRIVE</text>
+      </g>
+      <g transform="translate(108 18)">
+        <rect width="36" height="36" rx="6" fill="rgba(0,172,193,.15)" stroke="rgba(0,172,193,.4)" />
+        <rect x="8" y="11" width="14" height="14" rx="2" stroke="#00acc1" stroke-width="1.5" fill="none" />
+        <path d="M22 15l6 -4 0 14 -6 -4z" fill="#00acc1" fill-opacity=".5" />
+        <text x="10" y="48" fill="rgba(255,255,255,.6)" font-size="6" font-family="monospace">MEET</text>
+      </g>
+      <g transform="translate(152 18)">
+        <rect width="36" height="36" rx="6" fill="${accent}" fill-opacity=".15" stroke="${accent}" stroke-opacity=".4" />
+        <path d="M12 8l0 12 6 6 6 -6 0 -12" stroke="${accent}" stroke-width="1.5" fill="none" />
+        <circle cx="18" cy="18" r="2" fill="${accent}" />
+        <text x="6" y="48" fill="rgba(255,255,255,.6)" font-size="6" font-family="monospace">VAULT</text>
+      </g>
+      <g transform="translate(14 70)">${userDots}</g>
+      <text x="14" y="98" fill="rgba(255,255,255,.5)" font-size="6" font-family="monospace">25 USUARIOS · MIGRADOS</text>
+      <text x="14" y="108" fill="${accent}" font-size="6" font-family="monospace">VAULT · 7 AÑOS RETENCIÓN</text>
+    </svg>`;
+  }
+
+  if (visual === 'sap') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sapBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect width="200" height="120" fill="url(#sapBg-${id})" />
+      <rect x="14" y="14" width="172" height="92" rx="4" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+      <rect x="14" y="14" width="172" height="14" rx="4" fill="rgba(255,255,255,.05)" />
+      <text x="20" y="24" fill="${accent}" font-size="7" font-weight="700" font-family="monospace">SAP B1 · QUERY MANAGER</text>
+      <circle cx="178" cy="21" r="2" fill="#ff5f57" />
+      <circle cx="172" cy="21" r="2" fill="#ffbd2e" />
+      <circle cx="166" cy="21" r="2" fill="#28ca42" />
+      <text x="20" y="40" fill="${accent}" font-size="6" font-family="monospace">SELECT T0.[CardCode],</text>
+      <text x="32" y="48" fill="rgba(255,255,255,.6)" font-size="6" font-family="monospace">T0.[CardName],</text>
+      <text x="32" y="56" fill="rgba(255,255,255,.6)" font-size="6" font-family="monospace">SUM(T0.[DocTotal])</text>
+      <text x="20" y="64" fill="${accent}" font-size="6" font-family="monospace">FROM OINV T0</text>
+      <text x="20" y="72" fill="${accent}" font-size="6" font-family="monospace">WHERE T0.[DocDate] &gt;= ...</text>
+      <text x="20" y="80" fill="rgba(255,255,255,.4)" font-size="6" font-family="monospace">GROUP BY T0.[CardCode]</text>
+      <rect x="20" y="86" width="160" height="14" rx="2" fill="rgba(122,255,155,.1)" stroke="rgba(122,255,155,.3)" />
+      <text x="26" y="96" fill="#7aff9b" font-size="7" font-family="monospace">✓ 14 ROWS · 0.42s · HANA</text>
+    </svg>`;
+  }
+
+  // integral — hub and spoke
+  return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="intBg-${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+        <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <rect width="200" height="120" fill="url(#intBg-${id})" />
+    <circle cx="100" cy="60" r="20" fill="${accent}" fill-opacity=".15" stroke="${accent}" stroke-opacity=".5" />
+    <text x="83" y="64" fill="${accent}" font-size="9" font-weight="700" font-family="monospace">FUTURA</text>
+    <line x1="100" y1="60" x2="40" y2="30" stroke="${accent}" stroke-opacity=".3" stroke-dasharray="2 3" />
+    <circle cx="40" cy="30" r="12" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)" />
+    <text x="32" y="33" fill="rgba(255,255,255,.7)" font-size="6" font-family="monospace">M365</text>
+    <line x1="100" y1="60" x2="160" y2="30" stroke="${accent}" stroke-opacity=".3" stroke-dasharray="2 3" />
+    <circle cx="160" cy="30" r="12" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)" />
+    <text x="152" y="33" fill="rgba(255,255,255,.7)" font-size="6" font-family="monospace">RED</text>
+    <line x1="100" y1="60" x2="40" y2="90" stroke="${accent}" stroke-opacity=".3" stroke-dasharray="2 3" />
+    <circle cx="40" cy="90" r="12" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)" />
+    <text x="32" y="93" fill="rgba(255,255,255,.7)" font-size="6" font-family="monospace">DESK</text>
+    <line x1="100" y1="60" x2="160" y2="90" stroke="${accent}" stroke-opacity=".3" stroke-dasharray="2 3" />
+    <circle cx="160" cy="90" r="12" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)" />
+    <text x="152" y="93" fill="rgba(255,255,255,.7)" font-size="6" font-family="monospace">SEG</text>
+    <line x1="100" y1="60" x2="100" y2="20" stroke="${accent}" stroke-opacity=".3" stroke-dasharray="2 3" />
+    <circle cx="100" cy="20" r="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)" />
+    <text x="93" y="23" fill="rgba(255,255,255,.7)" font-size="6" font-family="monospace">RMM</text>
+    <line x1="100" y1="60" x2="100" y2="100" stroke="${accent}" stroke-opacity=".3" stroke-dasharray="2 3" />
+    <circle cx="100" cy="100" r="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)" />
+    <text x="92" y="103" fill="rgba(255,255,255,.7)" font-size="6" font-family="monospace">USERS</text>
+    <text x="68" y="115" fill="${accent}" font-size="7" font-family="monospace">200+ USUARIOS · 24/7</text>
+  </svg>`;
+}
+---
+
+<section class="fx-sec ti-cases" id="casos" aria-labelledby="ticases-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Trabajo reciente
+      </Reveal>
+      <Reveal as="h2" id="ticases-title" className="fx-sec-title" delay={80} client:visible>
+        Empresas que ya <em>dejaron de preocuparse</em> por TI.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Cuatro clientes que externalizaron parte o toda su operación TI con Futura. Métricas reales, contratos vigentes.
+      </Reveal>
+    </div>
+
+    <div class="ti-cases-grid">
+      {TI_CASES.map((c, i) => {
+        const col = TI_COLOR_MAP[c.color];
+        return (
+          <Reveal
+            delay={i * 100}
+            className="ti-case-card"
+            style={{ '--cc-a': col.a, '--cc-b': col.b, '--cc-border': col.border, '--cc-accent': col.accent }}
+            client:visible
+          >
+            <div class="ti-case-visual">
+              <Fragment set:html={getCaseTISVG(c.visual, col.accent)} />
+              <div class="ti-case-type">{c.type}</div>
+            </div>
+            <div class="ti-case-body">
+              <div class="ti-case-head">
+                <h3 class="ti-case-client">{c.client}</h3>
+                <div class="ti-case-industry">{c.industry}</div>
+              </div>
+              <p class="ti-case-summary">{c.summary}</p>
+
+              <div class="ti-case-metrics" aria-label="Resultados">
+                {c.metrics.map(m => (
+                  <div class="ti-case-metric">
+                    <div class="ti-case-metric-v">{m.v}</div>
+                    <div class="ti-case-metric-l">{m.l}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div class="ti-case-foot">
+                <div class="ti-case-tags" aria-label="Tecnologías">
+                  {c.tags.map(t => <span class="ti-case-tag">{t}</span>)}
+                </div>
+                <a href="/contacto" class="ti-case-link" aria-label={`Solicitar servicio similar a ${c.client}`}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ti-cases-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 720px) { .ti-cases-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .ti-case-card {
+    position: relative;
+    background: linear-gradient(135deg, var(--cc-a, rgba(255,255,255,.04)), var(--cc-b, rgba(255,255,255,.01)));
+    border: 1px solid var(--cc-border, var(--border));
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .35s, box-shadow .35s;
+  }
+  .ti-case-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px -16px rgba(0,0,0,.5), 0 0 0 1px var(--cc-border);
+  }
+  .ti-case-visual {
+    position: relative;
+    height: 180px;
+    background: rgba(0,0,0,.2);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .ti-case-visual :global(svg) { width: 100%; height: 100%; display: block; }
+  .ti-case-type {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(7,10,20,.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--cc-border);
+    color: var(--cc-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .ti-case-body { padding: 24px; }
+  .ti-case-head {
+    display: flex; flex-direction: column; gap: 4px;
+    margin-bottom: 12px;
+  }
+  .ti-case-client {
+    font-size: 20px; font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .ti-case-industry {
+    font-size: 12px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .ti-case-summary {
+    font-size: 14px; line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+  }
+  .ti-case-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .ti-case-metric-v {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--cc-accent);
+    line-height: 1;
+  }
+  .ti-case-metric-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 6px;
+  }
+  .ti-case-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .ti-case-tags {
+    display: flex; flex-wrap: wrap; gap: 5px;
+  }
+  .ti-case-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-3);
+  }
+  .ti-case-link {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--cc-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cc-accent);
+    transition: background .2s, transform .2s;
+  }
+  .ti-case-link:hover {
+    background: var(--cc-a);
+    transform: translateX(2px);
+  }
+</style>

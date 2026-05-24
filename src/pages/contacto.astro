@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppFAB from '../components/ui/WhatsAppFAB.tsx';
+import ContactHero from '../components/contact/ContactHero.astro';
+import ContactForm from '../components/contact/ContactForm.tsx';
+import CalendlySection from '../components/contact/CalendlySection.tsx';
+import MapSection from '../components/contact/MapSection.astro';
+import ContactFAQ from '../components/contact/ContactFAQ.tsx';
+---
+
+<BaseLayout
+  title="Contacto · Futura SpA"
+  description="Contáctenos para hablar de su próximo proyecto. Respuesta en menos de 24 horas hábiles. WhatsApp, formulario o Calendly. Futura SpA, Providencia, Santiago."
+  url="https://futura.cl/contacto"
+>
+  <Header />
+  <main id="main-content">
+    <ContactHero />
+    <div class="fx-divider" aria-hidden="true"></div>
+    <ContactForm client:visible />
+    <div class="fx-divider" aria-hidden="true"></div>
+    <CalendlySection client:visible />
+    <div class="fx-divider" aria-hidden="true"></div>
+    <MapSection />
+    <div class="fx-divider" aria-hidden="true"></div>
+    <ContactFAQ client:visible />
+  </main>
+  <Footer />
+  <WhatsAppFAB client:idle />
+</BaseLayout>

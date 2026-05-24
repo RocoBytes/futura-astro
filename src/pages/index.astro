@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Services from '../components/home/Services.astro';
+import WhyFutura from '../components/home/WhyFutura.astro';
+import Process from '../components/home/Process.astro';
+import Work from '../components/home/Work.astro';
+import Stats from '../components/home/Stats.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import FAQSection from '../components/home/FAQ.tsx';
+import CTA from '../components/home/CTA.astro';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import WhatsAppFAB from '../components/ui/WhatsAppFAB.tsx';
+---
+
+<BaseLayout
+  title="Futura SpA"
+  description="Startup chilena de tecnología y digitalización. Desarrollo web, ciberseguridad, inteligencia artificial y soporte TI para Pymes y empresas en crecimiento."
+  url="https://futura.cl"
+>
+  <Header />
+  <main id="main-content">
+    <Hero />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <Services />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <WhyFutura />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <Process />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <Work />
+
+    <Stats />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <Testimonials />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <FAQSection client:visible />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <CTA />
+  </main>
+
+  <Footer />
+  <WhatsAppFAB client:idle />
+</BaseLayout>

@@ -1,0 +1,114 @@
+---
+import Reveal from '../../ui/Reveal.tsx';
+import { SAP_WHY } from '../../../data/sap.ts';
+---
+
+<section class="fx-sec sap-why" id="por-que" aria-labelledby="sapwhy-title">
+  <div class="fx-sec-glow fx-sec-glow-1" style="background: radial-gradient(ellipse, rgba(92,184,255,.5), transparent 60%);" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="sap-why-wrap">
+      <div class="sap-why-side">
+        <Reveal className="fx-sec-eyebrow" client:visible>
+          <span class="fx-sec-eyebrow-dot"></span>
+          Por qué importa
+        </Reveal>
+        <Reveal as="h2" id="sapwhy-title" className="fx-sec-title" style={{ textAlign: 'left' }} delay={80} client:visible>
+          SAP B1 que <em>trabaja</em> como su empresa.
+        </Reveal>
+        <Reveal className="fx-sec-sub" style={{ textAlign: 'left', margin: '0 0 28px' }} delay={160} client:visible>
+          No vendemos el sistema. Vendemos hacer que el sistema que ya
+          tiene rinda en serio — para su gente, para gerencia y para
+          quien revisa los números.
+        </Reveal>
+        <Reveal delay={240} client:visible>
+          <div class="sap-why-card">
+            <div class="sap-why-card-l">Tiempo recuperado</div>
+            <div class="sap-why-card-v">+14 h / mes</div>
+            <div class="sap-why-card-d">en equipos de administración y contabilidad al eliminar planillas paralelas y cargas manuales</div>
+          </div>
+        </Reveal>
+      </div>
+
+      <div class="sap-why-list">
+        {SAP_WHY.map((w, i) => (
+          <Reveal delay={i * 100} className="sap-why-item" client:visible>
+            <div class="sap-why-n">{w.n}</div>
+            <div>
+              <h3 class="sap-why-t">{w.t}</h3>
+              <p class="sap-why-d">{w.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sap-why-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 64px);
+  }
+  @media (min-width: 980px) {
+    .sap-why-wrap { grid-template-columns: 1fr 1.4fr; }
+  }
+  .sap-why-card {
+    margin-top: 8px;
+    padding: 22px;
+    background: linear-gradient(135deg, rgba(92,184,255,.1), rgba(255,138,91,.04));
+    border: 1px solid rgba(92,184,255,.25);
+    border-radius: 14px;
+    max-width: 360px;
+  }
+  .sap-why-card-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .sap-why-card-v {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    background: linear-gradient(120deg, #5cb8ff, #ff8a5b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .sap-why-card-d {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .sap-why-list { display: flex; flex-direction: column; gap: 4px; }
+  .sap-why-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+  .sap-why-item:last-child { border-bottom: 1px solid var(--border); }
+  .sap-why-n {
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+    font-size: 14px;
+    color: #5cb8ff;
+    letter-spacing: 0.04em;
+    padding-top: 4px;
+  }
+  .sap-why-t {
+    font-size: 20px; font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 8px;
+  }
+  .sap-why-d {
+    font-size: 14px; line-height: 1.6;
+    color: var(--ink-2); margin: 0;
+  }
+</style>

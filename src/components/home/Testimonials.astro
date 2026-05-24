@@ -1,0 +1,144 @@
+---
+import { TESTIMONIALS } from '../../data/testimonials.ts';
+import Reveal from '../ui/Reveal.tsx';
+---
+
+<section class="fx-sec fx-testi" id="testimonios" aria-labelledby="testi-title">
+  <div class="fx-sec-glow fx-sec-glow-1" style="top: 20%; left: auto; right: -100px;" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Testimonios
+      </Reveal>
+      <Reveal as="h2" id="testi-title" className="fx-sec-title" delay={80} client:visible>
+        Lo dice <em>quien nos contrata</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Clientes reales contando lo que cambió después de trabajar con Futura.
+      </Reveal>
+    </div>
+
+    <div class="fx-testi-grid">
+      {TESTIMONIALS.map((t, i) => (
+        <Reveal
+          delay={i * 80}
+          className={`fx-testi-card fx-card${t.featured ? ' fx-testi-card--big' : ''}`}
+          client:visible
+        >
+          <div class="fx-testi-stars" aria-label={`${t.rating} estrellas`}>
+            {Array.from({ length: t.rating }).map(() => (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" />
+              </svg>
+            ))}
+          </div>
+          <p class="fx-testi-quote">{t.quote}</p>
+          <div class="fx-testi-author">
+            <div class="fx-testi-avatar" aria-hidden="true">
+              {t.name.split(' ').map(p => p[0]).slice(0, 2).join('')}
+            </div>
+            <div>
+              <div class="fx-testi-name">{t.name}</div>
+              <div class="fx-testi-meta">{t.role} · {t.company}</div>
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .fx-testi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 720px) {
+    .fx-testi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1100px) {
+    .fx-testi-grid {
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: min-content;
+    }
+    .fx-testi-card--big { grid-column: span 2; }
+  }
+
+  .fx-testi-card {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fx-testi-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px; right: 16px;
+    font-size: 120px;
+    font-family: Georgia, serif;
+    color: var(--accent);
+    opacity: 0.12;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .fx-testi-card--big {
+    background: linear-gradient(135deg, rgba(122, 161, 255, 0.1), rgba(198, 154, 255, 0.05));
+    border-color: rgba(122, 161, 255, 0.25);
+  }
+
+  .fx-testi-card--big .fx-testi-quote {
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .fx-testi-stars {
+    display: flex;
+    gap: 2px;
+    color: #ffd97a;
+  }
+
+  .fx-testi-quote {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 0;
+    flex: 1;
+  }
+
+  .fx-testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .fx-testi-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #c69aff);
+    color: var(--bg);
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .fx-testi-name { font-size: 14px; font-weight: 600; }
+
+  .fx-testi-meta {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+</style>

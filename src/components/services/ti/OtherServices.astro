@@ -1,0 +1,90 @@
+---
+import { TI_OTHER_SERVICES } from '../../../data/ti.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec ti-other" id="otros" aria-labelledby="tiother-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Otros servicios
+      </Reveal>
+      <Reveal as="h2" id="tiother-title" className="fx-sec-title" delay={80} client:visible>
+        Un partner técnico, <em>todo el stack</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        El outsourcing TI es solo una parte. También nos hacemos cargo del resto de la infraestructura digital de su empresa.
+      </Reveal>
+    </div>
+
+    <div class="ti-other-grid">
+      {TI_OTHER_SERVICES.map((s, i) => (
+        <Reveal delay={i * 60} client:visible>
+          <a href={s.href} class="ti-other-card">
+            <div class="ti-other-icon" aria-hidden="true">{s.icon}</div>
+            <div class="ti-other-body">
+              <div class="ti-other-t">{s.t}</div>
+              <div class="ti-other-d">{s.d}</div>
+            </div>
+            <svg class="ti-other-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ti-other-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 640px) { .ti-other-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .ti-other-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .ti-other-card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 22px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: background .25s, border-color .25s, transform .25s;
+  }
+  .ti-other-card:hover {
+    background: rgba(255,255,255,.04);
+    border-color: rgba(198,154,255,.3);
+    transform: translateX(4px);
+  }
+  .ti-other-icon {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(198,154,255,.18), rgba(122,161,255,.06));
+    border: 1px solid rgba(198,154,255,.25);
+    color: #c69aff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .ti-other-body { flex: 1; min-width: 0; }
+  .ti-other-t {
+    font-size: 14px; font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .ti-other-d {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .ti-other-arrow {
+    flex-shrink: 0;
+    color: var(--ink-3);
+    transition: color .2s, transform .2s;
+  }
+  .ti-other-card:hover .ti-other-arrow {
+    color: #c69aff;
+    transform: translateX(2px);
+  }
+</style>

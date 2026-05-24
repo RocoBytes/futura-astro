@@ -1,0 +1,125 @@
+---
+import { AI_PROCESS } from '../../../data/ai.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec ai-process" id="proceso" aria-labelledby="aiprocess-title">
+  <div class="ai-process-glow" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Cómo funciona
+      </Reveal>
+      <Reveal as="h2" id="aiprocess-title" className="fx-sec-title" delay={80} client:visible>
+        Seis pasos, <em>piloto en producción</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Sin configuraciones eternas. El primer caso de uso llega a producción en 2 a 6 semanas, con métricas reales desde el primer mes.
+      </Reveal>
+    </div>
+
+    <div class="ai-process-grid">
+      {AI_PROCESS.map((step, i) => (
+        <Reveal delay={i * 80} className="ai-process-card" client:visible>
+          <div class="ai-process-n">{step.n}</div>
+          <div class="ai-process-line"></div>
+          <h3 class="ai-process-t">{step.t}</h3>
+          <p class="ai-process-d">{step.d}</p>
+          <div class="ai-process-out">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <path d="M5 12l5 5L20 7" />
+            </svg>
+            <span>{step.out}</span>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .fx-sec.ai-process { position: relative; isolation: isolate; }
+  .ai-process-glow {
+    position: absolute;
+    pointer-events: none;
+    width: 600px; height: 400px;
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    background: radial-gradient(ellipse, rgba(94,229,255,.35), transparent 60%);
+    z-index: 0;
+  }
+  .ai-process .fx-sec-inner { position: relative; z-index: 1; }
+
+  .ai-process-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) { .ai-process-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .ai-process-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .ai-process-card {
+    position: relative;
+    padding: 28px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    transition: transform .3s, background .3s, border-color .3s;
+    overflow: hidden;
+  }
+  .ai-process-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.05);
+    border-color: rgba(94,229,255,.25);
+  }
+  .ai-process-n {
+    font-family: var(--font-mono), monospace;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(180deg, #5ee5ff, rgba(198,154,255,.15));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .ai-process-line {
+    width: 40px; height: 2px;
+    background: linear-gradient(90deg, #5ee5ff, transparent);
+    margin-bottom: 16px;
+  }
+  .ai-process-t {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
+  }
+  .ai-process-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 20px;
+  }
+  .ai-process-out {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    width: 100%;
+  }
+  .ai-process-out svg {
+    padding: 2px;
+    background: rgba(122,255,155,.15);
+    border-radius: 50%;
+    color: #7aff9b;
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+  }
+  .ai-process-out span {
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import { SM_USECASES } from '../../../data/seo.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec sm-uc" id="casos-uso" aria-labelledby="smuc-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Servicios
+      </Reveal>
+      <Reveal as="h2" id="smuc-title" className="fx-sec-title" delay={80} client:visible>
+        Seis frentes que se activan <em>por separado o juntos</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Empezamos por el frente de mayor impacto y menor fricción de su empresa. El resto se suma cuando el primero ya está rindiendo.
+      </Reveal>
+    </div>
+
+    <div class="sm-uc-grid">
+      {SM_USECASES.map((u, i) => (
+        <Reveal delay={i * 70} className="sm-uc-card" client:visible>
+          <div class="sm-uc-cat">{u.cat}</div>
+          <h3 class="sm-uc-t">{u.t}</h3>
+          <p class="sm-uc-d">{u.d}</p>
+          <div class="sm-uc-metric">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <path d="M5 12l5 5L20 7" />
+            </svg>
+            <span>{u.metric}</span>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sm-uc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 700px) { .sm-uc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .sm-uc-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .sm-uc-card {
+    position: relative;
+    padding: 22px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: background .25s, border-color .25s, transform .25s;
+  }
+  .sm-uc-card:hover {
+    background: rgba(255,255,255,.045);
+    border-color: rgba(163,255,94,.3);
+    transform: translateY(-3px);
+  }
+
+  .sm-uc-cat {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(163,255,94,.1);
+    color: #d1ff9e;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .sm-uc-t {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 8px;
+  }
+  .sm-uc-d {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 16px;
+  }
+  .sm-uc-metric {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    width: 100%;
+  }
+  .sm-uc-metric svg {
+    flex-shrink: 0;
+    padding: 2px;
+    background: rgba(122,255,155,.15);
+    border-radius: 50%;
+    color: #7aff9b;
+    width: 16px; height: 16px;
+  }
+  .sm-uc-metric span {
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>

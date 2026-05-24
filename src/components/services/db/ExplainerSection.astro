@@ -1,0 +1,151 @@
+---
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec db-explica" id="explica" aria-labelledby="dbexplica-title">
+  <div class="fx-sec-glow" style="background: radial-gradient(ellipse, rgba(94,229,216,.4), transparent 60%); top: 20%; left: -100px;" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="db-explica-wrap">
+      <div class="db-explica-side">
+        <Reveal className="fx-sec-eyebrow" client:visible>
+          <span class="fx-sec-eyebrow-dot"></span>
+          Para no-técnicos
+        </Reveal>
+        <Reveal as="h2" id="dbexplica-title" className="fx-sec-title" style={{ textAlign: 'left' }} delay={80} client:visible>
+          ¿Qué hace un <em>DBA</em>, en simple?
+        </Reveal>
+        <Reveal className="fx-sec-sub" style={{ textAlign: 'left', margin: '0 0 24px', maxWidth: '100%' }} delay={160} client:visible>
+          Un <strong>DBA</strong> (Database Administrator) es el <em>contador
+          de su información</em>. Si los datos son el activo más valioso de
+          su empresa, esta es la persona que se asegura que estén ordenados,
+          accesibles, rápidos y a salvo. Sin DBA, su base puede crecer
+          desordenada, lenta y vulnerable — y nadie se da cuenta hasta que
+          algo se rompe.
+        </Reveal>
+        <Reveal delay={240} client:visible>
+          <a href="/contacto" class="fx-btn fx-btn-primary" data-contact>
+            Hablar con un DBA
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </Reveal>
+      </div>
+
+      <div class="db-explica-cards">
+        <Reveal delay={120} className="db-explica-card" client:visible>
+          <div class="db-explica-emoji" aria-hidden="true">📚</div>
+          <h3 class="db-explica-t">Lo que pasa <em>sin</em> un DBA</h3>
+          <ul class="db-explica-list db-explica-list--bad" aria-label="Consecuencias sin DBA">
+            <li>Reportes que tardan minutos en cargar</li>
+            <li>Respaldos olvidados — o que nunca se probaron</li>
+            <li>El sistema se cae un viernes a las 18:00</li>
+            <li>Información duplicada o inconsistente</li>
+            <li>Costos cloud que crecen sin explicación</li>
+          </ul>
+        </Reveal>
+
+        <Reveal delay={220} className="db-explica-card db-explica-card--good" client:visible>
+          <div class="db-explica-emoji" aria-hidden="true">✨</div>
+          <h3 class="db-explica-t">Lo que pasa <em>con</em> Futura</h3>
+          <ul class="db-explica-list" aria-label="Beneficios con Futura">
+            <li>Consultas optimizadas — reportes en segundos</li>
+            <li>Respaldos diarios <em>probados</em> mensualmente</li>
+            <li>Monitoreo 24/7 con alertas antes que el problema</li>
+            <li>Modelo de datos limpio y documentado</li>
+            <li>Factura cloud auditada y reducida hasta 40%</li>
+          </ul>
+        </Reveal>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .db-explica-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 56px);
+    align-items: start;
+  }
+  @media (min-width: 980px) {
+    .db-explica-wrap { grid-template-columns: 1fr 1.4fr; }
+  }
+
+  .db-explica-side .fx-sec-eyebrow { display: inline-flex; }
+
+  .db-explica-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .db-explica-cards { grid-template-columns: 1fr 1fr; }
+  }
+
+  .db-explica-card {
+    padding: 26px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+  }
+  .db-explica-card--good {
+    background: linear-gradient(135deg, rgba(94,229,216,.1), rgba(255,182,72,.04));
+    border-color: rgba(94,229,216,.3);
+  }
+
+  .db-explica-emoji {
+    font-size: 28px;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  .db-explica-t {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .db-explica-t em {
+    font-style: italic;
+    font-weight: 700;
+    color: #ffb648;
+  }
+  .db-explica-card--good .db-explica-t em {
+    background: linear-gradient(120deg, #5ee5d8, #ffb648);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .db-explica-list {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex; flex-direction: column;
+    gap: 10px;
+  }
+  .db-explica-list li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .db-explica-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0; top: 0;
+    color: #5ee5d8;
+    font-weight: 700;
+  }
+  .db-explica-list--bad li::before {
+    content: '×';
+    color: #ff9a7a;
+  }
+  .db-explica-list em {
+    font-style: italic;
+    color: #5ee5d8;
+    font-weight: 600;
+  }
+</style>

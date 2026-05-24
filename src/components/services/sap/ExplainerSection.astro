@@ -1,0 +1,155 @@
+---
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec sap-explica" id="alcance" aria-labelledby="sapexplica-title">
+  <div class="fx-sec-glow" style="background: radial-gradient(ellipse, rgba(255,138,91,.4), transparent 60%); top: 20%; left: -100px;" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="sap-explica-wrap">
+      <div class="sap-explica-side">
+        <Reveal className="fx-sec-eyebrow" client:visible>
+          <span class="fx-sec-eyebrow-dot"></span>
+          Qué resolvemos
+        </Reveal>
+        <Reveal as="h2" id="sapexplica-title" className="fx-sec-title" style={{ textAlign: 'left' }} delay={80} client:visible>
+          Problemas <em>reales</em> de operación.
+        </Reveal>
+        <Reveal className="fx-sec-sub" style={{ textAlign: 'left', margin: '0 0 24px', maxWidth: '100%' }} delay={160} client:visible>
+          Nuestro enfoque está orientado a resolver lo que ocurre en el día
+          a día: errores recurrentes, procesos manuales, información
+          desordenada, reportes insuficientes, documentos mal parametrizados
+          y necesidades específicas que el <strong>sistema estándar no
+          siempre cubre</strong>.
+        </Reveal>
+        <Reveal delay={240} client:visible>
+          <a href="/contacto" class="fx-btn fx-btn-primary" data-contact>
+            Conversemos su caso
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </Reveal>
+      </div>
+
+      <div class="sap-explica-cards">
+        <Reveal delay={120} className="sap-explica-card" client:visible>
+          <div class="sap-explica-pill sap-explica-pill--bad">Hoy en su B1</div>
+          <h3 class="sap-explica-t">Lo que <em>se nota</em></h3>
+          <ul class="sap-explica-list sap-explica-list--bad">
+            <li>Reportes que no muestran lo que se necesita</li>
+            <li>Layouts de factura, OC o guía mal parametrizados</li>
+            <li>Carga manual de cientos de filas en Excel</li>
+            <li>Datos maestros duplicados o inconsistentes</li>
+            <li>Procesos críticos sin validaciones ni alertas</li>
+            <li>Información que vive fuera de SAP, en planillas</li>
+          </ul>
+        </Reveal>
+
+        <Reveal delay={220} className="sap-explica-card sap-explica-card--good" client:visible>
+          <div class="sap-explica-pill sap-explica-pill--good">Con Futura</div>
+          <h3 class="sap-explica-t">Lo que <em>queda funcionando</em></h3>
+          <ul class="sap-explica-list">
+            <li>Reportes a medida con SQL / HANA y Crystal</li>
+            <li>Layouts limpios, con su logo y a su gusto</li>
+            <li>DTW automatiza cargas masivas sin errores</li>
+            <li>Datos maestros revisados, normalizados y vivos</li>
+            <li>Alertas, aprobaciones y validaciones activas</li>
+            <li>Integraciones que traen todo dentro de SAP</li>
+          </ul>
+        </Reveal>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sap-explica-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 56px);
+    align-items: start;
+  }
+  @media (min-width: 980px) {
+    .sap-explica-wrap { grid-template-columns: 1fr 1.4fr; }
+  }
+  .sap-explica-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .sap-explica-cards { grid-template-columns: 1fr 1fr; }
+  }
+  .sap-explica-card {
+    padding: 26px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+  }
+  .sap-explica-card--good {
+    background: linear-gradient(135deg, rgba(92,184,255,.1), rgba(255,138,91,.04));
+    border-color: rgba(92,184,255,.3);
+  }
+  .sap-explica-pill {
+    display: inline-flex; align-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .sap-explica-pill--bad {
+    background: rgba(255,154,122,.12);
+    border: 1px solid rgba(255,154,122,.3);
+    color: #ff9a7a;
+  }
+  .sap-explica-pill--good {
+    background: rgba(92,184,255,.15);
+    border: 1px solid rgba(92,184,255,.35);
+    color: #c7e4ff;
+  }
+  .sap-explica-t {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .sap-explica-t em {
+    font-style: italic;
+    font-weight: 700;
+    color: #ff8a5b;
+  }
+  .sap-explica-card--good .sap-explica-t em {
+    background: linear-gradient(120deg, #5cb8ff, #ff8a5b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sap-explica-list {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex; flex-direction: column;
+    gap: 10px;
+  }
+  .sap-explica-list li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .sap-explica-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0; top: 0;
+    color: #5cb8ff;
+    font-weight: 700;
+  }
+  .sap-explica-list--bad li::before {
+    content: '×';
+    color: #ff9a7a;
+  }
+</style>

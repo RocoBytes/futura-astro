@@ -1,0 +1,312 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppFAB from '../components/ui/WhatsAppFAB.tsx';
+import { SERVICES } from '../data/services.ts';
+---
+
+<BaseLayout
+  title="Página no encontrada · Futura SpA"
+  description="La página que buscás no existe. Explorá nuestros servicios o contáctanos directamente."
+  url="https://futura.cl/404"
+>
+  <Header />
+
+  <main id="main-content" class="p404-main">
+    <div class="p404-bg" aria-hidden="true"></div>
+    <div class="p404-grid" aria-hidden="true"></div>
+
+    <div class="p404-inner">
+      <!-- Error indicator -->
+      <div class="p404-code" aria-hidden="true">404</div>
+
+      <div class="p404-eyebrow">
+        <span class="p404-eyebrow-dot" aria-hidden="true"></span>
+        Página no encontrada
+      </div>
+
+      <h1 class="p404-headline">
+        Esto no era lo que<br />
+        <em>estabas buscando</em>.
+      </h1>
+
+      <p class="p404-sub">
+        La URL no existe o fue movida. Podés volver al inicio,
+        explorar nuestros servicios o contáctarnos directamente.
+      </p>
+
+      <div class="p404-actions">
+        <a href="/" class="fx-btn fx-btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          Ir al inicio
+        </a>
+        <button class="fx-btn" data-contact>
+          Contáctanos
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Divider -->
+      <div class="p404-divider" aria-hidden="true">
+        <span>o explorá nuestros servicios</span>
+      </div>
+
+      <!-- Services grid -->
+      <nav class="p404-services" aria-label="Servicios disponibles">
+        {SERVICES.map((s) => (
+          <a href={`/servicios/${s.slug}`} class="p404-service-card">
+            <div class="p404-service-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d={s.iconPath} />
+              </svg>
+            </div>
+            <div class="p404-service-text">
+              <span class="p404-service-n">{s.n}</span>
+              <span class="p404-service-title">{s.title}</span>
+            </div>
+            <svg class="p404-service-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </main>
+
+  <Footer />
+  <WhatsAppFAB client:idle />
+</BaseLayout>
+
+<style>
+  .p404-main {
+    position: relative;
+    min-height: calc(100dvh - 72px);
+    display: flex;
+    align-items: center;
+    padding: clamp(64px, 10vw, 120px) var(--pad-x);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .p404-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 900px 600px at 60% 20%, rgba(122,161,255,.18), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 20% 70%, rgba(198,154,255,.1), transparent 60%);
+    z-index: -2;
+  }
+
+  .p404-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at 55% 35%, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at 55% 35%, black 30%, transparent 80%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .p404-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .p404-code {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(96px, 18vw, 180px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    background: linear-gradient(180deg, rgba(122,161,255,.35) 0%, rgba(122,161,255,.06) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: -16px;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .p404-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-bottom: 20px;
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  .p404-eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255, 100, 100, .9);
+    box-shadow: 0 0 10px rgba(255, 100, 100, .7);
+  }
+
+  .p404-headline {
+    font-size: clamp(36px, 5.5vw, 64px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .p404-headline em {
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(120deg, var(--accent) 0%, #c69aff 50%, var(--accent) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: p404-shimmer 6s linear infinite;
+    display: inline-block;
+    padding-right: 0.1em;
+    margin-right: -0.06em;
+  }
+
+  @keyframes p404-shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  .p404-sub {
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin: 0 auto 32px;
+    max-width: 540px;
+  }
+
+  .p404-actions {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 12px;
+    margin-bottom: 52px;
+  }
+
+  .p404-actions .fx-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .p404-divider {
+    width: 100%;
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 28px;
+    color: var(--ink-3);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .p404-divider::before,
+  .p404-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Services grid */
+  .p404-services {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .p404-service-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.025);
+    text-decoration: none;
+    text-align: left;
+    transition: background 0.18s, border-color 0.18s, transform 0.18s;
+  }
+
+  .p404-service-card:hover {
+    background: rgba(122,161,255,.07);
+    border-color: rgba(122,161,255,.25);
+    transform: translateY(-2px);
+  }
+
+  .p404-service-ico {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(122,161,255,.18), rgba(198,154,255,.06));
+    border: 1px solid rgba(122,161,255,.2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: background 0.18s;
+  }
+
+  .p404-service-card:hover .p404-service-ico {
+    background: linear-gradient(135deg, rgba(122,161,255,.28), rgba(198,154,255,.12));
+  }
+
+  .p404-service-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .p404-service-n {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+  }
+
+  .p404-service-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .p404-service-arrow {
+    color: var(--ink-3);
+    flex-shrink: 0;
+    transition: transform 0.18s, color 0.18s;
+  }
+
+  .p404-service-card:hover .p404-service-arrow {
+    transform: translateX(3px);
+    color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    .p404-services {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .p404-headline em { animation: none; background-position: 0% 50%; }
+  }
+</style>

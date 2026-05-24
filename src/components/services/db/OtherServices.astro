@@ -1,0 +1,93 @@
+---
+import { DB_OTHER } from '../../../data/db.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec db-other" id="otros" aria-labelledby="dbother-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Otros servicios
+      </Reveal>
+      <Reveal as="h2" id="dbother-title" className="fx-sec-title" delay={80} client:visible>
+        Un partner técnico, <em>todo el stack</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Las bases de datos son solo una parte. También cuidamos el resto de la infraestructura digital de su empresa.
+      </Reveal>
+    </div>
+
+    <div class="db-other-grid">
+      {DB_OTHER.map((s, i) => (
+        <Reveal delay={i * 60} client:visible>
+          <a href={s.href} class="db-other-card">
+            <div class="db-other-icon" aria-hidden="true">{s.icon}</div>
+            <div class="db-other-body">
+              <div class="db-other-t">{s.t}</div>
+              <div class="db-other-d">{s.d}</div>
+            </div>
+            <svg class="db-other-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .db-other-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 640px) { .db-other-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .db-other-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .db-other-card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 22px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: background .25s, border-color .25s, transform .25s;
+  }
+  .db-other-card:hover {
+    background: rgba(255,255,255,.04);
+    border-color: rgba(255,182,72,.3);
+    transform: translateX(4px);
+  }
+
+  .db-other-icon {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255,182,72,.18), rgba(94,229,216,.06));
+    border: 1px solid rgba(255,182,72,.25);
+    color: #ffb648;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .db-other-body { flex: 1; min-width: 0; }
+  .db-other-t {
+    font-size: 14px; font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .db-other-d {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .db-other-arrow {
+    flex-shrink: 0;
+    color: var(--ink-3);
+    transition: color .2s, transform .2s;
+  }
+  .db-other-card:hover .db-other-arrow {
+    color: #ffb648;
+    transform: translateX(2px);
+  }
+</style>

@@ -1,0 +1,315 @@
+---
+import { AI_CASES, AI_COLOR_MAP } from '../../../data/ai.ts';
+import Reveal from '../../ui/Reveal.tsx';
+
+function getCaseAISVG(visual: string, accent: string): string {
+  const id = accent.replace('#', '');
+
+  if (visual === 'sales') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="slBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="120" fill="url(#slBg-${id})"/>
+      <rect x="14" y="14" width="172" height="14" rx="3" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.08)"/>
+      <circle cx="22" cy="21" r="3" fill="#25d366" fill-opacity=".7"/>
+      <text x="30" y="24" fill="${accent}" font-size="7" font-weight="700" font-family="monospace">FUTURA COPILOT · VENTAS</text>
+      <circle cx="178" cy="21" r="2.5" fill="${accent}">
+        <animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="14" y="33" width="172" height="28" rx="2" fill="${accent}" fill-opacity=".07" stroke="${accent}" stroke-opacity=".2"/>
+      <text x="20" y="43" fill="${accent}" font-size="6" font-family="monospace">SAP B1 · Clientes sin compra +45d</text>
+      <text x="20" y="52" fill="rgba(255,255,255,.7)" font-size="6" font-family="monospace">14 encontrados · $25.6M potencial total</text>
+      <rect x="14" y="66" width="80" height="11" rx="3" fill="#25d366" fill-opacity=".2" stroke="#25d366" stroke-opacity=".4"/>
+      <text x="20" y="74" fill="#25d366" font-size="5.5" font-weight="700" font-family="monospace">Enviar WhatsApp masivo</text>
+      <rect x="100" y="66" width="86" height="11" rx="3" fill="${accent}" fill-opacity=".15" stroke="${accent}" stroke-opacity=".3"/>
+      <text x="106" y="74" fill="${accent}" font-size="5.5" font-weight="700" font-family="monospace">Generar carta de cobranza</text>
+      <rect x="14" y="83" width="50" height="24" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.06)"/>
+      <text x="19" y="92" fill="rgba(255,255,255,.5)" font-size="5" font-family="monospace">MSGS/MES</text>
+      <text x="19" y="103" fill="${accent}" font-size="11" font-weight="700" font-family="monospace">1842</text>
+      <rect x="70" y="83" width="50" height="24" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.06)"/>
+      <text x="75" y="92" fill="rgba(255,255,255,.5)" font-size="5" font-family="monospace">TASA RESP.</text>
+      <text x="75" y="103" fill="#7aff9b" font-size="11" font-weight="700" font-family="monospace">31%</text>
+      <rect x="126" y="83" width="60" height="24" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.06)"/>
+      <text x="131" y="92" fill="rgba(255,255,255,.5)" font-size="5" font-family="monospace">TIEMPO RESP.</text>
+      <text x="131" y="103" fill="${accent}" font-size="11" font-weight="700" font-family="monospace">12min</text>
+    </svg>`;
+  }
+
+  if (visual === 'chat') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="chBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="120" fill="url(#chBg-${id})"/>
+      <rect x="55" y="8" width="90" height="106" rx="10" fill="#080d1a" stroke="${accent}" stroke-opacity=".25"/>
+      <rect x="59" y="12" width="82" height="16" rx="2" fill="${accent}" fill-opacity=".12"/>
+      <circle cx="70" cy="20" r="4" fill="${accent}" fill-opacity=".6"/>
+      <text x="78" y="23" fill="${accent}" font-size="6" font-weight="700" font-family="monospace">Clínica San Rafael</text>
+      <rect x="72" y="32" width="56" height="7" rx="3.5" fill="rgba(255,255,255,.06)"/>
+      <text x="80" y="38" fill="rgba(255,255,255,.4)" font-size="5">Hoy · 09:14</text>
+      <rect x="60" y="43" width="58" height="18" rx="6" fill="${accent}" fill-opacity=".15" stroke="${accent}" stroke-opacity=".2"/>
+      <text x="65" y="51" fill="${accent}" font-size="5.5">Hola, soy el asistente</text>
+      <text x="65" y="58" fill="${accent}" font-size="5.5">virtual. ¿En qué ayudo?</text>
+      <rect x="100" y="65" width="42" height="12" rx="6" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.1)"/>
+      <text x="104" y="73" fill="rgba(255,255,255,.8)" font-size="5.5">Mi resultado de hoy</text>
+      <rect x="60" y="81" width="66" height="18" rx="6" fill="${accent}" fill-opacity=".15" stroke="${accent}" stroke-opacity=".2"/>
+      <text x="65" y="89" fill="${accent}" font-size="5.5">Examen del 15/05.</text>
+      <text x="65" y="96" fill="${accent}" font-size="5.5">Enviando por correo...</text>
+      <rect x="59" y="103" width="82" height="7" rx="0" fill="rgba(0,0,0,.3)"/>
+      <text x="66" y="108" fill="${accent}" font-size="5" font-family="monospace">ON-PREMISE · DATOS SEGUROS</text>
+    </svg>`;
+  }
+
+  if (visual === 'docs') {
+    const docLabels = ['Contrato Marco 2024', 'Addendum precio 2025', 'Jurisprudencia laboral', 'Borrador respuesta'];
+    const docColors = [accent, accent, 'rgba(255,255,255,.5)', '#7aff9b'];
+    const docItems = Array.from({ length: 4 }, (_, i) => {
+      const y = 44 + i * 13;
+      return `<rect x="18" y="${y}" width="74" height="9" rx="2" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.06)"/>
+      <text x="22" y="${y + 6.5}" fill="${docColors[i]}" font-size="5.5" font-family="monospace">${docLabels[i]}</text>`;
+    }).join('');
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="dcBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="120" fill="url(#dcBg-${id})"/>
+      <rect x="14" y="14" width="86" height="94" rx="4" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.07)"/>
+      <text x="18" y="28" fill="${accent}" font-size="6" font-weight="700" font-family="monospace">FUENTES RAG</text>
+      <text x="18" y="38" fill="rgba(255,255,255,.4)" font-size="5" font-family="monospace">500+ documentos</text>
+      ${docItems}
+      <rect x="104" y="14" width="82" height="94" rx="4" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.07)"/>
+      <text x="109" y="28" fill="${accent}" font-size="6" font-weight="700" font-family="monospace">BORRADOR IA</text>
+      <rect x="109" y="34" width="70" height="4" rx="1" fill="rgba(255,255,255,.12)"/>
+      <rect x="109" y="41" width="60" height="3" rx="1" fill="rgba(255,255,255,.08)"/>
+      <rect x="109" y="47" width="65" height="3" rx="1" fill="rgba(255,255,255,.08)"/>
+      <rect x="109" y="53" width="45" height="3" rx="1" fill="rgba(255,255,255,.08)"/>
+      <rect x="109" y="62" width="70" height="3" rx="1" fill="rgba(255,255,255,.06)"/>
+      <rect x="109" y="68" width="55" height="3" rx="1" fill="rgba(255,255,255,.06)"/>
+      <rect x="109" y="74" width="63" height="3" rx="1" fill="rgba(255,255,255,.06)"/>
+      <rect x="109" y="84" width="70" height="16" rx="3" fill="${accent}" fill-opacity=".12" stroke="${accent}" stroke-opacity=".3"/>
+      <text x="113" y="94" fill="${accent}" font-size="5.5" font-weight="700">Generado en 8 segundos</text>
+      <text x="18" y="115" fill="${accent}" font-size="5" font-family="monospace">4h → 8min búsqueda</text>
+    </svg>`;
+  }
+
+  // flow — workflow automation diagram
+  return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="fwBg-${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${accent}" stop-opacity=".15"/>
+        <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect width="200" height="120" fill="url(#fwBg-${id})"/>
+    <rect x="14" y="22" width="44" height="22" rx="5" fill="${accent}" fill-opacity=".12" stroke="${accent}" stroke-opacity=".35"/>
+    <text x="20" y="31" fill="${accent}" font-size="5.5" font-family="monospace" font-weight="700">ERP</text>
+    <text x="20" y="40" fill="rgba(255,255,255,.6)" font-size="5" font-family="monospace">OC recibida</text>
+    <line x1="58" y1="33" x2="76" y2="33" stroke="${accent}" stroke-opacity=".4" stroke-dasharray="3 2"/>
+    <polygon points="76,30 82,33 76,36" fill="${accent}" fill-opacity=".5"/>
+    <rect x="82" y="22" width="44" height="22" rx="5" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>
+    <text x="88" y="31" fill="rgba(255,255,255,.7)" font-size="5.5" font-family="monospace" font-weight="700">IA · n8n</text>
+    <text x="88" y="40" fill="rgba(255,255,255,.5)" font-size="5" font-family="monospace">Clasifica</text>
+    <line x1="126" y1="33" x2="144" y2="33" stroke="${accent}" stroke-opacity=".4" stroke-dasharray="3 2"/>
+    <polygon points="144,30 150,33 144,36" fill="${accent}" fill-opacity=".5"/>
+    <rect x="150" y="22" width="36" height="22" rx="5" fill="#7aff9b" fill-opacity=".1" stroke="#7aff9b" stroke-opacity=".3"/>
+    <text x="156" y="31" fill="#7aff9b" font-size="5.5" font-family="monospace" font-weight="700">OK</text>
+    <text x="156" y="40" fill="#7aff9b" font-size="5" font-family="monospace">Aprobado</text>
+    <line x1="104" y1="44" x2="104" y2="58" stroke="${accent}" stroke-opacity=".4" stroke-dasharray="3 2"/>
+    <polygon points="101,58 104,64 107,58" fill="${accent}" fill-opacity=".5"/>
+    <rect x="68" y="64" width="72" height="22" rx="5" fill="${accent}" fill-opacity=".08" stroke="${accent}" stroke-opacity=".25"/>
+    <text x="74" y="73" fill="${accent}" font-size="5.5" font-family="monospace" font-weight="700">Informe automático</text>
+    <text x="74" y="82" fill="rgba(255,255,255,.6)" font-size="5" font-family="monospace">PDF + alerta Teams</text>
+    <text x="14" y="102" fill="${accent}" font-size="5.5" font-family="monospace">22 HORAS AHORRADAS / SEM.</text>
+    <text x="14" y="112" fill="rgba(255,255,255,.5)" font-size="5" font-family="monospace">100% informes automatizados</text>
+  </svg>`;
+}
+---
+
+<section class="fx-sec ai-cases" id="casos" aria-labelledby="aicases-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Trabajo reciente
+      </Reveal>
+      <Reveal as="h2" id="aicases-title" className="fx-sec-title" delay={80} client:visible>
+        Empresas que ya tienen <em>IA en producción</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Cuatro implementaciones reales en distintas industrias. Datos medibles, no demos.
+      </Reveal>
+    </div>
+
+    <div class="ai-cases-grid">
+      {AI_CASES.map((c, i) => {
+        const col = AI_COLOR_MAP[c.color];
+        return (
+          <Reveal
+            delay={i * 100}
+            className="ai-case-card"
+            style={{ '--cc-a': col.a, '--cc-b': col.b, '--cc-border': col.border, '--cc-accent': col.accent }}
+            client:visible
+          >
+            <div class="ai-case-visual">
+              <Fragment set:html={getCaseAISVG(c.visual, col.accent)} />
+              <div class="ai-case-type">{c.type}</div>
+            </div>
+            <div class="ai-case-body">
+              <div class="ai-case-head">
+                <h3 class="ai-case-client">{c.client}</h3>
+                <div class="ai-case-industry">{c.industry}</div>
+              </div>
+              <p class="ai-case-summary">{c.summary}</p>
+
+              <div class="ai-case-metrics" aria-label="Resultados">
+                {c.metrics.map(m => (
+                  <div class="ai-case-metric">
+                    <div class="ai-case-metric-v">{m.v}</div>
+                    <div class="ai-case-metric-l">{m.l}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div class="ai-case-foot">
+                <div class="ai-case-tags" aria-label="Tecnologías">
+                  {c.tags.map(t => <span class="ai-case-tag">{t}</span>)}
+                </div>
+                <a href="/contacto" class="ai-case-link" aria-label={`Solicitar servicio similar a ${c.client}`}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-cases-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 720px) { .ai-cases-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .ai-case-card {
+    position: relative;
+    background: linear-gradient(135deg, var(--cc-a, rgba(255,255,255,.04)), var(--cc-b, rgba(255,255,255,.01)));
+    border: 1px solid var(--cc-border, var(--border));
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .35s, box-shadow .35s;
+  }
+  .ai-case-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px -16px rgba(0,0,0,.5), 0 0 0 1px var(--cc-border);
+  }
+  .ai-case-visual {
+    position: relative;
+    height: 180px;
+    background: rgba(0,0,0,.2);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .ai-case-visual :global(svg) { width: 100%; height: 100%; display: block; }
+  .ai-case-type {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(7,10,20,.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--cc-border);
+    color: var(--cc-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .ai-case-body { padding: 24px; }
+  .ai-case-head {
+    display: flex; flex-direction: column; gap: 4px;
+    margin-bottom: 12px;
+  }
+  .ai-case-client {
+    font-size: 20px; font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .ai-case-industry {
+    font-size: 12px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .ai-case-summary {
+    font-size: 14px; line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+  }
+  .ai-case-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .ai-case-metric-v {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--cc-accent);
+    line-height: 1;
+  }
+  .ai-case-metric-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 6px;
+  }
+  .ai-case-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .ai-case-tags {
+    display: flex; flex-wrap: wrap; gap: 5px;
+  }
+  .ai-case-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-3);
+  }
+  .ai-case-link {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--cc-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cc-accent);
+    transition: background .2s, transform .2s;
+  }
+  .ai-case-link:hover {
+    background: var(--cc-a);
+    transform: translateX(2px);
+  }
+</style>

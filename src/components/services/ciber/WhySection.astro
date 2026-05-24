@@ -1,0 +1,132 @@
+---
+import { CIBER_WHY } from '../../../data/ciber.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec cs-why" id="por-que" aria-labelledby="cswhy-title">
+  <div class="cs-why-glow" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="cs-why-wrap">
+      <div class="cs-why-side">
+        <Reveal className="fx-sec-eyebrow" client:visible>
+          <span class="fx-sec-eyebrow-dot"></span>
+          Por qué importa
+        </Reveal>
+        <Reveal as="h2" id="cswhy-title" className="fx-sec-title" style={{ textAlign: 'left' }} delay={80} client:visible>
+          Porque un incidente <em>no avisa</em>.
+        </Reveal>
+        <Reveal className="fx-sec-sub" style={{ textAlign: 'left', margin: '0 0 28px' }} delay={160} client:visible>
+          El riesgo cibernético no es un problema de grandes empresas. Las pymes
+          son blanco frecuente precisamente porque tienen menos protección.
+        </Reveal>
+        <Reveal delay={240} client:visible>
+          <div class="cs-why-card">
+            <div class="cs-why-card-l">Costo evitado promedio</div>
+            <div class="cs-why-card-v">$47M CLP</div>
+            <div class="cs-why-card-d">por incidente de ransomware en pymes chilenas, según reportes 2024</div>
+          </div>
+        </Reveal>
+      </div>
+
+      <div class="cs-why-list">
+        {CIBER_WHY.map((w, i) => (
+          <Reveal delay={i * 100} className="cs-why-item" client:visible>
+            <div class="cs-why-n">{w.n}</div>
+            <div>
+              <h3 class="cs-why-t">{w.t}</h3>
+              <p class="cs-why-d">{w.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs-why {
+    position: relative;
+  }
+  .cs-why-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 20% 50%, rgba(255,154,122,.5), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: .35;
+  }
+  .cs-why-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 64px);
+  }
+  @media (min-width: 980px) {
+    .cs-why-wrap { grid-template-columns: 1fr 1.4fr; }
+  }
+
+  .cs-why-card {
+    margin-top: 8px;
+    padding: 22px;
+    background: linear-gradient(120deg, rgba(255,154,122,.12), rgba(255,217,122,.04));
+    border: 1px solid rgba(255,154,122,.25);
+    border-radius: 14px;
+    max-width: 360px;
+  }
+  .cs-why-card-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+  .cs-why-card-v {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    background: linear-gradient(120deg, #ff9a7a, #ffd97a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .cs-why-card-d {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .cs-why-list {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .cs-why-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+  .cs-why-item:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+  .cs-why-n {
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+    font-size: 14px;
+    color: #ff9a7a;
+    letter-spacing: 0.04em;
+    padding-top: 4px;
+  }
+  .cs-why-t {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 8px;
+  }
+  .cs-why-d {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin: 0;
+  }
+</style>

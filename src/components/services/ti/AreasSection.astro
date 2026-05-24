@@ -1,0 +1,182 @@
+---
+import { TI_AREAS } from '../../../data/ti.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec ti-areas" id="tipos" aria-labelledby="tiareas-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Áreas de servicio
+      </Reveal>
+      <Reveal as="h2" id="tiareas-title" className="fx-sec-title" delay={80} client:visible>
+        Cuatro pilares, <em>un solo proveedor</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Productividad, ERP y soporte. Un solo contrato, un solo equipo técnico, un solo número al que llamar cuando algo no funciona.
+      </Reveal>
+    </div>
+
+    <div class="ti-areas-grid">
+      {TI_AREAS.map((area, i) => (
+        <Reveal delay={i * 80} className={`ti-area-card${area.featured ? ' ti-area-card--feat' : ''}`} client:visible>
+          <div class="ti-area-top">
+            <div class="ti-area-icon">
+              <Fragment set:html={area.iconSvg} />
+            </div>
+            <span class="ti-area-tag">{area.tag}</span>
+          </div>
+          <h3 class="ti-area-t">{area.t}</h3>
+          <p class="ti-area-d">{area.d}</p>
+          <ul class="ti-area-feats">
+            {area.feats.map(f => (
+              <li>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path d="M5 12l5 5L20 7" />
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <div class="ti-area-foot">
+            <span class="ti-area-time-l">Modalidad</span>
+            <span class="ti-area-time-v">{area.time}</span>
+          </div>
+          {area.featured && <div class="ti-area-badge" aria-label="Especialidad">★ Especialidad</div>}
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ti-areas-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) { .ti-areas-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .ti-areas-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .ti-area-card {
+    position: relative;
+    padding: 26px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column;
+    gap: 14px;
+    transition: transform .3s, background .3s, border-color .3s;
+    overflow: hidden;
+  }
+  .ti-area-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(198,154,255,.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+  .ti-area-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.05);
+    border-color: rgba(198,154,255,.3);
+  }
+  .ti-area-card:hover::before { opacity: 1; }
+  .ti-area-card--feat {
+    background: linear-gradient(135deg, rgba(198,154,255,.12), rgba(122,161,255,.04));
+    border-color: rgba(198,154,255,.3);
+  }
+
+  .ti-area-top {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ti-area-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(198,154,255,.2), rgba(122,161,255,.08));
+    border: 1px solid rgba(198,154,255,.3);
+    display: flex; align-items: center; justify-content: center;
+    color: #c69aff;
+    transition: transform .35s;
+  }
+  .ti-area-icon :global(svg) { width: 22px; height: 22px; }
+  .ti-area-card:hover .ti-area-icon { transform: rotate(-6deg) scale(1.05); }
+  .ti-area-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .ti-area-card--feat .ti-area-tag {
+    background: rgba(198,154,255,.15);
+    border-color: rgba(198,154,255,.3);
+    color: var(--ink);
+  }
+  .ti-area-t {
+    font-size: 22px; font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .ti-area-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .ti-area-feats {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column;
+    gap: 8px; flex: 1;
+  }
+  .ti-area-feats li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .ti-area-feats svg {
+    flex-shrink: 0;
+    padding: 3px;
+    background: rgba(122,255,155,.12);
+    border-radius: 50%;
+    color: #7aff9b;
+    width: 18px; height: 18px;
+  }
+  .ti-area-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .ti-area-time-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .ti-area-time-v {
+    font-size: 13px; color: var(--ink);
+    font-weight: 600;
+  }
+  .ti-area-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #c69aff, #7aa1ff);
+    color: #060814;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+</style>

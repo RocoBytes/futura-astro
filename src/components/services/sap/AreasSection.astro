@@ -1,0 +1,184 @@
+---
+import Reveal from '../../ui/Reveal.tsx';
+import { SAP_AREAS } from '../../../data/sap.ts';
+---
+
+<section class="fx-sec sap-areas" id="areas" aria-labelledby="sapareas-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Áreas de servicio
+      </Reveal>
+      <Reveal as="h2" id="sapareas-title" className="fx-sec-title" delay={80} client:visible>
+        Cuatro frentes, <em>un solo equipo</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Si su empresa ya tiene SAP B1, lo cuidamos. Si está por implementar, asesoramos. Si necesita exprimirlo, hacemos que rinda.
+      </Reveal>
+    </div>
+
+    <div class="sap-areas-grid">
+      {SAP_AREAS.map((p, i) => (
+        <Reveal delay={i * 80} className={`sap-area-card${p.featured ? ' sap-area-card--feat' : ''}`} client:visible>
+          <div class="sap-area-top">
+            <div class="sap-area-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <Fragment set:html={p.iconSVG} />
+              </svg>
+            </div>
+            <span class="sap-area-tag">{p.tag}</span>
+          </div>
+          <h3 class="sap-area-t">{p.t}</h3>
+          <p class="sap-area-d">{p.d}</p>
+          <ul class="sap-area-feats">
+            {p.feats.map(f => (
+              <li>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path d="M5 12l5 5L20 7" />
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <div class="sap-area-foot">
+            <span class="sap-area-time-l">Modalidad</span>
+            <span class="sap-area-time-v">{p.time}</span>
+          </div>
+          {p.featured && <div class="sap-area-badge" aria-label="Más demandado">★ Más demandado</div>}
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sap-areas-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) { .sap-areas-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .sap-areas-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .sap-area-card {
+    position: relative;
+    padding: 26px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column;
+    gap: 14px;
+    transition: transform .3s, background .3s, border-color .3s;
+    overflow: hidden;
+  }
+  .sap-area-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(92,184,255,.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+  .sap-area-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.05);
+    border-color: rgba(92,184,255,.3);
+  }
+  .sap-area-card:hover::before { opacity: 1; }
+  .sap-area-card--feat {
+    background: linear-gradient(135deg, rgba(92,184,255,.12), rgba(255,138,91,.04));
+    border-color: rgba(92,184,255,.3);
+  }
+
+  .sap-area-top {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sap-area-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(92,184,255,.2), rgba(255,138,91,.08));
+    border: 1px solid rgba(92,184,255,.3);
+    display: flex; align-items: center; justify-content: center;
+    color: #5cb8ff;
+    transition: transform .35s;
+  }
+  .sap-area-icon svg { width: 22px; height: 22px; }
+  .sap-area-card:hover .sap-area-icon { transform: rotate(-6deg) scale(1.05); }
+  .sap-area-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sap-area-card--feat .sap-area-tag {
+    background: rgba(92,184,255,.15);
+    border-color: rgba(92,184,255,.3);
+    color: var(--ink);
+  }
+  .sap-area-t {
+    font-size: 21px; font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .sap-area-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .sap-area-feats {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column;
+    gap: 8px; flex: 1;
+  }
+  .sap-area-feats li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .sap-area-feats svg {
+    flex-shrink: 0;
+    padding: 3px;
+    background: rgba(92,184,255,.15);
+    border-radius: 50%;
+    color: #5cb8ff;
+    width: 18px; height: 18px;
+  }
+  .sap-area-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .sap-area-time-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sap-area-time-v {
+    font-size: 13px; color: var(--ink);
+    font-weight: 600;
+  }
+  .sap-area-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #5cb8ff, #ff8a5b);
+    color: #060814;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+</style>

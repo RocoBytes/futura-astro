@@ -1,0 +1,144 @@
+---
+import { DB_TOOLS } from '../../../data/db.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec db-tools" id="herramientas" aria-labelledby="dbtools-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Stack técnico
+      </Reveal>
+      <Reveal as="h2" id="dbtools-title" className="fx-sec-title" delay={80} client:visible>
+        Los motores con los que <em>convivimos a diario</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Trabajamos con el motor que mejor se ajuste a su negocio — no con el que nos sirve a nosotros. Si ya tiene uno, lo cuidamos. Si necesita elegir, lo asesoramos.
+      </Reveal>
+    </div>
+
+    <div class="db-tools-grid">
+      {DB_TOOLS.map((g, gi) => (
+        <Reveal delay={gi * 60} className="db-tools-group" client:visible>
+          <div class="db-tools-g-head">
+            <span class="db-tools-g-bullet" aria-hidden="true"></span>
+            <span class="db-tools-g-t">{g.g}</span>
+            {g.badge && <span class="db-tools-g-badge">{g.badge}</span>}
+          </div>
+          <div class="db-tools-chips" role="list" aria-label={`Herramientas: ${g.g}`}>
+            {g.items.map(it => (
+              <span class="db-tools-chip" role="listitem">{it}</span>
+            ))}
+          </div>
+        </Reveal>
+      ))}
+    </div>
+
+    <Reveal delay={400} className="db-tools-foot" client:visible>
+      <span class="db-tools-foot-l">¿Trabajan con un motor que no aparece?</span>
+      <a href="/contacto" class="db-tools-foot-cta">
+        Conversemos
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .db-tools-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 640px) { .db-tools-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .db-tools-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .db-tools-group {
+    padding: 22px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: background .3s, border-color .3s;
+  }
+  .db-tools-group:hover {
+    background: rgba(255,255,255,.04);
+    border-color: rgba(255,182,72,.25);
+  }
+
+  .db-tools-g-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .db-tools-g-bullet {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #ffb648;
+    box-shadow: 0 0 10px #ffb648;
+    flex-shrink: 0;
+  }
+  .db-tools-g-t {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+  }
+  .db-tools-g-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #ffb648, #5ee5d8);
+    color: #060814;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .db-tools-chips {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .db-tools-chip {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .db-tools-chip:hover {
+    background: rgba(255,182,72,.1);
+    border-color: rgba(255,182,72,.3);
+    color: var(--ink);
+  }
+
+  .db-tools-foot {
+    margin-top: 32px;
+    display: flex; justify-content: center; align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    width: fit-content;
+    margin-left: auto; margin-right: auto;
+    flex-wrap: wrap;
+  }
+  .db-tools-foot-l {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .db-tools-foot-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffb648;
+  }
+  .db-tools-foot-cta svg { transition: transform .2s; }
+  .db-tools-foot-cta:hover svg { transform: translateX(3px); }
+</style>

@@ -1,0 +1,111 @@
+---
+import Reveal from '../../ui/Reveal.tsx';
+import { SAP_PROCESS } from '../../../data/sap.ts';
+---
+
+<section class="fx-sec sap-process" id="proceso" aria-labelledby="sapprocess-title">
+  <div class="fx-sec-glow fx-sec-glow-2" style="background: radial-gradient(ellipse, rgba(255,138,91,.4), transparent 60%);" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Cómo trabajamos
+      </Reveal>
+      <Reveal as="h2" id="sapprocess-title" className="fx-sec-title" delay={80} client:visible>
+        Seis pasos, <em>resultados visibles</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Sin implementaciones eternas ni proyectos confusos. Cada mes le mostramos qué hicimos, qué mejoró y qué viene.
+      </Reveal>
+    </div>
+
+    <div class="sap-process-grid">
+      {SAP_PROCESS.map((s, i) => (
+        <Reveal delay={i * 80} className="sap-process-card" client:visible>
+          <div class="sap-process-n" aria-hidden="true">{s.n}</div>
+          <div class="sap-process-line" aria-hidden="true"></div>
+          <h3 class="sap-process-t">{s.t}</h3>
+          <p class="sap-process-d">{s.d}</p>
+          <div class="sap-process-out">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <path d="M5 12l5 5L20 7" />
+            </svg>
+            <span>{s.out}</span>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sap-process-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) { .sap-process-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .sap-process-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .sap-process-card {
+    position: relative;
+    padding: 28px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    transition: transform .3s, background .3s, border-color .3s;
+    overflow: hidden;
+  }
+  .sap-process-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.05);
+    border-color: rgba(92,184,255,.3);
+  }
+  .sap-process-n {
+    font-family: 'JetBrains Mono', 'Inter', monospace;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(180deg, #5cb8ff, rgba(255,138,91,.15));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+  .sap-process-line {
+    width: 40px; height: 2px;
+    background: linear-gradient(90deg, #5cb8ff, transparent);
+    margin-bottom: 16px;
+  }
+  .sap-process-t {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
+  }
+  .sap-process-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 20px;
+  }
+  .sap-process-out {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .sap-process-out svg {
+    padding: 2px;
+    background: rgba(92,184,255,.15);
+    border-radius: 50%;
+    color: #5cb8ff;
+    width: 16px; height: 16px;
+  }
+  .sap-process-out span {
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>

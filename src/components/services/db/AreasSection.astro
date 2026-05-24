@@ -1,0 +1,192 @@
+---
+import { DB_AREAS } from '../../../data/db.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec db-areas" id="tipos" aria-labelledby="dbareas-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Áreas de servicio
+      </Reveal>
+      <Reveal as="h2" id="dbareas-title" className="fx-sec-title" delay={80} client:visible>
+        Cuatro mundos, <em>un solo equipo</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        No importa si su base vive en la nube, en su servidor o en un ERP de los grandes — la administramos con la misma seriedad.
+      </Reveal>
+    </div>
+
+    <div class="db-areas-grid">
+      {DB_AREAS.map((p, i) => (
+        <Reveal
+          delay={i * 80}
+          className={`db-area-card${p.featured ? ' db-area-card--feat' : ''}`}
+          client:visible
+        >
+          <div class="db-area-top">
+            <div class="db-area-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22">
+                <Fragment set:html={p.iconSVG} />
+              </svg>
+            </div>
+            <span class="db-area-tag">{p.tag}</span>
+          </div>
+          <h3 class="db-area-t">{p.t}</h3>
+          <p class="db-area-d">{p.d}</p>
+          <ul class="db-area-feats" aria-label={`Características de ${p.t}`}>
+            {p.feats.map(f => (
+              <li>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path d="M5 12l5 5L20 7" />
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <div class="db-area-foot">
+            <span class="db-area-time-l">Modalidad</span>
+            <span class="db-area-time-v">{p.time}</span>
+          </div>
+          {p.featured && <div class="db-area-badge" aria-label={p.badge}>{p.badge}</div>}
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .db-areas-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) { .db-areas-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .db-areas-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .db-area-card {
+    position: relative;
+    padding: 26px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column;
+    gap: 14px;
+    transition: transform .3s, background .3s, border-color .3s;
+    overflow: hidden;
+  }
+  .db-area-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,182,72,.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+  .db-area-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.05);
+    border-color: rgba(255,182,72,.3);
+  }
+  .db-area-card:hover::before { opacity: 1; }
+  .db-area-card--feat {
+    background: linear-gradient(135deg, rgba(255,182,72,.12), rgba(94,229,216,.04));
+    border-color: rgba(255,182,72,.3);
+  }
+
+  .db-area-top {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .db-area-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255,182,72,.2), rgba(94,229,216,.08));
+    border: 1px solid rgba(255,182,72,.3);
+    display: flex; align-items: center; justify-content: center;
+    color: #ffb648;
+    transition: transform .35s;
+  }
+  .db-area-card:hover .db-area-icon { transform: rotate(-6deg) scale(1.05); }
+
+  .db-area-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .db-area-card--feat .db-area-tag {
+    background: rgba(255,182,72,.15);
+    border-color: rgba(255,182,72,.3);
+    color: var(--ink);
+  }
+
+  .db-area-t {
+    font-size: 22px; font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .db-area-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  .db-area-feats {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column;
+    gap: 8px; flex: 1;
+  }
+  .db-area-feats li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .db-area-feats svg {
+    flex-shrink: 0;
+    padding: 3px;
+    background: rgba(94,229,216,.15);
+    border-radius: 50%;
+    color: #5ee5d8;
+    width: 18px; height: 18px;
+  }
+
+  .db-area-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .db-area-time-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .db-area-time-v {
+    font-size: 13px; color: var(--ink);
+    font-weight: 600;
+  }
+
+  .db-area-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #ffb648, #5ee5d8);
+    color: #060814;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+</style>

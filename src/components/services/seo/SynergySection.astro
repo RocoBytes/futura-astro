@@ -1,0 +1,109 @@
+---
+import { SM_SYNERGY } from '../../../data/seo.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec sm-syn" id="sinergia" aria-labelledby="smsyn-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Sinergia con otros servicios
+      </Reveal>
+      <Reveal as="h2" id="smsyn-title" className="fx-sec-title" delay={80} client:visible>
+        SEO <em>solo</em> no rinde. Junto al resto del stack, <em>sí</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Tres palancas que multiplican el resultado de la estrategia SEO y marketing — y que muchas agencias no pueden ofrecer porque solo hacen pauta.
+      </Reveal>
+    </div>
+
+    <div class="sm-syn-grid">
+      {SM_SYNERGY.map((s, i) => (
+        <Reveal delay={i * 100} client:visible>
+          <a href={s.href} class="sm-syn-card" style={`--syn-c:${s.accent}`}>
+            <div class="sm-syn-icon" aria-hidden="true">{s.icon}</div>
+            <h3 class="sm-syn-t">{s.t}</h3>
+            <p class="sm-syn-d">{s.d}</p>
+            <div class="sm-syn-link">
+              Ver servicio
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sm-syn-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 880px) { .sm-syn-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .sm-syn-card {
+    display: flex; flex-direction: column;
+    padding: 28px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    height: 100%;
+    transition: background .3s, border-color .3s, transform .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .sm-syn-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--syn-c), transparent);
+    opacity: .55;
+  }
+  .sm-syn-card:hover {
+    background: rgba(255,255,255,.04);
+    border-color: var(--syn-c);
+    transform: translateY(-4px);
+  }
+
+  .sm-syn-icon {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    color: var(--syn-c);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+    transition: background .3s, border-color .3s;
+  }
+  .sm-syn-card:hover .sm-syn-icon {
+    background: rgba(255,255,255,.1);
+    border-color: var(--syn-c);
+  }
+
+  .sm-syn-t {
+    font-size: 18px; font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 10px;
+  }
+  .sm-syn-d {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+    flex: 1;
+  }
+  .sm-syn-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600;
+    color: var(--syn-c);
+  }
+  .sm-syn-link svg { transition: transform .2s; }
+  .sm-syn-card:hover .sm-syn-link svg { transform: translateX(3px); }
+</style>

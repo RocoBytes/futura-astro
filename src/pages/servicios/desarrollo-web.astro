@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/layout/Header.astro';
+import Footer from '../../components/layout/Footer.astro';
+import WhatsAppFAB from '../../components/ui/WhatsAppFAB.tsx';
+import CTA from '../../components/home/CTA.astro';
+import ServiceHero from '../../components/services/webdev/ServiceHero.astro';
+import WhyMatters from '../../components/services/webdev/WhyMatters.astro';
+import ProjectTypes from '../../components/services/webdev/ProjectTypes.astro';
+import ProcessSection from '../../components/services/webdev/ProcessSection.astro';
+import TechSection from '../../components/services/webdev/TechSection.astro';
+import CasesSection from '../../components/services/webdev/CasesSection.astro';
+import WebFAQ from '../../components/services/webdev/WebFAQ.tsx';
+import OtherServices from '../../components/services/webdev/OtherServices.astro';
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://futura.cl' },
+    { '@type': 'ListItem', position: 2, name: 'Desarrollo Web y Ecommerce', item: 'https://futura.cl/servicios/desarrollo-web' },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: '¿Cuánto demora desarrollar el sitio?', acceptedAnswer: { '@type': 'Answer', text: 'Una landing toma 2 a 3 semanas. Un sitio corporativo autoadministrable, 4 a 6 semanas. Un ecommerce completo, 6 a 10 semanas. Una web app a medida, 8 a 16 semanas. En la propuesta entregamos un cronograma detallado con hitos por sprint.' } },
+    { '@type': 'Question', name: '¿WordPress o desarrollo a medida?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del proyecto. WordPress es ideal para sitios de contenido, blogs corporativos y ecommerce de catálogo medio (WooCommerce). Para sitios que requieren máxima performance, integraciones complejas o lógica a medida, recomendamos Astro, Next.js o React.' } },
+    { '@type': 'Question', name: '¿El sitio queda optimizado para SEO?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Todo proyecto incluye SEO técnico: estructura semántica, metadatos, sitemap, Schema.org, Core Web Vitals, indexación correcta y velocidad de carga. Para posicionamiento orgánico continuo, ofrecemos un servicio aparte de SEO + contenidos.' } },
+    { '@type': 'Question', name: '¿Puedo administrar el contenido yo mismo?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Entregamos el sitio con un CMS que permite editar textos, imágenes y crear nuevas páginas o entradas sin necesidad de tocar código. Incluye capacitación al equipo y documentación escrita.' } },
+    { '@type': 'Question', name: '¿Integran pasarelas de pago chilenas?', acceptedAnswer: { '@type': 'Answer', text: 'Webpay (Transbank), MercadoPago, Flow y Khipu son las más comunes. También integramos SII para boleta y factura electrónica, despacho con Chilexpress, Starken y Bluexpress, y CRMs como HubSpot, Pipedrive o Salesforce.' } },
+    { '@type': 'Question', name: '¿Ofrecen hosting y mantención?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, ambos. Hosting en infraestructura optimizada (AWS, Vercel, Cloudflare) con SSL, backups diarios y monitoreo 24/7. La mantención mensual incluye actualizaciones, soporte directo con el equipo técnico y horas dedicadas a mejoras.' } },
+    { '@type': 'Question', name: '¿Cómo se factura el proyecto?', acceptedAnswer: { '@type': 'Answer', text: 'Por hitos: comúnmente 40% al inicio (kickoff + diseño), 40% al avance (desarrollo) y 20% al lanzamiento. Sin cobros sorpresa: el monto de la propuesta es el monto final. Disponible factura empresa.' } },
+  ],
+};
+---
+
+<BaseLayout
+  title="Desarrollo Web y Ecommerce · Futura SpA"
+  description="Sitios web corporativos, landings y tiendas online rápidos, seguros y optimizados para SEO. Webpay, MercadoPago, SII y más. Santiago, Chile."
+  url="https://futura.cl/servicios/desarrollo-web"
+  schemas={[breadcrumb, faqSchema]}
+>
+  <Header />
+
+  <main id="main-content">
+    <ServiceHero />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <WhyMatters />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <ProjectTypes />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <ProcessSection />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <TechSection />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <CasesSection />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <WebFAQ client:visible />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <OtherServices />
+
+    <div class="fx-divider" aria-hidden="true"></div>
+    <CTA />
+  </main>
+
+  <Footer />
+  <WhatsAppFAB client:idle />
+</BaseLayout>

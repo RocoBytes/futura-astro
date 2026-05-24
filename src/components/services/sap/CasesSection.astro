@@ -1,0 +1,369 @@
+---
+import Reveal from '../../ui/Reveal.tsx';
+import { SAP_CASES, SAP_COLOR_MAP } from '../../../data/sap.ts';
+
+function getCaseVisualSVG(kind: string, accent: string, id: string): string {
+  if (kind === 'crystal') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="200" height="120" fill="url(#crBg-${id})" />
+      <defs>
+        <linearGradient id="crBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(18 16)">
+        <rect width="98" height="88" rx="4" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)" />
+        <text x="8" y="13" fill="${accent}" font-size="6" font-weight="700" font-family="monospace">FACTURA · 0042189</text>
+        <line x1="8" y1="18" x2="90" y2="18" stroke="rgba(255,255,255,.15)" />
+        <text x="8" y="28" fill="rgba(255,255,255,.7)" font-size="5" font-family="monospace">Cliente · Sociedad Andes Sur</text>
+        <text x="8" y="36" fill="rgba(255,255,255,.5)" font-size="5" font-family="monospace">RUT · 76.412.890-2</text>
+        <rect x="8" y="42" width="82" height="6" fill="${accent}" fill-opacity=".15" />
+        <text x="10" y="46" fill="${accent}" font-size="4" font-weight="700" font-family="monospace">SKU   DESCRIPCIÓN     QTY  TOTAL</text>
+        <line x1="8" y1="52" x2="90" y2="52" stroke="rgba(255,255,255,.08)" />
+        <text x="10" y="58" fill="rgba(255,255,255,.7)" font-size="4" font-family="monospace">A-218  Caja envase 25L  12   118.560</text>
+        <text x="10" y="64" fill="rgba(255,255,255,.7)" font-size="4" font-family="monospace">B-104  Filtro repuesto   8    62.400</text>
+        <text x="10" y="70" fill="rgba(255,255,255,.7)" font-size="4" font-family="monospace">C-091  Adhesivo 1L      24    32.880</text>
+        <rect x="50" y="76" width="40" height="8" fill="${accent}" fill-opacity=".25" />
+        <text x="52" y="82" fill="#fff" font-size="5" font-weight="700" font-family="monospace">TOTAL  213.840</text>
+      </g>
+      <g transform="translate(128 36)">
+        <rect width="56" height="48" rx="6" fill="${accent}" fill-opacity=".12" stroke="${accent}" stroke-opacity=".4" />
+        <path d="M16 12 L28 4 L40 12 L34 26 L22 26 Z" fill="${accent}" fill-opacity=".7" stroke="${accent}" />
+        <text x="14" y="38" fill="${accent}" font-size="6" font-weight="700" font-family="monospace">CRYSTAL</text>
+        <text x="14" y="44" fill="rgba(255,255,255,.6)" font-size="5" font-family="monospace">+ sub-reports</text>
+      </g>
+      <text x="18" y="115" fill="rgba(255,255,255,.5)" font-size="6" font-family="monospace">↑ 7 LAYOUTS · 12 QUERIES · +9 H/SEM</text>
+    </svg>`;
+  }
+
+  if (kind === 'dtw') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="200" height="120" fill="url(#dtBg-${id})" />
+      <defs>
+        <linearGradient id="dtBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+        <marker id="sapArr-${id}" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0 0 L5 3 L0 6 Z" fill="${accent}" />
+        </marker>
+      </defs>
+      <g transform="translate(14 18)">
+        <rect width="54" height="32" rx="4" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)" />
+        <text x="6" y="11" fill="rgba(255,255,255,.6)" font-size="6" font-family="monospace">EXCEL</text>
+        <text x="6" y="20" fill="#fff" font-size="6" font-weight="700" font-family="monospace">12,400 filas</text>
+        <text x="6" y="28" fill="${accent}" font-size="5" font-family="monospace">oItems.csv</text>
+      </g>
+      <g transform="translate(82 18)">
+        <rect width="36" height="32" rx="4" fill="${accent}" fill-opacity=".15" stroke="${accent}" stroke-opacity=".4" />
+        <circle cx="18" cy="14" r="6" fill="none" stroke="${accent}" stroke-width="1.5" />
+        <path d="M18 5 v3 M18 23 v-3 M9 14 h3 M27 14 h-3" stroke="${accent}" stroke-width="1.5" />
+        <text x="6" y="28" fill="${accent}" font-size="5" font-weight="700" font-family="monospace">DTW</text>
+      </g>
+      <g transform="translate(132 18)">
+        <rect width="54" height="32" rx="4" fill="${accent}" fill-opacity=".18" stroke="${accent}" stroke-opacity=".5" />
+        <text x="6" y="11" fill="${accent}" font-size="6" font-family="monospace">SAP B1</text>
+        <text x="6" y="20" fill="#fff" font-size="6" font-weight="700" font-family="monospace">+ 12,400</text>
+        <text x="6" y="28" fill="rgba(255,255,255,.6)" font-size="5" font-family="monospace">oItems · OK</text>
+      </g>
+      <path d="M 70 34 L 80 34" stroke="${accent}" stroke-width="1.2" marker-end="url(#sapArr-${id})" fill="none" />
+      <path d="M 120 34 L 130 34" stroke="${accent}" stroke-width="1.2" marker-end="url(#sapArr-${id})" fill="none" />
+      <g transform="translate(14 60)">
+        <text x="0" y="6" fill="rgba(255,255,255,.5)" font-size="6" font-family="monospace">VALIDADAS</text>
+        <rect x="46" y="0" width="100" height="6" rx="2" fill="rgba(255,255,255,.06)" />
+        <rect x="46" y="0" width="98" height="6" rx="2" fill="${accent}" />
+        <text x="152" y="6" fill="${accent}" font-size="6" font-family="monospace">99.8%</text>
+      </g>
+      <g transform="translate(14 76)">
+        <text x="0" y="6" fill="rgba(255,255,255,.5)" font-size="6" font-family="monospace">ERRORES</text>
+        <rect x="46" y="0" width="100" height="6" rx="2" fill="rgba(255,255,255,.06)" />
+        <rect x="46" y="0" width="2" height="6" rx="2" fill="#ff9a7a" />
+        <text x="152" y="6" fill="rgba(255,255,255,.7)" font-size="6" font-family="monospace">26 fila</text>
+      </g>
+      <text x="14" y="112" fill="rgba(255,255,255,.5)" font-size="6" font-family="monospace">↑ 12.4K ARTÍCULOS · 0 REPROCESOS</text>
+    </svg>`;
+  }
+
+  if (kind === 'alerts') {
+    return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="200" height="120" fill="url(#alBg-${id})" />
+      <defs>
+        <linearGradient id="alBg-${id}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(14 14)">
+        <rect width="170" height="22" rx="4" fill="rgba(255,255,255,.05)" stroke="${accent}" stroke-opacity=".3" />
+        <circle cx="11" cy="11" r="4" fill="${accent}" fill-opacity=".4" stroke="${accent}" />
+        <text x="20" y="9" fill="#fff" font-size="6" font-weight="700" font-family="monospace">OC #0421 sin recepción · 8 días</text>
+        <text x="20" y="17" fill="rgba(255,255,255,.6)" font-size="5" font-family="monospace">→ asignada a comprador · alerta enviada</text>
+      </g>
+      <g transform="translate(14 40)">
+        <rect width="170" height="22" rx="4" fill="rgba(255,255,255,.05)" stroke="rgba(255,217,122,.35)" />
+        <circle cx="11" cy="11" r="4" fill="rgba(255,217,122,.5)" stroke="#ffd97a" />
+        <text x="20" y="9" fill="#fff" font-size="6" font-weight="700" font-family="monospace">Descuento 17% requiere aprobación</text>
+        <text x="20" y="17" fill="rgba(255,255,255,.6)" font-size="5" font-family="monospace">→ pendiente gerencia · Approval Procedure</text>
+      </g>
+      <g transform="translate(14 66)">
+        <rect width="170" height="22" rx="4" fill="rgba(255,255,255,.05)" stroke="rgba(122,255,155,.35)" />
+        <circle cx="11" cy="11" r="4" fill="rgba(122,255,155,.5)" stroke="#7aff9b" />
+        <text x="20" y="9" fill="#fff" font-size="6" font-weight="700" font-family="monospace">Validación fecha de entrega · OK</text>
+        <text x="20" y="17" fill="rgba(255,255,255,.6)" font-size="5" font-family="monospace">→ SBO_SP_TransactionNotification</text>
+      </g>
+      <g transform="translate(14 92)">
+        <rect width="60" height="16" rx="6" fill="${accent}" fill-opacity=".15" stroke="${accent}" stroke-opacity=".4" />
+        <text x="8" y="11" fill="${accent}" font-size="6" font-weight="700" font-family="monospace">SAP HANA</text>
+      </g>
+      <g transform="translate(80 92)">
+        <rect width="60" height="16" rx="6" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)" />
+        <text x="8" y="11" fill="rgba(255,255,255,.7)" font-size="6" font-weight="700" font-family="monospace">23 ALERTAS</text>
+      </g>
+    </svg>`;
+  }
+
+  // 'integration'
+  return `<svg viewBox="0 0 200 120" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="200" height="120" fill="url(#inBg-${id})" />
+    <defs>
+      <linearGradient id="inBg-${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${accent}" stop-opacity=".15" />
+        <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+      </linearGradient>
+      <marker id="syncArr-${id}" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0 0 L5 3 L0 6 Z" fill="${accent}" />
+      </marker>
+    </defs>
+    <g transform="translate(14 16)">
+      <rect width="62" height="40" rx="6" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)" />
+      <circle cx="14" cy="14" r="8" fill="rgba(255,255,255,.06)" stroke="${accent}" stroke-opacity=".5" />
+      <text x="8" y="17" fill="${accent}" font-size="8" font-weight="700" font-family="serif">W</text>
+      <text x="28" y="13" fill="#fff" font-size="6" font-weight="700" font-family="monospace">WooCommerce</text>
+      <text x="28" y="20" fill="rgba(255,255,255,.6)" font-size="5" font-family="monospace">tienda online</text>
+      <text x="8" y="32" fill="${accent}" font-size="5" font-family="monospace">8.000 pedidos/mes</text>
+    </g>
+    <g transform="translate(82 24)">
+      <path d="M 0 8 L 30 8" stroke="${accent}" stroke-width="1.4" marker-end="url(#syncArr-${id})" stroke-dasharray="2 1" fill="none" />
+      <path d="M 30 22 L 0 22" stroke="${accent}" stroke-width="1.4" marker-end="url(#syncArr-${id})" stroke-dasharray="2 1" fill="none" />
+      <text x="4" y="6" fill="${accent}" font-size="5" font-family="monospace">pedidos</text>
+      <text x="4" y="32" fill="${accent}" font-size="5" font-family="monospace">stock · boletas</text>
+    </g>
+    <g transform="translate(124 16)">
+      <rect width="62" height="40" rx="6" fill="${accent}" fill-opacity=".15" stroke="${accent}" stroke-opacity=".5" />
+      <text x="8" y="13" fill="#fff" font-size="6" font-weight="700" font-family="monospace">SAP B1 10.0</text>
+      <text x="8" y="20" fill="rgba(255,255,255,.6)" font-size="5" font-family="monospace">Service Layer · REST</text>
+      <rect x="8" y="24" width="46" height="10" rx="2" fill="${accent}" fill-opacity=".25" />
+      <text x="10" y="31" fill="#fff" font-size="5" font-weight="700" font-family="monospace">sync &lt; 30s</text>
+    </g>
+    <g transform="translate(14 68)">
+      <rect width="56" height="20" rx="4" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)" />
+      <text x="8" y="9" fill="rgba(255,255,255,.5)" font-size="5" font-family="monospace">Cliente nuevo</text>
+      <text x="8" y="16" fill="#fff" font-size="6" font-weight="700" font-family="monospace">→ oBP</text>
+    </g>
+    <g transform="translate(74 68)">
+      <rect width="56" height="20" rx="4" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)" />
+      <text x="8" y="9" fill="rgba(255,255,255,.5)" font-size="5" font-family="monospace">Pedido</text>
+      <text x="8" y="16" fill="#fff" font-size="6" font-weight="700" font-family="monospace">→ oOrders</text>
+    </g>
+    <g transform="translate(134 68)">
+      <rect width="56" height="20" rx="4" fill="${accent}" fill-opacity=".15" stroke="${accent}" stroke-opacity=".4" />
+      <text x="8" y="9" fill="${accent}" font-size="5" font-family="monospace">Boleta</text>
+      <text x="8" y="16" fill="#fff" font-size="6" font-weight="700" font-family="monospace">desde SAP</text>
+    </g>
+    <text x="14" y="105" fill="rgba(255,255,255,.5)" font-size="6" font-family="monospace">↑ 8K PEDIDOS/MES · SYNC TIEMPO REAL</text>
+  </svg>`;
+}
+---
+
+<section class="fx-sec sap-cases" id="casos" aria-labelledby="sapcases-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Trabajo reciente
+      </Reveal>
+      <Reveal as="h2" id="sapcases-title" className="fx-sec-title" delay={80} client:visible>
+        Empresas que dejaron de <em>pelear con SAP</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Cuatro clientes con dolores muy concretos. Métricas reales, contratos vigentes.
+      </Reveal>
+    </div>
+
+    <div class="sap-cases-grid">
+      {SAP_CASES.map((c, i) => {
+        const col = SAP_COLOR_MAP[c.color];
+        const svgId = String(i);
+        return (
+          <Reveal
+            delay={i * 100}
+            className="sap-case-card"
+            style={{
+              '--cc-a': col.a,
+              '--cc-b': col.b,
+              '--cc-border': col.border,
+              '--cc-accent': col.accent,
+            }}
+            client:visible
+          >
+            <div class="sap-case-visual">
+              <Fragment set:html={getCaseVisualSVG(c.visual, col.accent, svgId)} />
+              <div class="sap-case-type">{c.type}</div>
+            </div>
+            <div class="sap-case-body">
+              <div class="sap-case-head">
+                <h3 class="sap-case-client">{c.client}</h3>
+                <div class="sap-case-industry">{c.industry}</div>
+              </div>
+              <p class="sap-case-summary">{c.summary}</p>
+
+              <div class="sap-case-metrics" aria-label="Métricas del proyecto">
+                {c.metrics.map((m) => (
+                  <div class="sap-case-metric">
+                    <div class="sap-case-metric-v">{m.v}</div>
+                    <div class="sap-case-metric-l">{m.l}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div class="sap-case-foot">
+                <div class="sap-case-tags" role="list" aria-label="Tecnologías usadas">
+                  {c.tags.map(t => <span class="sap-case-tag" role="listitem">{t}</span>)}
+                </div>
+                <a href="/contacto" class="sap-case-link" aria-label={`Consultar sobre proyecto: ${c.client}`}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sap-cases-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 720px) { .sap-cases-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .sap-case-card {
+    position: relative;
+    background: linear-gradient(135deg, var(--cc-a, rgba(255,255,255,.04)), var(--cc-b, rgba(255,255,255,.01)));
+    border: 1px solid var(--cc-border, var(--border));
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .35s, box-shadow .35s;
+  }
+  .sap-case-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px -16px rgba(0,0,0,.5), 0 0 0 1px var(--cc-border);
+  }
+
+  .sap-case-visual {
+    position: relative;
+    height: 180px;
+    background: rgba(0,0,0,.2);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .sap-case-visual svg { width: 100%; height: 100%; display: block; }
+  .sap-case-type {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(7,10,20,.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--cc-border);
+    color: var(--cc-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .sap-case-body { padding: 24px; }
+  .sap-case-head {
+    display: flex; flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .sap-case-client {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .sap-case-industry {
+    font-size: 12px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sap-case-summary {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+  }
+
+  .sap-case-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .sap-case-metric-v {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--cc-accent);
+    line-height: 1;
+  }
+  .sap-case-metric-l {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 6px;
+  }
+
+  .sap-case-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .sap-case-tags {
+    display: flex; flex-wrap: wrap; gap: 5px;
+  }
+  .sap-case-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-3);
+  }
+  .sap-case-link {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--cc-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cc-accent);
+    transition: background .2s, transform .2s;
+  }
+  .sap-case-link:hover {
+    background: var(--cc-a);
+    transform: translateX(2px);
+  }
+</style>

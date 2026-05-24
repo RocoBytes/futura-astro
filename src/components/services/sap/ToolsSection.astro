@@ -1,0 +1,141 @@
+---
+import Reveal from '../../ui/Reveal.tsx';
+import { SAP_TOOLS } from '../../../data/sap.ts';
+---
+
+<section class="fx-sec sap-tools" id="herramientas" aria-labelledby="saptools-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Stack técnico
+      </Reveal>
+      <Reveal as="h2" id="saptools-title" className="fx-sec-title" delay={80} client:visible>
+        Las herramientas con que <em>resolvemos a diario</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Trabajamos con las herramientas oficiales de SAP y los add-ons más usados del ecosistema. Sin atajos raros — todo soportable a futuro.
+      </Reveal>
+    </div>
+
+    <div class="sap-tools-grid">
+      {SAP_TOOLS.map((g, gi) => (
+        <Reveal delay={gi * 60} className="sap-tools-group" client:visible>
+          <div class="sap-tools-g-head">
+            <span class="sap-tools-g-bullet" aria-hidden="true"></span>
+            <span class="sap-tools-g-t">{g.g}</span>
+            {g.badge && <span class="sap-tools-g-badge">{g.badge}</span>}
+          </div>
+          <div class="sap-tools-chips" role="list" aria-label={`Herramientas de ${g.g}`}>
+            {g.items.map(it => (
+              <span class="sap-tools-chip" role="listitem">{it}</span>
+            ))}
+          </div>
+        </Reveal>
+      ))}
+    </div>
+
+    <Reveal delay={400} className="sap-tools-foot" client:visible>
+      <span class="sap-tools-foot-l">¿Usan un add-on o integración que no aparece?</span>
+      <a href="/contacto" class="sap-tools-foot-cta">
+        Conversemos
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .sap-tools-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 640px) { .sap-tools-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .sap-tools-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .sap-tools-group {
+    padding: 22px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: background .3s, border-color .3s;
+  }
+  .sap-tools-group:hover {
+    background: rgba(255,255,255,.04);
+    border-color: rgba(92,184,255,.25);
+  }
+  .sap-tools-g-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .sap-tools-g-bullet {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #5cb8ff;
+    box-shadow: 0 0 10px #5cb8ff;
+  }
+  .sap-tools-g-t {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+  }
+  .sap-tools-g-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #5cb8ff, #ff8a5b);
+    color: #060814;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .sap-tools-chips {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .sap-tools-chip {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .sap-tools-chip:hover {
+    background: rgba(92,184,255,.1);
+    border-color: rgba(92,184,255,.3);
+    color: var(--ink);
+  }
+
+  .sap-tools-foot {
+    margin-top: 32px;
+    display: flex; justify-content: center; align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    width: fit-content;
+    margin-left: auto; margin-right: auto;
+    flex-wrap: wrap;
+  }
+  .sap-tools-foot-l {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .sap-tools-foot-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5cb8ff;
+  }
+  .sap-tools-foot-cta svg { transition: transform .2s; }
+  .sap-tools-foot-cta:hover svg { transform: translateX(3px); }
+</style>

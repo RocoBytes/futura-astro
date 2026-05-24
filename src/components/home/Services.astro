@@ -1,0 +1,203 @@
+---
+import { SERVICES } from '../../data/services.ts';
+import Reveal from '../ui/Reveal.tsx';
+---
+
+<section class="fx-sec fx-services" id="servicios" aria-labelledby="services-title">
+  <div class="fx-sec-glow fx-sec-glow-1" aria-hidden="true"></div>
+  <div class="fx-sec-glow fx-sec-glow-2" aria-hidden="true"></div>
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Servicios
+      </Reveal>
+      <Reveal as="h2" id="services-title" className="fx-sec-title" delay={80} client:visible>
+        Tecnología, soporte y <em>estrategia digital</em> en un solo equipo.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Siete servicios pensados para acompañar a Pymes y empresas en crecimiento sin tener que coordinar varios proveedores.
+      </Reveal>
+    </div>
+
+    <div class="fx-services-grid">
+      {SERVICES.map((s, i) => (
+        <Reveal
+          key={s.n}
+          delay={i * 60}
+          className={`fx-svc fx-card fx-card-hover${s.featured ? ' fx-svc-featured' : ''}`}
+          client:visible
+        >
+          <div class="fx-svc-top">
+            <div class="fx-svc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22">
+                <path d={s.iconPath} />
+              </svg>
+            </div>
+            <div class="fx-svc-n">{s.n}</div>
+          </div>
+          <h3 class="fx-svc-t">{s.title}</h3>
+          <p class="fx-svc-d">{s.description}</p>
+          <div class="fx-svc-tags">
+            {s.tags.map(tag => (
+              <span class="fx-svc-tag">{tag}</span>
+            ))}
+          </div>
+          <a href={`/servicios/${s.slug}`} class="fx-svc-link" aria-label={`Conocer más sobre ${s.title}`}>
+            Conocer más
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+          {s.featured && <div class="fx-svc-badge" aria-label="Más solicitado">★ Más solicitado</div>}
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .fx-services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 640px)  { .fx-services-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px)  { .fx-services-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1200px) { .fx-services-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .fx-svc {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 280px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fx-svc::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(122, 161, 255, 0.08) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+
+  .fx-svc:hover::before { opacity: 1; }
+
+  .fx-svc-featured {
+    background: linear-gradient(135deg, rgba(122, 161, 255, 0.12), rgba(198, 154, 255, 0.08));
+    border-color: rgba(122, 161, 255, 0.3);
+  }
+
+  .fx-svc-featured::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(122, 161, 255, 0.4), rgba(198, 154, 255, 0.2), rgba(122, 161, 255, 0.4));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .fx-svc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .fx-svc-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(122, 161, 255, 0.18), rgba(198, 154, 255, 0.1));
+    border: 1px solid rgba(122, 161, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    transition: transform 0.35s;
+  }
+
+  .fx-svc:hover .fx-svc-icon { transform: rotate(-6deg) scale(1.05); }
+
+  .fx-svc-n {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--ink-3);
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+  }
+
+  .fx-svc-t {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .fx-svc-d {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0;
+    flex: 1;
+  }
+
+  .fx-svc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .fx-svc-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: var(--r-full);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    color: var(--ink-3);
+  }
+
+  .fx-svc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 4px;
+    text-decoration: none;
+  }
+
+  .fx-svc-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .fx-svc-link svg { transition: transform 0.25s; }
+  .fx-svc:hover .fx-svc-link svg { transform: translateX(4px); }
+
+  .fx-svc-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: var(--r-full);
+    background: linear-gradient(120deg, var(--accent), #c69aff);
+    color: #060814;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+</style>

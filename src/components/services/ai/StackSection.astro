@@ -1,0 +1,144 @@
+---
+import { AI_STACK } from '../../../data/ai.ts';
+import Reveal from '../../ui/Reveal.tsx';
+---
+
+<section class="fx-sec ai-stack" id="stack" aria-labelledby="aistack-title">
+  <div class="fx-sec-inner">
+    <div class="fx-sec-head" style="text-align: center">
+      <Reveal className="fx-sec-eyebrow" client:visible>
+        <span class="fx-sec-eyebrow-dot"></span>
+        Stack tecnológico
+      </Reveal>
+      <Reveal as="h2" id="aistack-title" className="fx-sec-title" delay={80} client:visible>
+        Las herramientas con las que <em>construimos</em>.
+      </Reveal>
+      <Reveal className="fx-sec-sub" delay={160} client:visible>
+        Sin fanatismos de modelo. Elegimos GPT, Claude, Gemini o modelos abiertos según el caso: costo, datos sensibles y latencia requerida.
+      </Reveal>
+    </div>
+
+    <div class="ai-stack-grid">
+      {AI_STACK.map((group, i) => (
+        <Reveal delay={i * 60} className="ai-stack-group" client:visible>
+          <div class="ai-stack-g-head">
+            <span class="ai-stack-g-bullet" aria-hidden="true"></span>
+            <span class="ai-stack-g-t">{group.g}</span>
+            {group.badge && <span class="ai-stack-g-badge">{group.badge}</span>}
+          </div>
+          <div class="ai-stack-chips">
+            {group.items.map(item => (
+              <span class="ai-stack-chip">{item}</span>
+            ))}
+          </div>
+        </Reveal>
+      ))}
+    </div>
+
+    <Reveal delay={400} className="ai-stack-foot" client:visible>
+      <span class="ai-stack-foot-l">¿Datos sensibles que no pueden salir de Chile?</span>
+      <a href="/contacto" class="ai-stack-foot-cta">
+        Hablemos de on-premise
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .ai-stack-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 640px) { .ai-stack-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .ai-stack-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .ai-stack-group {
+    padding: 22px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: background .3s, border-color .3s;
+  }
+  .ai-stack-group:hover {
+    background: rgba(255,255,255,.04);
+    border-color: rgba(94,229,255,.2);
+  }
+  .ai-stack-g-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .ai-stack-g-bullet {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #5ee5ff;
+    box-shadow: 0 0 10px #5ee5ff;
+    flex-shrink: 0;
+  }
+  .ai-stack-g-t {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+  }
+  .ai-stack-g-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #5ee5ff, #c69aff);
+    color: #060814;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ai-stack-chips {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .ai-stack-chip {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    transition: background .2s, border-color .2s, color .2s;
+    cursor: default;
+  }
+  .ai-stack-chip:hover {
+    background: rgba(94,229,255,.1);
+    border-color: rgba(94,229,255,.25);
+    color: var(--ink);
+  }
+
+  .ai-stack-foot {
+    margin-top: 32px;
+    display: flex; justify-content: center; align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    width: fit-content;
+    margin-left: auto; margin-right: auto;
+    flex-wrap: wrap;
+  }
+  .ai-stack-foot-l {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .ai-stack-foot-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5ee5ff;
+    transition: opacity .2s;
+  }
+  .ai-stack-foot-cta svg { transition: transform .2s; }
+  .ai-stack-foot-cta:hover svg { transform: translateX(3px); }
+</style>
