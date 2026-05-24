@@ -9,13 +9,15 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/netlify": "^5.5.4",
     "@astrojs/partytown": "^2.1.7",
     "@astrojs/react": "^3.6.0",
     "@astrojs/sitemap": "3.2.1",
     "astro": "^4.16.18",
     "framer-motion": "^12.40.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "resend": "^6.12.3"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

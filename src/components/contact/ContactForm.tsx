@@ -420,60 +420,18 @@ export default function ContactForm() {
     setError(null);
 
     try {
-      // ─────────────────────────────────────────────────────────────
-      // INTEGRACIÓN CON RESEND
-      // ─────────────────────────────────────────────────────────────
-      // En producción, este fetch debe apuntar a un endpoint server-side
-      // (Vercel/Netlify/Cloudflare Function) que llame a Resend con la
-      // API key guardada en variables de entorno. Estructura ejemplo:
-      //
-      //   // /api/contact.js (Vercel)
-      //   import { Resend } from 'resend';
-      //   const resend = new Resend(process.env.RESEND_API_KEY);
-      //
-      //   export default async function handler(req, res) {
-      //     const { nombre, email, empresa, telefono, servicio,
-      //             mensaje } = req.body;
-      //
-      //     await resend.emails.send({
-      //       from: 'Futura Contacto <contacto@futura.cl>',
-      //       to:   ['contacto@futura.cl'],
-      //       replyTo: email,
-      //       subject: `Nuevo lead · ${servicio || 'Consulta general'} · ${nombre}`,
-      //       html: `<h2>Nuevo contacto desde futura.cl</h2>
-      //              <p><b>Nombre:</b> ${nombre}</p>
-      //              <p><b>Email:</b> ${email}</p>
-      //              <p><b>Empresa:</b> ${empresa || '—'}</p>
-      //              <p><b>Teléfono:</b> ${telefono || '—'}</p>
-      //              <p><b>Servicio:</b> ${servicio || '—'}</p>
-      //              <p><b>Mensaje:</b><br>${mensaje.replace(/\n/g,'<br>')}</p>`,
-      //     });
-      //
-      //     // (opcional) email de confirmación al cliente
-      //     await resend.emails.send({
-      //       from: 'Futura <hola@futura.cl>',
-      //       to:   [email],
-      //       subject: 'Recibimos tu mensaje · Futura',
-      //       html: `Hola ${nombre}, gracias por escribir. Te respondemos en menos de 24h hábiles.`,
-      //     });
-      //
-      //     res.status(200).json({ ok: true });
-      //   }
-      //
-      // const r = await fetch('/api/contact', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(form),
-      // });
-      // if (!r.ok) throw new Error('Falló envío');
-      // ─────────────────────────────────────────────────────────────
-
-      // Demo: simulamos 1.2s de envío y respondemos OK.
-      await new Promise<void>(res => setTimeout(res, 1200));
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await r.json();
+      if (!r.ok || !data.ok) throw new Error(data.error || 'Error desconocido');
       setStatus('success');
-    } catch {
+    } catch (err: unknown) {
       setStatus('error');
-      setError('No pudimos enviar el mensaje. Inténtelo más tarde o escríbanos por WhatsApp al +56 9 6418 9977.');
+      const msg = err instanceof Error ? err.message : '';
+      setError(msg || 'No pudimos enviar el mensaje. Inténtelo más tarde o escríbanos por WhatsApp al +56 9 6418 9977.');
     }
   };
 
