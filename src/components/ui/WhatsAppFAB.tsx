@@ -47,7 +47,7 @@ export default function WhatsAppFAB() {
         </a>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .fx-wa-root {
           position: fixed;
           bottom: 24px;
@@ -145,7 +145,7 @@ export default function WhatsAppFAB() {
         @media (prefers-reduced-motion: reduce) {
           .fx-wa-ring { animation: none; opacity: 0; }
         }
-      `}</style>
+      `}} />
     </>
   );
 }

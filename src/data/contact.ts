@@ -9,7 +9,7 @@ export interface FAQItem {
   a: string;
 }
 
-export const CALENDLY_URL = 'https://calendly.com/futura-cl/diagnostico-inicial';
+export const CALENDLY_URL = 'https://calendly.com/rodrigo-contreras-futura/30min';
 
 export const SERVICE_OPTIONS: ServiceOption[] = [
   { v: 'desarrollo-web',  l: 'Desarrollo Web',          icon: '◐' },
