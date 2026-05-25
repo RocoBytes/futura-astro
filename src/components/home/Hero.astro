@@ -12,7 +12,7 @@ const CHIPS = [
 ---
 
 <section class="fx-hero" id="inicio" aria-labelledby="hero-headline">
-  <HeroBackground mode="mesh" intensity={1} client:load />
+  <HeroBackground mode="mesh" intensity={1} client:idle />
   <div class="fx-grid" aria-hidden="true"></div>
 
   <div class="fx-main">
@@ -315,6 +315,15 @@ const CHIPS = [
   .fx-fade-4 { animation-delay: 0.55s; }
   .fx-fade-5 { animation-delay: 0.7s; }
   .fx-fade-6 { animation-delay: 0.85s; }
+
+  /* LCP optimization: H1 must be visible immediately — use transform-only animation */
+  .fx-headline.fx-fade {
+    animation-name: heroSlideIn;
+  }
+  @keyframes heroSlideIn {
+    from { transform: translateY(20px); }
+    to   { transform: translateY(0); }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .fx-fade, .fx-chip, .fx-eyebrow-dot, .fx-headline em, .fx-scroll-line {
