@@ -316,8 +316,8 @@ const CHIPS = [
   .fx-fade-5 { animation-delay: 0.7s; }
   .fx-fade-6 { animation-delay: 0.85s; }
 
-  /* LCP optimization: H1 must be visible immediately — use transform-only animation */
-  .fx-headline.fx-fade {
+  /* LCP optimization: all hero elements must be visible immediately — opacity stays 1 */
+  .fx-hero .fx-fade {
     animation-name: heroSlideIn;
   }
   @keyframes heroSlideIn {
