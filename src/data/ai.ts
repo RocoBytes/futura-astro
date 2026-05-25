@@ -75,12 +75,12 @@ export interface AIFAQItem {
 export const AI_WHY: AIWhyItem[] = [
   {
     n: '01',
-    t: 'Automatizá lo repetitivo',
+    t: 'Automatiza lo repetitivo',
     d: 'Clasificación de correos, extracción de datos de documentos, reportes automáticos. IA que hace lo predecible para que su equipo se enfoque en lo que importa.',
   },
   {
     n: '02',
-    t: 'Integrado con lo que ya usás',
+    t: 'Integrado con lo que ya usas',
     d: 'No necesita cambiar su stack. Conectamos la IA con SAP B1, M365, Google Workspace, su CRM y WhatsApp Business. Semanas, no meses de integración.',
   },
   {

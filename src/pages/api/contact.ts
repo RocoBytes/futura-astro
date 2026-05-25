@@ -59,7 +59,7 @@ export const POST: APIRoute = async ({ request }) => {
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;">
           <h2 style="color:#7aa1ff;">Hola ${nombre},</h2>
           <p style="color:#444;line-height:1.6;">Recibimos tu mensaje y te responderemos en menos de 24 horas hábiles.</p>
-          <p style="color:#888;font-size:13px;">Podés responder directamente a este correo si necesitás agregar información.</p>
+          <p style="color:#888;font-size:13px;">Puedes responder directamente a este correo si necesitas agregar información.</p>
           <hr style="border:none;border-top:1px solid #eee;margin:24px 0;">
           <p style="font-size:12px;color:#aaa;">Futura SpA · Antonio Bellet 193, Of. 1210 · Providencia, Santiago</p>
         </div>
