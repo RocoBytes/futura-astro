@@ -26,7 +26,7 @@ import Reveal from '../ui/Reveal.tsx';
           className={`fx-testi-card fx-card${t.featured ? ' fx-testi-card--big' : ''}`}
           client:visible
         >
-          <div class="fx-testi-stars" aria-label={`${t.rating} estrellas`}>
+          <div class="fx-testi-stars" role="img" aria-label={`${t.rating} estrellas`}>
             {Array.from({ length: t.rating }).map(() => (
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" />
