@@ -7,7 +7,7 @@ export default function WhatsAppFAB() {
   useEffect(() => {
     if (sessionStorage.getItem('fx-wa-hint')) return;
     let timer = 0;
-    let waiting: IntersectionObserver | undefined;
+    let watching: IntersectionObserver | undefined;
 
     const open = () => {
       setHintOpen(true);
@@ -16,20 +16,26 @@ export default function WhatsAppFAB() {
     };
 
     timer = window.setTimeout(() => {
-      // On the home the hint would cover the service selector, so it waits until that is off screen
+      // On the home the hint would cover the service selector, so it only shows while that is off screen
       const selector = document.querySelector('.fx-pick');
       if (!selector) return open();
-      waiting = new IntersectionObserver((entries) => {
-        if (entries[entries.length - 1].isIntersecting) return;
-        waiting?.disconnect();
-        open();
+      let opened = false;
+      watching = new IntersectionObserver((entries) => {
+        const covers = entries[entries.length - 1].isIntersecting;
+        if (covers && opened) {
+          setHintOpen(false);
+          watching?.disconnect();
+        } else if (!covers && !opened) {
+          opened = true;
+          open();
+        }
       });
-      waiting.observe(selector);
+      watching.observe(selector);
     }, 1800);
 
     return () => {
       clearTimeout(timer);
-      waiting?.disconnect();
+      watching?.disconnect();
     };
   }, []);
 
