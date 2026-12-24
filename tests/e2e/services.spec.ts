@@ -101,3 +101,29 @@ test('backup shows a check when each record arrives', async ({ page }) => {
   const opacities = await onArrival(page, 'bases-de-datos', '.packet', 'matrix(1, 0, 0, 1, 83, 0)', '.saved', 'opacity');
   expect(opacities).toEqual(Array(3).fill(['0', '1', '0']));
 });
+
+test('support sets up each app, then solves a failure', async ({ page }) => {
+  await page.goto('/');
+  const story = await page.locator('[data-art="soluciones-ti"]').evaluate((art) => {
+    const animations = art.getAnimations({ subtree: true });
+    animations.forEach((animation) => animation.pause());
+    const shown = (element: Element) => getComputedStyle(element).opacity === '1';
+    // One moment per step of the 12s story
+    return [600, 1_800, 3_200, 5_400, 7_600, 10_500].map((time) => {
+      animations.forEach((animation) => (animation.currentTime = time));
+      return {
+        status: [...art.querySelectorAll('.status')].filter(shown).map((text) => text.textContent).join(),
+        ready: [...art.querySelectorAll('.ready')].filter(shown).length,
+        failing: [...art.querySelectorAll('.failure')].filter(shown).length,
+      };
+    });
+  });
+  expect(story).toEqual([
+    { status: 'Preparando equipo', ready: 0, failing: 0 },
+    { status: 'Preparando equipo', ready: 1, failing: 0 },
+    { status: 'Preparando equipo', ready: 2, failing: 0 },
+    { status: 'Equipo listo', ready: 3, failing: 0 },
+    { status: 'Falla en el correo', ready: 2, failing: 1 },
+    { status: 'Problema resuelto', ready: 3, failing: 0 },
+  ]);
+});
