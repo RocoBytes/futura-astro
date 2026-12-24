@@ -1,0 +1,43 @@
+---
+const THREATS = [
+  { x: -52, y: -46, delay: 0 },
+  { x: -60, y: 8, delay: 1 },
+  { x: -46, y: 56, delay: 2 },
+];
+const STATUS = ['Acceso bloqueado', 'Respaldo al día', 'Monitoreo activo'];
+---
+
+{/* Threats reach the shield and go out */}
+<svg viewBox="0 0 300 168">
+  <g transform="translate(88 84)">
+    <path class="wave" d="M0-46L36-32V0C36 24 20 40 0 48C-20 40-36 24-36 0V-32Z" />
+    <path class="shield" d="M0-46L36-32V0C36 24 20 40 0 48C-20 40-36 24-36 0V-32Z" />
+    <path class="check" d="M-14 0L-4 11L16-12" />
+    {THREATS.map(({ x, y, delay }) => (
+      <circle class="threat" cx={x * 0.72} cy={y * 0.72} r="4.5" style={`--x: ${x * 0.6}px; --y: ${y * 0.6}px; --delay: ${delay}s`} />
+    ))}
+  </g>
+  {STATUS.map((status, i) => (
+    <g transform={`translate(0 ${i * 32})`}>
+      <circle class="light" cx="156" cy="52" r="4" style={`--delay: ${i}s`} />
+      <text x="168" y="56.5">{status}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .shield { fill: rgba(122, 161, 255, 0.18); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  .check { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .wave { fill: none; stroke: var(--accent-2); stroke-width: 2; opacity: 0; animation: wave 3s ease-out infinite; }
+  .threat { fill: #ff8f9c; opacity: 0; animation: threat 3s linear infinite; animation-delay: var(--delay); }
+  .light { fill: var(--success); animation: light 3s infinite; animation-delay: var(--delay); }
+
+  @keyframes threat {
+    0% { transform: translate(var(--x), var(--y)); opacity: 0; }
+    15%, 55% { opacity: 1; }
+    62% { transform: none; opacity: 1; }
+    70%, 100% { transform: scale(1.02); opacity: 0; }
+  }
+  @keyframes wave { 0%, 62% { transform: none; opacity: 0; } 66% { opacity: 0.8; } 100% { transform: scale(1.28); opacity: 0; } }
+  @keyframes light { 0%, 60% { opacity: 0.45; } 68%, 100% { opacity: 1; } }
+</style>

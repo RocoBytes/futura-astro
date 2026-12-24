@@ -1,0 +1,44 @@
+{/* A site builds itself and gets an order */}
+<svg viewBox="0 0 300 168">
+  <rect class="panel" x="24" y="16" width="252" height="170" rx="10" />
+  <circle class="soft" cx="38" cy="30" r="3" />
+  <circle class="soft" cx="48" cy="30" r="3" />
+  <circle class="soft" cx="58" cy="30" r="3" />
+  <text class="small" x="72" y="34">suempresa.cl</text>
+
+  <g class="block"><rect class="accent" x="36" y="46" width="112" height="58" rx="6" /></g>
+  <g class="block" style="--delay: 0.2s">
+    <rect class="soft" x="36" y="112" width="96" height="7" rx="3.5" />
+    <rect class="soft" x="36" y="125" width="64" height="7" rx="3.5" />
+  </g>
+  <g class="block" style="--delay: 0.4s">
+    <rect class="raised" x="160" y="46" width="104" height="110" rx="6" />
+    <rect class="accent-2" x="170" y="56" width="84" height="42" rx="4" />
+    <rect class="soft" x="170" y="106" width="52" height="7" rx="3.5" />
+  </g>
+  <g class="block" style="--delay: 0.6s">
+    <g class="buy">
+      <rect class="white" x="170" y="122" width="84" height="25" rx="12.5" />
+      <text class="dark" x="212" y="139" text-anchor="middle">Comprar</text>
+    </g>
+  </g>
+
+  <g class="order">
+    <rect class="done" x="30" y="122" width="126" height="32" rx="9" />
+    <path class="tick dark-line" d="M41 138l4 4 7-8" />
+    <text class="dark" x="59" y="142">Nuevo pedido</text>
+  </g>
+  <path class="cursor" d="M243 141v18l4.6-4 3 6.5 3.2-1.5-3-6.2h6z" />
+</svg>
+
+<style>
+  .block { animation: block 8s var(--ease) infinite; animation-delay: var(--delay, 0s); }
+  .buy { transform-box: fill-box; transform-origin: center; animation: buy 8s infinite; }
+  .order { animation: order 8s var(--ease) infinite; }
+  .cursor { fill: #fff; stroke: var(--bg); stroke-width: 1.5; animation: cursor 8s var(--ease) infinite; }
+
+  @keyframes block { 0% { transform: translateY(22px); opacity: 0; } 10%, 100% { transform: none; opacity: 1; } }
+  @keyframes cursor { 0%, 22% { transform: translate(40px, 50px); opacity: 0; } 38%, 100% { transform: none; opacity: 1; } }
+  @keyframes buy { 0%, 39% { transform: none; } 42% { transform: scale(0.9); } 46%, 100% { transform: none; } }
+  @keyframes order { 0%, 46% { transform: translateY(14px); opacity: 0; } 53%, 100% { transform: none; opacity: 1; } }
+</style>

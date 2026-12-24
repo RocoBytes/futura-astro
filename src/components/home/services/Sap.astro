@@ -1,0 +1,35 @@
+---
+const MODULES = [
+  { name: 'Ventas', x: 14, y: 22 },
+  { name: 'Compras', x: 202, y: 22 },
+  { name: 'Finanzas', x: 202, y: 114 },
+  { name: 'Inventario', x: 14, y: 114 },
+];
+---
+
+{/* The areas of the company feed a single system */}
+<svg viewBox="0 0 300 168">
+  <g class="links">
+    <path d="M98 38h20q12 0 12 12v14" />
+    <path d="M202 38h-20q-12 0-12 12v14" />
+    <path d="M202 130h-20q-12 0-12-12v-14" />
+    <path d="M98 130h20q12 0 12-12v-14" />
+  </g>
+  {MODULES.map(({ name, x, y }, i) => (
+    <g style={`--delay: ${i * 1.2}s`}>
+      <rect class="module" x={x} y={y} width="84" height="32" rx="8" />
+      <text x={x + 42} y={y + 20.5} text-anchor="middle">{name}</text>
+    </g>
+  ))}
+  <rect class="white" x="98" y="64" width="104" height="40" rx="10" />
+  <text class="dark" x="150" y="88.5" text-anchor="middle">Business One</text>
+</svg>
+
+<style>
+  .links path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 6; animation: flow 1.2s linear infinite; }
+  .module { fill: #1a2447; stroke: rgba(255, 255, 255, 0.18); stroke-width: 1.5; animation: module 4.8s infinite; animation-delay: var(--delay); }
+
+  /* Two dash periods, so the loop has no jump */
+  @keyframes flow { to { stroke-dashoffset: -20; } }
+  @keyframes module { 0%, 25%, 100% { stroke: rgba(255, 255, 255, 0.18); } 8%, 16% { stroke: var(--accent-2); } }
+</style>

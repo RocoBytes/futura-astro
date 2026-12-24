@@ -1,0 +1,32 @@
+{/* An assistant answers from the company's own documents */}
+<svg viewBox="0 0 300 168">
+  <g class="question">
+    <path class="accent" d="M100 16h164a12 12 0 0 1 12 12v18a4 4 0 0 1-4 4H100a12 12 0 0 1-12-12V28a12 12 0 0 1 12-12z" />
+    <text class="dark" x="182" y="37.5" text-anchor="middle">¿Qué incluye mi contrato?</text>
+  </g>
+
+  <g class="answer">
+    <path class="panel" d="M36 62h170a12 12 0 0 1 12 12v66a12 12 0 0 1-12 12H28a4 4 0 0 1-4-4V74a12 12 0 0 1 12-12z" />
+    <g class="dots">
+      {[0, 1, 2].map((i) => <circle cx={44 + i * 12} cy="86" r="3.5" style={`--delay: ${i * 0.16}s`} />)}
+    </g>
+    <text class="line" x="40" y="87">Soporte todos los meses</text>
+    <text class="line" style="--delay: 0.5s" x="40" y="105">y respaldos diarios.</text>
+    <text class="line source" style="--delay: 1.1s" x="40" y="133">Fuente: contrato, página 4</text>
+  </g>
+</svg>
+
+<style>
+  .question { animation: question 9s var(--ease) infinite; }
+  .answer { animation: answer 9s var(--ease) infinite; }
+  .dots { opacity: 0; animation: dots 9s infinite; }
+  .dots circle { fill: #fff; animation: dot 0.9s ease-in-out infinite alternate; animation-delay: var(--delay); }
+  .line { animation: line 9s var(--ease) infinite; animation-delay: var(--delay, 0s); }
+  text.line.source { fill: var(--accent-2); font-size: 11.5px; }
+
+  @keyframes question { 0% { transform: translateY(14px); opacity: 0; } 6%, 100% { transform: none; opacity: 1; } }
+  @keyframes answer { 0%, 10% { transform: translateY(14px); opacity: 0; } 15%, 100% { transform: none; opacity: 1; } }
+  @keyframes dots { 0%, 14% { opacity: 0; } 16%, 30% { opacity: 1; } 32%, 100% { opacity: 0; } }
+  @keyframes dot { from { opacity: 0.3; } to { opacity: 1; } }
+  @keyframes line { 0%, 32% { transform: translateX(-6px); opacity: 0; } 38%, 100% { transform: none; opacity: 1; } }
+</style>
