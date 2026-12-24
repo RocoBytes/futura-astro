@@ -1,6 +1,24 @@
 ---
 import { SERVICES } from '../../data/services.ts';
 import Reveal from '../ui/Reveal.tsx';
+import AI from './services/AI.astro';
+import Database from './services/Database.astro';
+import Sap from './services/Sap.astro';
+import Security from './services/Security.astro';
+import Seo from './services/Seo.astro';
+import Support from './services/Support.astro';
+import Web from './services/Web.astro';
+
+const ART: Record<string, typeof Web> = {
+  'desarrollo-web': Web,
+  'soluciones-ti': Support,
+  'ciberseguridad': Security,
+  'inteligencia-artificial': AI,
+  'seo-marketing': Seo,
+  'bases-de-datos': Database,
+  'sap-business-one': Sap,
+};
+const CARDS = SERVICES.map((service) => ({ ...service, Art: ART[service.slug] }));
 ---
 
 <section class="fx-sec fx-services" id="servicios" aria-labelledby="services-title">
@@ -20,41 +38,55 @@ import Reveal from '../ui/Reveal.tsx';
       </Reveal>
     </div>
 
+    <button type="button" class="fx-svc-toggle" data-toggle hidden>
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path class="icon-pause" d="M4 3h3v10H4zM9 3h3v10H9z" />
+        <path class="icon-play" d="M5 3l8 5-8 5z" />
+      </svg>
+      <span>Pausar animaciones</span>
+    </button>
+
     <div class="fx-services-grid">
-      {SERVICES.map((s, i) => (
+      {CARDS.map((s, i) => (
         <Reveal
           key={s.n}
           delay={i * 60}
           className={`fx-svc fx-card fx-card-hover${s.featured ? ' fx-svc-featured' : ''}`}
           client:visible
         >
+          <div class="fx-svc-art" data-art={s.slug} aria-hidden="true"><s.Art /></div>
           <div class="fx-svc-top">
-            <div class="fx-svc-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22">
-                <path d={s.iconPath} />
-              </svg>
-            </div>
             <div class="fx-svc-n">{s.n}</div>
+            {s.featured && <div class="fx-svc-badge" aria-label="Más solicitado">★ Más solicitado</div>}
           </div>
           <h3 class="fx-svc-t">{s.title}</h3>
           <p class="fx-svc-d">{s.description}</p>
-          <div class="fx-svc-tags">
-            {s.tags.map(tag => (
-              <span class="fx-svc-tag">{tag}</span>
-            ))}
-          </div>
           <a href={`/servicios/${s.slug}`} class="fx-svc-link" aria-label={`Conocer más sobre ${s.title}`}>
             Conocer más
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M13 5l7 7-7 7" />
             </svg>
           </a>
-          {s.featured && <div class="fx-svc-badge" aria-label="Más solicitado">★ Más solicitado</div>}
         </Reveal>
       ))}
     </div>
   </div>
 </section>
+
+<script>
+  const section = document.getElementById('servicios');
+  const toggle = section?.querySelector<HTMLButtonElement>('[data-toggle]');
+  if (section && toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const paused = section.toggleAttribute('data-paused');
+      toggle.querySelector('span')!.textContent = paused ? 'Reanudar animaciones' : 'Pausar animaciones';
+    });
+    new IntersectionObserver((entries) => {
+      section.toggleAttribute('data-away', !entries[entries.length - 1].isIntersecting);
+    }).observe(section);
+  }
+</script>
 
 <style>
   .fx-services-grid {
@@ -112,29 +144,66 @@ import Reveal from '../ui/Reveal.tsx';
   .fx-svc-top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
+    min-height: 20px;
   }
 
-  .fx-svc-icon {
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(122, 161, 255, 0.18), rgba(198, 154, 255, 0.1));
-    border: 1px solid rgba(122, 161, 255, 0.25);
+  /* Fills the top of the card, over its padding */
+  .fx-svc-art {
+    margin: -26px -26px 4px;
+    aspect-ratio: 300 / 168;
+    background: rgba(4, 6, 15, 0.45);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  /* Shared by the drawings in ./services */
+  .fx-svc-art :global(svg) { display: block; width: 100%; height: 100%; }
+  .fx-svc-art :global(text) { fill: #fff; font: 500 12.5px var(--font-sans); }
+  .fx-svc-art :global(text.small) { font-size: 11px; fill: var(--ink-2); }
+  .fx-svc-art :global(text.muted) { fill: var(--ink-2); }
+  .fx-svc-art :global(text.dark) { fill: var(--bg); font-weight: 600; }
+  .fx-svc-art :global(.panel) { fill: #17203f; }
+  .fx-svc-art :global(.raised) { fill: #26335f; }
+  .fx-svc-art :global(.soft) { fill: rgba(255, 255, 255, 0.24); }
+  .fx-svc-art :global(.white) { fill: #fff; }
+  .fx-svc-art :global(.accent) { fill: var(--accent); }
+  .fx-svc-art :global(.accent-2) { fill: var(--accent-2); }
+  .fx-svc-art :global(.done) { fill: var(--success); }
+  .fx-svc-art :global(.tick) { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .fx-svc-art :global(.dark-line) { stroke: var(--bg); }
+
+  .fx-services:is([data-paused], [data-away]) .fx-svc-art :global(*) { animation-play-state: paused !important; }
+  /* Without its animation, each drawing shows its final state */
+  @media (prefers-reduced-motion: reduce) {
+    .fx-svc-art :global(*) { animation: none !important; }
+    .fx-services .fx-svc-toggle { display: none; }
+  }
+
+  .fx-svc-toggle {
     display: flex;
     align-items: center;
-    justify-content: center;
-    color: var(--accent);
-    transition: transform 0.35s;
+    gap: 8px;
+    min-height: 36px;
+    margin: 0 0 16px auto;
+    padding: 0 14px;
+    border-radius: var(--r-full);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-2);
+    font: 500 13px var(--font-sans);
+    cursor: pointer;
+    transition: color 0.25s, border-color 0.25s;
   }
-
-  .fx-svc:hover .fx-svc-icon { transform: rotate(-6deg) scale(1.05); }
+  .fx-svc-toggle[hidden] { display: none; }
+  .fx-svc-toggle:hover { color: var(--ink); border-color: rgba(122, 161, 255, 0.5); }
+  .fx-services[data-paused] .icon-pause, .fx-services:not([data-paused]) .icon-play { display: none; }
 
   .fx-svc-n {
     font-size: 12px;
     font-family: var(--font-mono);
     color: var(--ink-3);
     letter-spacing: 0.1em;
-    margin-top: 6px;
   }
 
   .fx-svc-t {
@@ -151,21 +220,6 @@ import Reveal from '../ui/Reveal.tsx';
     color: var(--ink-2);
     margin: 0;
     flex: 1;
-  }
-
-  .fx-svc-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .fx-svc-tag {
-    font-size: 11px;
-    padding: 3px 9px;
-    border-radius: var(--r-full);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
-    color: var(--ink-3);
   }
 
   .fx-svc-link {
@@ -189,8 +243,6 @@ import Reveal from '../ui/Reveal.tsx';
   .fx-svc:hover .fx-svc-link svg { transform: translateX(4px); }
 
   .fx-svc-badge {
-    position: absolute;
-    top: 14px; right: 14px;
     font-size: 10px;
     padding: 3px 8px;
     border-radius: var(--r-full);

@@ -1,0 +1,137 @@
+---
+/** Apps in the order they arrive. Each icon is drawn around the center of its tile. */
+const APPS = [
+  { name: 'mail', x: 56, tone: 'accent', icon: 'M-10-7H10V7H-10ZM-10-6L0 2L10-6' },
+  { name: 'files', x: 104, tone: 'accent-2', icon: 'M-10-7H-3L0-4H10V7H-10Z' },
+  { name: 'calls', x: 152, tone: 'white', icon: 'M-10-6H4V6H-10ZM4-1L10-5V5L4 1' },
+];
+---
+
+{/* Support gets a computer ready, app by app, and later solves a failure in one of them */}
+<svg viewBox="0 0 300 168">
+  <rect class="panel" x="22" y="20" width="168" height="108" rx="9" />
+  <path class="raised" d="M10 128h192v4a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" />
+  <text class="status preparing" x="36" y="42">Preparando equipo</text>
+  <text class="status set" x="36" y="42">Equipo listo</text>
+  <text class="status failed" x="36" y="42">Falla en el correo</text>
+  <text class="status solved" x="36" y="42">Problema resuelto</text>
+  {APPS.map(({ x }) => <rect class="slot" x={x - 20} y="60" width="40" height="40" rx="10" />)}
+
+  <path class="cable" d="M194 80h20" />
+  <circle class="pulse" cx="246" cy="80" r="29" />
+  <circle class="agent" cx="246" cy="80" r="29" />
+  <path class="headset" d="M232 83v-5a14 14 0 0 1 28 0v5M260 90c0 6-5 8-11 8" />
+  <path class="white" d="M229 81h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1a5 5 0 0 1-5-5v-5a2 2 0 0 1 2-2zM259 81h4a2 2 0 0 1 2 2v5a5 5 0 0 1-5 5h-1a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" />
+  <text x="246" y="132" text-anchor="middle">Soporte TI</text>
+
+  {APPS.map(({ name, x, tone, icon }) => (
+    <g transform={`translate(${x} 80)`}>
+      <g class={`app ${name}`} style={`--from: ${246 - x}px`}>
+        <rect class={tone} x="-20" y="-20" width="40" height="40" rx="10" />
+        <path class="icon" d={icon} />
+      </g>
+      <g class={`ready ${name}-ready`}>
+        <circle class="done" cx="17" cy="17" r="9.5" />
+        <path class="tick dark-line" d="M12.5 17l3.2 3.2 6-6.5" />
+      </g>
+      {name === 'mail' && (
+        <g class="failure">
+          <rect x="-20" y="-20" width="40" height="40" rx="10" />
+          <circle cx="17" cy="17" r="9.5" />
+          <path d="M17 12v5.5M17 21.5v0.1" />
+        </g>
+      )}
+    </g>
+  ))}
+  {/* Both travel below the apps, so they never cross the other icons */}
+  <circle class="request" cx="56" cy="116" r="5" />
+  <circle class="fix" cx="224" cy="101" r="5" />
+</svg>
+
+<style>
+  .slot { fill: rgba(255, 255, 255, 0.05); stroke: rgba(255, 255, 255, 0.2); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .cable { stroke: rgba(255, 255, 255, 0.28); stroke-width: 2; stroke-dasharray: 3 6; }
+  .agent { fill: #1f2c5a; stroke: var(--accent); stroke-width: 2; }
+  .pulse { fill: none; stroke: var(--success); stroke-width: 2.5; opacity: 0; }
+  .headset { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+  .icon { fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+  .failure { opacity: 0; }
+  .failure rect { fill: none; stroke: #ff8f9c; stroke-width: 2.5; }
+  .failure circle, .request { fill: #ff8f9c; }
+  .failure path { fill: none; stroke: var(--bg); stroke-width: 2.8; stroke-linecap: round; }
+  .request, .fix { opacity: 0; }
+  .fix { fill: var(--success); }
+  /* Only one status shows at a time; without animation, the computer is ready */
+  .status:not(.set) { opacity: 0; }
+
+  /* One 12s story. Apps land at 11%, 23% and 35%; the mail fails at 54%, support gets
+     the request at 65%, and its fix lands at 77%. */
+  .status, .app, .ready, .failure, .request, .fix, .pulse, .agent { animation: 12s var(--ease) infinite; }
+  .ready, .failure, .pulse { transform-box: fill-box; transform-origin: center; }
+  .preparing { animation-name: preparing; }
+  .set { animation-name: set; }
+  .failed { animation-name: failed; }
+  .solved { animation-name: solved; }
+  .mail { animation-name: mail; }
+  .files { animation-name: files; }
+  .calls { animation-name: calls; }
+  .mail-ready { animation-name: mail-ready; }
+  .files-ready { animation-name: files-ready; }
+  .calls-ready { animation-name: calls-ready; }
+  .failure { animation-name: failure; }
+  .request { animation-name: request; }
+  .fix { animation-name: fix; }
+  .pulse { animation-name: pulse; }
+  .agent { animation-name: agent; }
+
+  @keyframes preparing { 0% { opacity: 0; } 2%, 36% { opacity: 1; } 37%, 100% { opacity: 0; } }
+  @keyframes set { 0%, 37% { opacity: 0; } 38%, 53% { opacity: 1; } 54%, 100% { opacity: 0; } }
+  @keyframes failed { 0%, 54% { opacity: 0; } 55%, 77% { opacity: 1; } 78%, 100% { opacity: 0; } }
+  @keyframes solved { 0%, 78% { opacity: 0; } 79%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+  @keyframes mail {
+    0%, 3% { transform: translateX(var(--from)) scale(0.3); opacity: 0; }
+    5% { opacity: 1; }
+    11%, 97% { transform: none; opacity: 1; }
+    100% { transform: none; opacity: 0; }
+  }
+  @keyframes files {
+    0%, 15% { transform: translateX(var(--from)) scale(0.3); opacity: 0; }
+    17% { opacity: 1; }
+    23%, 97% { transform: none; opacity: 1; }
+    100% { transform: none; opacity: 0; }
+  }
+  @keyframes calls {
+    0%, 27% { transform: translateX(var(--from)) scale(0.3); opacity: 0; }
+    29% { opacity: 1; }
+    35%, 97% { transform: none; opacity: 1; }
+    100% { transform: none; opacity: 0; }
+  }
+  @keyframes mail-ready {
+    0%, 11% { transform: scale(0); opacity: 0; }
+    13%, 53% { transform: none; opacity: 1; }
+    54%, 77% { transform: scale(0); opacity: 0; }
+    79%, 97% { transform: none; opacity: 1; }
+    100% { transform: none; opacity: 0; }
+  }
+  @keyframes files-ready { 0%, 23% { transform: scale(0); opacity: 0; } 25%, 97% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+  @keyframes calls-ready { 0%, 35% { transform: scale(0); opacity: 0; } 37%, 97% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+
+  @keyframes failure { 0%, 54% { transform: scale(0.8); opacity: 0; } 56%, 76% { transform: none; opacity: 1; } 77%, 100% { transform: none; opacity: 0; } }
+  @keyframes request {
+    0%, 57% { transform: none; opacity: 0; }
+    58% { opacity: 1; }
+    63% { transform: translateX(144px); }
+    65% { transform: translate(168px, -15px); opacity: 1; }
+    66%, 100% { transform: translate(168px, -15px); opacity: 0; }
+  }
+  @keyframes fix {
+    0%, 69% { transform: none; opacity: 0; }
+    70% { opacity: 1; }
+    71% { transform: translate(-24px, 15px); }
+    77% { transform: translate(-168px, 15px); opacity: 1; }
+    78%, 100% { transform: translate(-168px, 15px); opacity: 0; }
+  }
+  @keyframes pulse { 0%, 65% { transform: none; opacity: 0; } 66% { opacity: 0.9; } 74%, 100% { transform: scale(1.4); opacity: 0; } }
+  @keyframes agent { 0%, 65% { stroke: var(--accent); } 67%, 77% { stroke: var(--success); } 82%, 100% { stroke: var(--accent); } }
+</style>

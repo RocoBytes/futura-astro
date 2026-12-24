@@ -1,0 +1,37 @@
+{/* The company climbs the search results */}
+<svg viewBox="0 0 300 168">
+  <rect class="search" x="24" y="14" width="252" height="28" rx="14" />
+  <circle class="lens" cx="41" cy="27" r="4.5" />
+  <path class="lens" d="M44.5 30.5l4 4" />
+  <text x="58" y="32.5">su servicio en Santiago</text>
+
+  <g class="first">
+    <rect class="panel" x="24" y="88" width="252" height="30" rx="8" />
+    <text class="muted" x="38" y="107.5">Competidor</text>
+    <rect class="soft" x="196" y="99.5" width="66" height="7" rx="3.5" />
+  </g>
+  <g class="second">
+    <rect class="panel" x="24" y="124" width="252" height="30" rx="8" />
+    <text class="muted" x="38" y="143.5">Otro competidor</text>
+    <rect class="soft" x="196" y="135.5" width="66" height="7" rx="3.5" />
+  </g>
+  <g class="own">
+    <rect class="white" x="24" y="52" width="252" height="30" rx="8" />
+    <text class="dark" x="38" y="71.5">Su empresa</text>
+    <path class="up" d="M246 73V61M240.5 66.5L246 61l5.5 5.5" />
+  </g>
+</svg>
+
+<style>
+  .search { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; }
+  .lens { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+  .up { fill: none; stroke: #1d7a3a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .own { animation: own 8s var(--ease) infinite; }
+  .first { animation: first 8s var(--ease) infinite; }
+  .second { animation: second 8s var(--ease) infinite; }
+
+  /* One row is 36px: each result moves down when the company passes it */
+  @keyframes own { 0%, 16% { transform: translateY(72px); } 28%, 40% { transform: translateY(36px); } 52%, 100% { transform: none; } }
+  @keyframes second { 0%, 16% { transform: translateY(-36px); } 28%, 100% { transform: none; } }
+  @keyframes first { 0%, 40% { transform: translateY(-36px); } 52%, 100% { transform: none; } }
+</style>

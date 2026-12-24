@@ -1,6 +1,11 @@
 # Build output
 dist/
 .astro/
+.netlify/
+
+# Test output
+test-results/
+playwright-report/
 
 # Dependencies
 node_modules/
