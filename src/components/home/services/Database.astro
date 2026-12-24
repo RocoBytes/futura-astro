@@ -5,18 +5,22 @@ const BASES = [
 ];
 ---
 
-{/* Every record is copied to a second database */}
+{/* Every record is copied to a second database, which confirms it with a check */}
 <svg viewBox="0 0 300 168">
   <path class="cable" d="M106 72h88" />
-  {[0, 0.9, 1.8].map((delay) => <rect class="packet" x="103" y="67" width="14" height="10" rx="3" style={`--delay: ${delay}s`} />)}
+  {[0, 1, 2].map((i) => <rect class="packet" x="103" y="67" width="14" height="10" rx="3" style={`--delay: ${i * -1.6}s`} />)}
   {BASES.map(({ x, label, copy }) => (
     <g class:list={['base', { copy }]} transform={`translate(${x} 0)`}>
       <path class="body" d="M0 34v76c0 8 16 14 36 14s36-6 36-14V34" />
-      {[0, 1, 2].map((i) => <path class="layer" style={`--delay: ${i * 0.9}s`} d={`M0 ${59 + i * 25}c0 8 16 14 36 14s36-6 36-14`} />)}
+      {[0, 1, 2].map((i) => <path class="layer" d={`M0 ${59 + i * 25}c0 8 16 14 36 14s36-6 36-14`} />)}
       <ellipse class="lid" cx="36" cy="34" rx="36" ry="14" />
       <text x="36" y="148" text-anchor="middle">{label}</text>
     </g>
   ))}
+  <g class="saved">
+    <circle class="done" cx="236" cy="84" r="16" />
+    <path class="tick dark-line" d="M228.5 84.5l5.5 5.5 10-11.5" />
+  </g>
 </svg>
 
 <style>
@@ -27,10 +31,26 @@ const BASES = [
   .copy .body { fill: rgba(198, 154, 255, 0.16); }
   .copy :is(.body, .layer, .lid) { stroke: var(--accent-2); }
   .copy .lid { fill: #44306b; }
-  .copy .layer { animation: saved 2.7s infinite; animation-delay: var(--delay); }
   .cable { stroke: rgba(255, 255, 255, 0.28); stroke-width: 2; stroke-dasharray: 3 6; }
-  .packet { fill: #fff; animation: packet 2.7s cubic-bezier(0.6, 0, 0.3, 1) infinite; animation-delay: var(--delay); }
+  .packet { fill: #fff; opacity: 0; animation: packet 4.8s linear var(--delay) infinite; }
 
-  @keyframes packet { 0% { transform: none; opacity: 0; } 12%, 80% { opacity: 1; } 95%, 100% { transform: translateX(80px); opacity: 0; } }
-  @keyframes saved { 0%, 88% { stroke: var(--accent-2); } 94% { stroke: #fff; } 100% { stroke: var(--accent-2); } }
+  /* Three records share 4.8s, so one arrives every 1.6s: the check's cycle. Each arrives at 60% of its own
+     cycle (2.88s), which is 1.28s into the check's, so the check starts 0.32s early. */
+  .saved, .copy .body { animation: 1.6s var(--ease) -0.32s infinite; }
+  .saved { transform-box: fill-box; transform-origin: center; animation-name: saved; }
+  .saved .tick { stroke-width: 3.5; }
+  .copy .body { animation-name: stored; }
+
+  @keyframes packet {
+    0%, 22% { transform: none; opacity: 0; }
+    30% { opacity: 1; }
+    60% { transform: translateX(83px); opacity: 1; }
+    62%, 100% { transform: translateX(83px); opacity: 0; }
+  }
+  @keyframes saved {
+    0% { transform: scale(0.4); opacity: 0; }
+    10%, 48% { transform: none; opacity: 1; }
+    64%, 100% { transform: scale(0.8); opacity: 0; }
+  }
+  @keyframes stored { 10%, 48% { fill: rgba(122, 255, 155, 0.24); } 66% { fill: rgba(198, 154, 255, 0.16); } }
 </style>

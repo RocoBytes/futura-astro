@@ -65,29 +65,39 @@ test('text of the animations stays inside its card', async ({ page }) => {
   }
 });
 
+/** Value of a style just before, just after and well after each moving part arrives. */
+function onArrival(page: Page, art: string, moving: string, arrived: string, target: string, property: string) {
+  return page.locator(`[data-art="${art}"]`).evaluate(
+    (element, [moving, arrived, target, property]) => {
+      const animations = element.getAnimations({ subtree: true });
+      animations.forEach((animation) => animation.pause());
+      const at = (time: number) => animations.forEach((animation) => (animation.currentTime = time));
+      return [...element.querySelectorAll(moving)].map((part) => {
+        for (let time = 5_000; time < 15_000; time += 10) {
+          at(time);
+          const { transform, opacity } = getComputedStyle(part);
+          if (opacity !== '1' || transform !== arrived) continue;
+          return [-100, 200, 1_100].map((offset) => {
+            at(time + offset);
+            return getComputedStyle(element.querySelector(target)!).getPropertyValue(property);
+          });
+        }
+        return 'never arrived';
+      });
+    },
+    [moving, arrived, target, property],
+  );
+}
+
 test('shield turns green when each threat hits it, and back to blue', async ({ page }) => {
   await page.goto('/');
-  const hits = await page.locator('[data-art="ciberseguridad"]').evaluate((art) => {
-    const animations = art.getAnimations({ subtree: true });
-    animations.forEach((animation) => animation.pause());
-    const at = (time: number) => animations.forEach((animation) => (animation.currentTime = time));
-    const shield = art.querySelector('.shield')!;
-    const colors = (from: number) =>
-      [-100, 150, 1_100].map((offset) => {
-        at(from + offset);
-        return getComputedStyle(shield).stroke;
-      });
-    return [...art.querySelectorAll('.threat')].map((threat) => {
-      // A threat touches the shield when it reaches its place in the drawing
-      let time = 5_000;
-      for (; time < 15_000; time += 10) {
-        at(time);
-        const { transform, opacity } = getComputedStyle(threat);
-        if (opacity === '1' && new DOMMatrix(transform).isIdentity) break;
-      }
-      return colors(time);
-    });
-  });
   const [blue, green] = ['rgb(122, 161, 255)', 'rgb(122, 255, 155)'];
-  expect(hits).toEqual([[blue, green, blue], [blue, green, blue], [blue, green, blue]]);
+  const colors = await onArrival(page, 'ciberseguridad', '.threat', 'matrix(1, 0, 0, 1, 0, 0)', '.shield', 'stroke');
+  expect(colors).toEqual(Array(3).fill([blue, green, blue]));
+});
+
+test('backup shows a check when each record arrives', async ({ page }) => {
+  await page.goto('/');
+  const opacities = await onArrival(page, 'bases-de-datos', '.packet', 'matrix(1, 0, 0, 1, 83, 0)', '.saved', 'opacity');
+  expect(opacities).toEqual(Array(3).fill(['0', '1', '0']));
 });
