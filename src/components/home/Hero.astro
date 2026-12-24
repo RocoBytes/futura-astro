@@ -9,9 +9,23 @@ const CHIPS = [
   { t: 'SEO y Marketing', d: 'Posicionamiento real', delay: 2.4 },
   { t: 'SAP Business One', d: 'Consultoría · Soporte', delay: 3.0 },
 ];
+
+/** Same order as the shapes in hero/shapes.ts */
+const SHAPES = [
+  'Desarrollo Web',
+  'Soluciones TI',
+  'Ciberseguridad',
+  'Inteligencia Artificial',
+  'SEO y Marketing',
+  'Bases de Datos',
+  'SAP Business One',
+];
+
+/** The static image shows this service, so the 3D sequence starts on it. */
+const START = SHAPES.indexOf('Inteligencia Artificial');
 ---
 
-<section class="fx-hero" id="inicio" aria-labelledby="hero-headline">
+<section class="fx-hero" id="inicio" aria-labelledby="hero-headline" data-start={START}>
   <HeroBackground mode="mesh" intensity={1} client:idle />
   <div class="fx-grid" aria-hidden="true"></div>
 
@@ -54,6 +68,33 @@ const CHIPS = [
         </div>
       </div>
 
+      <div class="fx-figure">
+        <div class="fx-stage" aria-hidden="true">
+          <img
+            src="/home/core-960.webp"
+            srcset="/home/core-720.webp 720w, /home/core-960.webp 960w, /home/core-1400.webp 1400w"
+            sizes="760px"
+            width="1400"
+            height="1161"
+            loading="lazy"
+            alt=""
+          />
+          <canvas></canvas>
+        </div>
+        <div class="fx-pick" role="group" aria-label="Ver cada servicio en 3D">
+          <button type="button" class="fx-pick-toggle" data-toggle aria-label="Pausar la secuencia">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path class="icon-pause" d="M4 3h3v10H4zM9 3h3v10H9z" />
+              <path class="icon-play" d="M5 3l8 5-8 5z" />
+            </svg>
+          </button>
+          {SHAPES.map((label, i) => (
+            <button type="button" data-shape={i} aria-pressed={i === START ? 'true' : 'false'}>{label}</button>
+          ))}
+        </div>
+      </div>
+
+      {/* Phones and reduced motion keep the service cards */}
       <div class="fx-chips fx-fade fx-fade-5" aria-label="Servicios destacados">
         {CHIPS.map((c) => (
           <div class="fx-chip" style={`--float-delay: ${c.delay}s`}>
@@ -71,6 +112,13 @@ const CHIPS = [
     <div class="fx-scroll-line"></div>
   </div>
 </section>
+
+<script>
+  import { initHero } from './hero/controller.ts';
+
+  const hero = document.querySelector<HTMLElement>('.fx-hero');
+  if (hero) initHero(hero);
+</script>
 
 <style>
   .fx-hero {
@@ -192,6 +240,69 @@ const CHIPS = [
     letter-spacing: 0.08em;
     margin-top: 4px;
   }
+
+  /* 3D figure */
+  .fx-figure { display: none; }
+
+  @media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
+    .fx-figure { display: block; min-width: 0; }
+    .fx-inner .fx-chips { display: none; }
+  }
+
+  .fx-stage { position: relative; height: 480px; }
+
+  /* Small laptops: the selector stays on the first screen */
+  @media (min-width: 980px) and (max-height: 800px) {
+    .fx-figure { align-self: start; }
+    .fx-stage { height: 440px; }
+  }
+  /* Larger than its column: the shapes leave a wide margin around them */
+  .fx-stage img, .fx-stage canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 760px;
+    max-width: none;
+    height: 660px;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+    pointer-events: none;
+    transition: opacity 0.9s;
+  }
+  .fx-stage canvas { opacity: 0; }
+  .fx-hero[data-scene='live'] .fx-stage canvas { opacity: 1; }
+  .fx-hero[data-scene='live'] .fx-stage img { opacity: 0; }
+
+  /* Hidden until the scene runs, but its space is reserved */
+  .fx-pick {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    visibility: hidden;
+  }
+  .fx-hero[data-scene='live'] .fx-pick { visibility: visible; }
+  /* Room for the WhatsApp button */
+  @media (min-width: 980px) and (max-width: 1400px) { .fx-pick { padding-right: 48px; } }
+  .fx-pick button {
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: var(--r-full);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-2);
+    font: 500 13px var(--font-sans);
+    cursor: pointer;
+    transition: color 0.25s, background 0.25s, border-color 0.25s;
+  }
+  .fx-pick button:is(:hover, [aria-pressed='true']) {
+    color: var(--ink);
+    background: rgba(122, 161, 255, 0.16);
+    border-color: rgba(122, 161, 255, 0.5);
+  }
+  .fx-pick .fx-pick-toggle { width: 36px; padding: 0; display: grid; place-items: center; }
+  .fx-hero[data-playing] .icon-play, .fx-hero:not([data-playing]) .icon-pause { display: none; }
 
   /* Service chips */
   .fx-chips {
