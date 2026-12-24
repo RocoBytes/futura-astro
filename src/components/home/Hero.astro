@@ -251,11 +251,6 @@ const START = SHAPES.indexOf('Inteligencia Artificial');
 
   .fx-stage { position: relative; height: 480px; }
 
-  /* Small laptops: the selector stays on the first screen */
-  @media (min-width: 980px) and (max-height: 800px) {
-    .fx-figure { align-self: start; }
-    .fx-stage { height: 440px; }
-  }
   /* Larger than its column: the shapes leave a wide margin around them */
   .fx-stage img, .fx-stage canvas {
     position: absolute;
@@ -269,6 +264,17 @@ const START = SHAPES.indexOf('Inteligencia Artificial');
     pointer-events: none;
     transition: opacity 0.9s;
   }
+
+  /* Small laptops: the selector stays on the first screen */
+  @media (min-width: 980px) and (max-height: 800px) {
+    .fx-figure { align-self: start; }
+    .fx-stage { height: 440px; }
+    .fx-stage img, .fx-stage canvas { width: 690px; height: 600px; }
+  }
+  @media (min-width: 980px) and (max-width: 1180px) {
+    .fx-stage img, .fx-stage canvas { width: 600px; height: 521px; }
+  }
+
   .fx-stage canvas { opacity: 0; }
   .fx-hero[data-scene='live'] .fx-stage canvas { opacity: 1; }
   .fx-hero[data-scene='live'] .fx-stage img { opacity: 0; }

@@ -89,6 +89,19 @@ test.describe('desktop', () => {
     await expect(page.locator('.fx-pick [data-toggle]')).toBeInViewport({ ratio: 1 });
   });
 
+  test('figure stays clear of the selector on small laptops', async ({ page }) => {
+    for (const [width, height] of [[980, 800], [1024, 768], [1280, 720], [1366, 768]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      const stage = (await page.locator('.fx-stage').boundingBox())!;
+      const image = (await page.locator('.fx-stage img').boundingBox())!;
+      // The figure takes the middle 70% of the image's height, and 57% of its width
+      const [right, bottom] = [image.x + image.width * 0.79, image.y + image.height * 0.85];
+      expect(bottom, `${width}x${height}`).toBeLessThanOrEqual(stage.y + stage.height);
+      expect(right, `${width}x${height}`).toBeLessThanOrEqual(width);
+    }
+  });
+
   test('no point is ever cut by the edge of the canvas', async ({ page }) => {
     await page.addInitScript(() => {
       const [width, height, border] = [380, 330, 4];
