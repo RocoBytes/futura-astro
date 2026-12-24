@@ -1,43 +1,54 @@
 ---
+/** Where each threat touches the shield, and how far away it starts */
 const THREATS = [
-  { x: -52, y: -46, delay: 0 },
-  { x: -60, y: 8, delay: 1 },
-  { x: -46, y: 56, delay: 2 },
+  { x: -39, y: -35, from: [-34, -22] },
+  { x: -41, y: 3, from: [-40, 4] },
+  { x: -29, y: 34, from: [-36, 24] },
 ];
 const STATUS = ['Acceso bloqueado', 'Respaldo al día', 'Monitoreo activo'];
+const SHIELD = 'M0-46L36-32V0C36 24 20 40 0 48C-20 40-36 24-36 0V-32Z';
 ---
 
-{/* Threats reach the shield and go out */}
+{/* Every threat that reaches the shield goes out, and the shield answers in green */}
 <svg viewBox="0 0 300 168">
-  <g transform="translate(88 84)">
-    <path class="wave" d="M0-46L36-32V0C36 24 20 40 0 48C-20 40-36 24-36 0V-32Z" />
-    <path class="shield" d="M0-46L36-32V0C36 24 20 40 0 48C-20 40-36 24-36 0V-32Z" />
-    <path class="check" d="M-14 0L-4 11L16-12" />
-    {THREATS.map(({ x, y, delay }) => (
-      <circle class="threat" cx={x * 0.72} cy={y * 0.72} r="4.5" style={`--x: ${x * 0.6}px; --y: ${y * 0.6}px; --delay: ${delay}s`} />
+  <g transform="translate(94 84)">
+    <path class="wave" d={SHIELD} />
+    <g class="bump">
+      <path class="shield" d={SHIELD} />
+      <path class="check" d="M-14 0L-4 11L16-12" />
+    </g>
+    {THREATS.map(({ x, y, from }, i) => (
+      <circle class="threat" cx={x} cy={y} r="4.5" style={`--x: ${from[0]}px; --y: ${from[1]}px; --delay: ${i * -1.6}s`} />
     ))}
   </g>
   {STATUS.map((status, i) => (
     <g transform={`translate(0 ${i * 32})`}>
-      <circle class="light" cx="156" cy="52" r="4" style={`--delay: ${i}s`} />
-      <text x="168" y="56.5">{status}</text>
+      <circle class="done" cx="160" cy="52" r="4" />
+      <text x="172" y="56.5">{status}</text>
     </g>
   ))}
 </svg>
 
 <style>
-  .shield { fill: rgba(122, 161, 255, 0.18); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  /* Three threats share 4.8s, so one hits every 1.6s: the shield's cycle. Each hits at 60% of its own
+     cycle (2.88s), which is 1.28s into the shield's, so the shield starts 0.32s early. */
+  .shield, .wave, .bump { animation: 1.6s ease-out -0.32s infinite; }
+  .shield { fill: rgba(122, 161, 255, 0.18); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; animation-name: guard; }
+  .bump { animation-name: bump; }
+  .wave { fill: none; stroke: var(--success); stroke-width: 2.5; opacity: 0; animation-name: wave; }
   .check { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-  .wave { fill: none; stroke: var(--accent-2); stroke-width: 2; opacity: 0; animation: wave 3s ease-out infinite; }
-  .threat { fill: #ff8f9c; opacity: 0; animation: threat 3s linear infinite; animation-delay: var(--delay); }
-  .light { fill: var(--success); animation: light 3s infinite; animation-delay: var(--delay); }
+  .threat { fill: #ff8f9c; opacity: 0; transform-box: fill-box; transform-origin: center; animation: threat 4.8s linear var(--delay) infinite; }
 
   @keyframes threat {
-    0% { transform: translate(var(--x), var(--y)); opacity: 0; }
-    15%, 55% { opacity: 1; }
-    62% { transform: none; opacity: 1; }
-    70%, 100% { transform: scale(1.02); opacity: 0; }
+    0%, 22% { transform: translate(var(--x), var(--y)); opacity: 0; }
+    32% { opacity: 1; }
+    60% { transform: none; opacity: 1; }
+    64%, 100% { transform: scale(2); opacity: 0; }
   }
-  @keyframes wave { 0%, 62% { transform: none; opacity: 0; } 66% { opacity: 0.8; } 100% { transform: scale(1.28); opacity: 0; } }
-  @keyframes light { 0%, 60% { opacity: 0.45; } 68%, 100% { opacity: 1; } }
+  @keyframes guard {
+    5%, 35% { fill: rgba(122, 255, 155, 0.34); stroke: var(--success); }
+    65% { fill: rgba(122, 161, 255, 0.18); stroke: var(--accent); }
+  }
+  @keyframes bump { 0%, 30%, 100% { transform: none; } 8% { transform: scale(1.07); } }
+  @keyframes wave { 0% { transform: none; opacity: 0.9; } 50%, 100% { transform: scale(1.35); opacity: 0; } }
 </style>

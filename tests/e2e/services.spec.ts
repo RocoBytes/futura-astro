@@ -64,3 +64,30 @@ test('text of the animations stays inside its card', async ({ page }) => {
     expect(cut, `${width}px`).toEqual([]);
   }
 });
+
+test('shield turns green when each threat hits it, and back to blue', async ({ page }) => {
+  await page.goto('/');
+  const hits = await page.locator('[data-art="ciberseguridad"]').evaluate((art) => {
+    const animations = art.getAnimations({ subtree: true });
+    animations.forEach((animation) => animation.pause());
+    const at = (time: number) => animations.forEach((animation) => (animation.currentTime = time));
+    const shield = art.querySelector('.shield')!;
+    const colors = (from: number) =>
+      [-100, 150, 1_100].map((offset) => {
+        at(from + offset);
+        return getComputedStyle(shield).stroke;
+      });
+    return [...art.querySelectorAll('.threat')].map((threat) => {
+      // A threat touches the shield when it reaches its place in the drawing
+      let time = 5_000;
+      for (; time < 15_000; time += 10) {
+        at(time);
+        const { transform, opacity } = getComputedStyle(threat);
+        if (opacity === '1' && new DOMMatrix(transform).isIdentity) break;
+      }
+      return colors(time);
+    });
+  });
+  const [blue, green] = ['rgb(122, 161, 255)', 'rgb(122, 255, 155)'];
+  expect(hits).toEqual([[blue, green, blue], [blue, green, blue], [blue, green, blue]]);
+});
